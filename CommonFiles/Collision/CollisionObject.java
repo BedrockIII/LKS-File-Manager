@@ -42,7 +42,7 @@ public class CollisionObject implements Data
 	String name;
 	CollisionObject parent;
 	ArrayList<CollisionMaterial> Attributes = new ArrayList<CollisionMaterial>();
-	CollisionHeader Header = new CollisionHeader(-1);
+	CollisionHeader Header;
 	ArrayList<CollisionVertex> Verticies;
 	RotationMatrix position;
 	int val5;
@@ -151,16 +151,7 @@ public class CollisionObject implements Data
 		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(referenceValue).array());
 		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(amountNormalObjects).array());
 		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(normalObjectLocation).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(val1).array());
-		ret = bFM.Utils.mergeArrays(ret, new byte[16]);
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(val2).array());
-		ret = bFM.Utils.mergeArrays(ret, new byte[16]);
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(val3).array());
-		ret = bFM.Utils.mergeArrays(ret, new byte[4]);
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(zPos).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(yPos).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(xPos).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(wPos).array());
+		ret = bFM.Utils.mergeArrays(ret, position.toArray());
 		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(VERTEX.size()).array());
 		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(VertexPos).array());
 		int headerAmount = 0; 
@@ -182,38 +173,6 @@ public class CollisionObject implements Data
 			System.out.print("Col object length is wrong" + ret.length);
 			return null;
 		}
-	}
-	public byte[] getHeader()
-	{
-		if(header==null) return new byte[32];
-		return header.toBytes();
-	}
-	public byte[] getList()
-	{
-		if(header==null || header.getListAmount() < 0 || VERTEX == null || VERTEX.size() == 0)return new byte[0];
-		byte[] ret = new byte[32];
-		byte[] num = ColReader.longToBytes(treePos,4);
-		for(int i = 1; i<num.length; i++)
-		{
-			ret[4-i] = num[num.length-i];
-		}
-		for(int i = 8; i<ret.length; i++)
-		{
-			ret[i] = (byte)0xAA;
-		}
-		return ret;
-	}
-	public byte[] getTree()
-	{
-		if(tree==null) return new byte[0];
-		byte[] ret = new byte[0];
-		ret = tree.toBytes();
-		return ret;
-	}
-	public byte[] getIndex()
-	{
-		if(tree == null) return new byte[0];
-		return tree.getIndex();
 	}
 	public byte[] getVertex()
 	{

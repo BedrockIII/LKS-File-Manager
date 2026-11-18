@@ -24,27 +24,27 @@ class CollisionTree implements Data
 	byte[] indexData;
 	int indexSize;
 	ArrayList<CollisionTree> trees = new ArrayList<CollisionTree>();
-	public CollisionTree(ByteBuffer data, int position, int refVal) 
+	public CollisionTree(ColReader file, ByteBuffer data, int ofs, int refVal) 
 	{
 		if(refVal < 0) throw new IllegalArgumentException("Tree Depth Cannot be Negative. Depth: " + refVal);
-		int startPos = position + refVal * 48;
-		data.position(startPos);
+		int startPos = data + refVal * 48;
+		file.position(startPos);
 		bFM.Utils.DebugPrint("Tree Starting at: " + startPos + " with Depth: " + refVal);
-		boundingBoxXMin = data.getFloat(startPos);
-		boundingBoxXMax = data.getFloat(startPos + 4);
-		boundingBoxZMin = data.getFloat(startPos + 8);
-		boundingBoxZMax = data.getFloat(startPos + 12);
-		bFM.Utils.DebugPrint("Checking for SubTree1 At: " + data.position());
-		treeRefVal1 = data.getInt(startPos + 16);
-		bFM.Utils.DebugPrint("Checking for SubTree2 At: " + data.position());
-		treeRefVal2 = data.getInt(startPos + 20);
-		bFM.Utils.DebugPrint("Checking for SubTree3 At: " + data.position());
-		treeRefVal3 = data.getInt(startPos + 24);
-		bFM.Utils.DebugPrint("Checking for SubTree4 At: " + data.position());
-		treeRefVal4 = data.getInt(startPos + 28);
+		boundingBoxXMin = file.getFloat(startPos);
+		boundingBoxXMax = file.getFloat(startPos + 4);
+		boundingBoxZMin = file.getFloat(startPos + 8);
+		boundingBoxZMax = file.getFloat(startPos + 12);
+		bFM.Utils.DebugPrint("Checking for SubTree1 At: " + file.position());
+		treeRefVal1 = file.getInt(startPos + 16);
+		bFM.Utils.DebugPrint("Checking for SubTree2 At: " + file.position());
+		treeRefVal2 = file.getInt(startPos + 20);
+		bFM.Utils.DebugPrint("Checking for SubTree3 At: " + file.position());
+		treeRefVal3 = file.getInt(startPos + 24);
+		bFM.Utils.DebugPrint("Checking for SubTree4 At: " + file.position());
+		treeRefVal4 = file.getInt(startPos + 28);
 		if(treeRefVal1!=0)
 		{
-			forest[0] = new CollisionTree(data, position, treeRefVal1);
+			forest[0] = new CollisionTree(file, data, treeRefVal1);
 		}
 		else
 		{
@@ -53,7 +53,7 @@ class CollisionTree implements Data
 		}
 		if(treeRefVal2!=0)
 		{
-			forest[1] = new CollisionTree(data, position, treeRefVal2);
+			forest[1] = new CollisionTree(file, data, treeRefVal2);
 		}
 		else
 		{
@@ -62,7 +62,7 @@ class CollisionTree implements Data
 		}
 		if(treeRefVal3!=0)
 		{
-			forest[2] = new CollisionTree(data, position, treeRefVal3);
+			forest[2] = new CollisionTree(file, data, treeRefVal3);
 		}
 		else
 		{
@@ -71,16 +71,16 @@ class CollisionTree implements Data
 		}
 		if(treeRefVal4!=0)
 		{
-			forest[3] = new CollisionTree(data, position, treeRefVal4);
+			forest[3] = new CollisionTree(file, data, treeRefVal4);
 		}
 		else
 		{
 			bFM.Utils.DebugPrint("Checking for SubTree4 Not Found");
 			forest[3] = null;
 		}
-		int indexAmount = data.getInt(startPos + 32);
-		indexPos = data.getInt(startPos + 36);
-		if(indexAmount > 0 && indexPos > 0) makeIndex(data, indexAmount);
+		int indexAmount = file.getInt(startPos + 32);
+		indexPos = file.getInt(startPos + 36);
+		if(indexAmount > 0 && indexPos > 0) makeIndex(file, indexAmount);
 	}
 	public CollisionTree(CollisionObject collisionObject) 
 	{

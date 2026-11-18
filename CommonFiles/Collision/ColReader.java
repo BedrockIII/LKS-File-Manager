@@ -413,4 +413,8 @@ public class ColReader implements OpenedFile
 	{
 		CollisionVerticies.add(vertex);
 	}
+	public void register(CollisionList list)
+	{
+		CollisionLists.add(list);
+	}
 }

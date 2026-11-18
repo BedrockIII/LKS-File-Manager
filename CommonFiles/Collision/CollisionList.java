@@ -1,20 +1,29 @@
 package CommonFiles.Collision;
 
-public class CollisionList {
+import java.nio.ByteBuffer;
 
+public class CollisionList
+{
+	ColReader file;
 	
-	
-	
-	int listPos = header.getListPos();
-	bFM.Utils.DebugPrint("List Position: " + listPos);
-	treePos = data.getInt(listPos);
-	//bFM.Utils.DebugPrint("Tree Position Position: " + listPos);
-	if(treePos > 0)
+	CollisionTree Tree;
+	public CollisionList(ColReader file, ByteBuffer data, int ofs) 
 	{
-		bFM.Utils.DebugPrint("Tree Position: " + treePos);
-		if(treePos>0)
+		this.file = file;
+		ColReader.DebugPrint("List Position: " + ofs);
+		//ColReader.DebugPrint("List Exists: " + ());
+		
+		
+		int treePos = data.getInt(ofs);
+		//bFM.Utils.DebugPrint("Tree Position Position: " + listPos);
+		if(treePos > 0)
 		{
-			tree = new CollisionTree(data, treePos, 0);
+			bFM.Utils.DebugPrint("Tree Position: " + treePos);
+			if(treePos>0)
+			{
+				Tree = new CollisionTree(file, data, treePos, 0);
+				file.register(Tree);
+			}
 		}
 	}
 }
