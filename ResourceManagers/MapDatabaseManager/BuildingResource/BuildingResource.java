@@ -1,8 +1,10 @@
-package ResourceManagers.MapDatabaseManager;
+package ResourceManagers.MapDatabaseManager.BuildingResource;
 
 import java.util.ArrayList;
 
-public class BuildingResource 
+import bFM.Data;
+
+public class BuildingResource implements Data
 {
 	//DAT
 	int buildingCode = -1;
@@ -28,7 +30,7 @@ public class BuildingResource
 	//MS
 	int mobCode = -1;
 	int secondMobCode = -1;//Maybe???
-	int mobCodeHP = 1;//NEEDS A SPACE 0x20 AFTER IT WHEN WRITING
+	int mobCodeHP = 1;//NEEDS A SPACE, 0x20, AFTER IT WHEN WRITING
 	int num5 = -1;
 	int num6 = -1;
 	public BuildingResource(String DatList)
@@ -130,5 +132,17 @@ public class BuildingResource
 			ret += str + "\r\n";
 		ret+="MS " + buildingCode + "," + mobCode + "," + secondMobCode + "," + mobCodeHP + " ," + num5 + "," + num6 + ";\r\n";
 		return ret;
+	}
+	public void setData(byte[] data) 
+	{
+		throw new UnsupportedOperationException("setData(byte[] data) should not be called on type " + this.getClass());
+	}
+	public byte[] toBytes() 
+	{
+		throw new UnsupportedOperationException("toBytes() should not be called on type " + this.getClass());
+	}
+	public int getSize() 
+	{
+		throw new UnsupportedOperationException("getSize() should not be called on type " + this.getClass());
 	}
 }

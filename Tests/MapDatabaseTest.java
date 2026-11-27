@@ -5,8 +5,8 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 
 import PCKGManager.PCKGManager;
-import ResourceManagers.MapDatabaseManager.BuildingResourceList;
-import ResourceManagers.MapDatabaseManager.exteriorPlaceList;
+import ResourceManagers.MapDatabaseManager.BuildingResource.BuildingResourceManager;
+import ResourceManagers.MapDatabaseManager.ExteriorPlacement.ExteriorPlacementManager;
 import ResourceManagers.MapDatabaseManager.GroundConfiguration.GroundMemoryAssignmentManager;
 import ResourceManagers.MapDatabaseManager.InteractionPoints.InteractionPointManager;
 import ResourceManagers.MapDatabaseManager.PlaceObject.PlacementObjectManager;
@@ -35,7 +35,7 @@ public class MapDatabaseTest
 	}
 	private static void TestBuildingResource(byte[] src)
 	{
-		BuildingResourceList buildingList = new BuildingResourceList(Utils.bytesToStrs(src));
+		BuildingResourceManager buildingList = new BuildingResourceManager(Utils.bytesToStrs(src));
 		if(Testing.TestPercentDifference(src, buildingList.toBytes()) == false)
 		{
 			Testing.saveFiles(src, buildingList.toBytes(), "building0.lst");
@@ -44,7 +44,7 @@ public class MapDatabaseTest
 	}
 	private static void TestExteriorPlacement(byte[] src)
 	{
-		exteriorPlaceList exteriorPlaces = new exteriorPlaceList(Utils.bytesToStrs(src));
+		ExteriorPlacementManager exteriorPlaces = new ExteriorPlacementManager(Utils.bytesToStrs(src));
 		if(Testing.TestPercentDifference(src, exteriorPlaces.toBytes()) == false)
 		{
 			Testing.saveFiles(src, exteriorPlaces.toBytes(), "extPlace1.lst");

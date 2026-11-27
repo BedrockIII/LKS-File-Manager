@@ -1,12 +1,13 @@
-package ResourceManagers.MapDatabaseManager;
+package ResourceManagers.MapDatabaseManager.ExteriorPlacement;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import bFM.Data;
 import bFM.Utils;
 
-public class exteriorPlaceList 
+public class ExteriorPlacementManager implements Data
 {
 	private static boolean filter = false;
 	private static int xMin = 0;
@@ -14,19 +15,22 @@ public class exteriorPlaceList
 	private static int xMax = 9999;
 	private static int zMax = 9999;
 	private static boolean AllOutside = false;
-	ArrayList<exteriorPlace> places = new ArrayList<exteriorPlace>();
+	ArrayList<ExteriorPlacement> places = new ArrayList<ExteriorPlacement>();
 	ArrayList<SubDManager> sdata = new ArrayList<SubDManager>();
-	public exteriorPlaceList(List<String> Lines)
+	public ExteriorPlacementManager(List<String> Lines)
+	{
+		initializeFromLines(Lines);
+	}
+	private void initializeFromLines(List<String> Lines)
 	{
 		for(int i = 0; i<Lines.size(); i++)
 		{
 			String[] Line = splitList(Lines.get(i));
 			if(Line.length==13)
 			{
-				exteriorPlace place = new exteriorPlace(Line);
+				ExteriorPlacement place = new ExteriorPlacement(Line);
 				if(!filter||place.fitsFilter(xMin, xMax, zMin, zMax, AllOutside))
 				{
-					//System.out.println("Fits Filter");
 					places.add(place);
 				}
 				
@@ -95,7 +99,17 @@ public class exteriorPlaceList
 	{
 		return Utils.encodeStringToBytes(toString());
 	}
-	public ArrayList<exteriorPlace> getPlacements() {
+	public ArrayList<ExteriorPlacement> getPlacements() {
 		return places;
+	}
+	public void setData(byte[] data) 
+	{
+		places.removeAll(places);
+		sdata.removeAll(sdata);
+		initializeFromLines(Utils.bytesToStrs(data));
+	}
+	public int getSize() 
+	{
+		return toBytes().length;
 	}
 }

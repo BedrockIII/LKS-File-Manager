@@ -7,8 +7,10 @@ import java.nio.file.Paths;
 
 import PCKGManager.PCKGManager;
 import ResourceManagers.MapDatabaseManager.AreaPlan.AreaPlanManager;
+import ResourceManagers.MapDatabaseManager.BuildingResource.BuildingResourceManager;
 import ResourceManagers.MapDatabaseManager.CollisionAttributes.CollisionAttributeManager;
 import ResourceManagers.MapDatabaseManager.DebugCollision.DebugCollisionManager;
+import ResourceManagers.MapDatabaseManager.ExteriorPlacement.ExteriorPlacementManager;
 import ResourceManagers.MapDatabaseManager.GroundConfiguration.GroundMemoryAssignmentManager;
 import ResourceManagers.MapDatabaseManager.InteractionPoints.InteractionPointManager;
 import ResourceManagers.MapDatabaseManager.PlaceObject.PlacementObjectManager;
@@ -18,8 +20,8 @@ import bFM.Utils;
 public class mapDataBaseManager implements OpenedFile
 {
 	PCKGManager MapDataBase = new PCKGManager("mapDB0");
-	BuildingResourceList buildingList = null;
-	exteriorPlaceList exteriorPlaces = null;
+	BuildingResourceManager buildingList = null;
+	ExteriorPlacementManager exteriorPlaces = null;
 	GroundMemoryAssignmentManager groundConfig = null;
 	PlacementObjectManager placeObj = null;
 	InteractionPointManager points = null;
@@ -33,14 +35,15 @@ public class mapDataBaseManager implements OpenedFile
 	private void initializeFromBytes(byte[] data)
 	{
 		MapDataBase = new PCKGManager(data);
-		buildingList = new BuildingResourceList(Utils.bytesToStrs(MapDataBase.getFile("building0.lst")));
-		exteriorPlaces = new exteriorPlaceList(Utils.bytesToStrs(MapDataBase.getFile("extPlace1.lst")));
+		buildingList = new BuildingResourceManager(Utils.bytesToStrs(MapDataBase.getFile("building0.lst")));
+		exteriorPlaces = new ExteriorPlacementManager(Utils.bytesToStrs(MapDataBase.getFile("extPlace1.lst")));
 		groundConfig = new GroundMemoryAssignmentManager(MapDataBase.getFile("grnd2.cfg"));
 		placeObj = new PlacementObjectManager(MapDataBase.getFile("placeObj3.bin"));
 		points = new InteractionPointManager(MapDataBase.getFile("buildPos0.lst"));
 		colAttr = new CollisionAttributeManager(MapDataBase.getFile("colAttr0.bin"));
 		dbgCol = new DebugCollisionManager(MapDataBase.getFile("dbCol0.lst"));
 		areaPlan = new AreaPlanManager(MapDataBase.getFile("areaplan3.bin"));
+		//BRoot
 	}
 	public mapDataBaseManager(String mapDBPath)
 	{
@@ -95,7 +98,7 @@ public class mapDataBaseManager implements OpenedFile
 	{
 		try 
 		{
-			buildingList = new BuildingResourceList(Files.readAllLines(Paths.get(inputPath+"building0.lst"), Charset.forName("Shift_JIS")));
+			buildingList = new BuildingResourceManager(Files.readAllLines(Paths.get(inputPath+"building0.lst"), Charset.forName("Shift_JIS")));
 			//MapDataBase.addFile("building0.lst", Files.readAllBytes(Paths.get(inputPath+"building0.lst")));
 			//bFM.Utils.DebugPrint("Sucessfully added Building Configuration File");
 		} catch (IOException e) 
@@ -115,7 +118,7 @@ public class mapDataBaseManager implements OpenedFile
 	{
 		try 
 		{
-			exteriorPlaces = new exteriorPlaceList(Files.readAllLines(Paths.get(inputPath+"extPlace1.lst")));
+			exteriorPlaces = new ExteriorPlacementManager(Files.readAllLines(Paths.get(inputPath+"extPlace1.lst")));
 			bFM.Utils.DebugPrint("Sucessfully added Exterior Places Configuration File");
 		} catch (IOException e) 
 		{
@@ -148,12 +151,12 @@ public class mapDataBaseManager implements OpenedFile
 			bFM.Utils.DebugPrint("Failed to write Map Data Base File");
 		}
 	}
-	public BuildingResourceList getBuildingDefinitions() 
+	public BuildingResourceManager getBuildingDefinitions() 
 	{
 		if(buildingList == null) throw new IllegalArgumentException("Map Database has no defined Building List File.");
 		return buildingList;
 	}
-	public exteriorPlaceList getExteriorPlacements() 
+	public ExteriorPlacementManager getExteriorPlacements() 
 	{
 		if(exteriorPlaces == null) throw new IllegalArgumentException("Map Database has no defined Exterior Placement File.");
 		return exteriorPlaces;

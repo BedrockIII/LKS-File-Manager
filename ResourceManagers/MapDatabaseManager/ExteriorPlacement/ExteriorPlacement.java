@@ -1,6 +1,8 @@
-package ResourceManagers.MapDatabaseManager;
+package ResourceManagers.MapDatabaseManager.ExteriorPlacement;
 
-public class exteriorPlace 
+import bFM.Data;
+
+public class ExteriorPlacement implements Data
 {
 	//AreaCodes
 	public final static int GENERAL_AC = 0;
@@ -36,7 +38,7 @@ public class exteriorPlace
 	int areaCode = 0;
 	int textCode = 0;
 	int num2;
-	public exteriorPlace(String[] line) 
+	public ExteriorPlacement(String[] line) 
 	{
 		placeCode = Integer.valueOf(line[0]).intValue();
 		buildingCode = Integer.valueOf(line[1]).intValue();
@@ -157,5 +159,17 @@ public class exteriorPlace
 	}
 	public void setNum2(int num2) {
 		this.num2 = num2;
+	}
+	public void setData(byte[] data) 
+	{
+		throw new UnsupportedOperationException("setData(byte[] data) should not be called on type " + this.getClass());
+	}
+	public byte[] toBytes() 
+	{
+		throw new UnsupportedOperationException("toBytes() should not be called on type " + this.getClass());
+	}
+	public int getSize() 
+	{
+		throw new UnsupportedOperationException("getSize() should not be called on type " + this.getClass());
 	}
 }

@@ -1,4 +1,4 @@
-package ResourceManagers.MapDatabaseManager;
+package ResourceManagers.MapDatabaseManager.ExteriorPlacement;
 
 public class SubDManager 
 {

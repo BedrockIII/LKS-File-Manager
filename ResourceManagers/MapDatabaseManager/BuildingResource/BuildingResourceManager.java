@@ -1,48 +1,47 @@
-package ResourceManagers.MapDatabaseManager;
+package ResourceManagers.MapDatabaseManager.BuildingResource;
 
 import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.List;
 
+import bFM.Data;
 import bFM.Utils;
 
-public class BuildingResourceList
+public class BuildingResourceManager implements Data
 {
 	ArrayList<BuildingResource> Buildings = new ArrayList<BuildingResource>();
-	ArrayList<String> Connections = new ArrayList<String>();
-	public BuildingResourceList(List<String> lines)
+	ArrayList<MapJump> Connections = new ArrayList<MapJump>();
+	public BuildingResourceManager(List<String> lines)
 	{
-		BuildingResource building = null;
+		initializeFromLines(lines);
+	}
+	private void initializeFromLines(List<String> lines)
+	{
+		BuildingResource LastBuilding = null;
 		for(String line : lines)
 		{
 			if(line.indexOf("MPJP_NUM ")!=-1)
 			{
-				
+				//Ignore
 			}
 			else if(line.indexOf("NUM ")!=-1)
 			{
-				
+				//Ignore
 			}
 			else if(line.indexOf("MPJP ")!=-1)
 			{
-				Connections.add(line);
+				Connections.add(new MapJump(line));
 			}
 			else if(line.indexOf("DAT ")!=-1)
 			{
-				//System.out.println(Buildings.size());
-				building = new BuildingResource(line);
-				//System.out.println(building.buildingCode);
-				Buildings.add(building);
+				LastBuilding = new BuildingResource(line);
+				Buildings.add(LastBuilding);
 			}
 			else
 			{
-				building.addLine(line);
+				LastBuilding.addLine(line);
 			}
 		}
-	}
-	public int size() 
-	{
-		return Buildings.size();
 	}
 	public BuildingResource getBuilding(int buildingCode)
 	{
@@ -57,13 +56,13 @@ public class BuildingResourceList
 	}
 	public String toString()
 	{
-		String ret = "NUM " + size() + ";\r\n";
+		String ret = "NUM " + Buildings.size() + ";\r\n";
 		for(BuildingResource bld : Buildings)
 			ret += bld;
 		ret += "MPJP_NUM " + (Connections.size()+1) +";\r\n";
-		for(String str : Connections)
-			ret += str + "\r\n";
-		return ret;
+		for(MapJump mpjp : Connections)
+			ret += mpjp.toString();
+		return ret.stripTrailing();
 	}
 	public byte[] toBytes()
 	{
@@ -75,5 +74,15 @@ public class BuildingResourceList
 			e.printStackTrace();
 		}
 		return null;
+	}
+	public void setData(byte[] data)
+	{
+		Buildings.removeAll(Buildings);
+		Connections.removeAll(Connections);
+		initializeFromLines(Utils.bytesToStrs(data));
+	}
+	public int getSize()
+	{
+		return toBytes().length;
 	}
 }

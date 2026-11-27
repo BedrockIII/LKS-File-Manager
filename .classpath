@@ -7,7 +7,5 @@
 			<attribute name="module" value="true"/>
 		</attributes>
 	</classpathentry>
-	<classpathentry kind="lib" path="C:/Users/benow/Downloads/jna-jpms-5.19.1.jar"/>
-	<classpathentry kind="lib" path="C:/Users/benow/Downloads/jna-platform-5.19.1.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
