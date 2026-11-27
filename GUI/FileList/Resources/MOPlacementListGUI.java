@@ -328,6 +328,7 @@ public class MOPlacementListGUI extends CollapseableFileList
 		}
 		public static class GroupCategoryListGUI extends CollapseableFileList
 		{
+			int groupID = -1;
 			ArrayList<MobGroup> data;
 			public GroupCategoriesListGUI parent;
 			private GroupCategoryListGUI(int code, int padding, GroupCategoriesListGUI parent) 
@@ -359,7 +360,8 @@ public class MOPlacementListGUI extends CollapseableFileList
 			}
 			protected void initializeAll() 
 			{
-				initializeListGUI(GroupCategoryManager.getCategory(data.get(0).getGroupCategoryID()).name().toString());
+				groupID = data.get(0).getGroupCategoryID();
+				initializeListGUI(GroupCategoryManager.getCategory(groupID).name().toString());
 				initializeSubGUI();
 				//initializeInfoGUI();
 				addActions();
@@ -367,7 +369,8 @@ public class MOPlacementListGUI extends CollapseableFileList
 			}
 			public void update()
 			{
-				fileName.setText(GroupCategoryManager.getCategory(data.get(0).getGroupCategoryID()).name().toString());
+				if(data.size() == 0) return;
+				fileName.setText(GroupCategoryManager.getCategory(groupID).name().toString());
 				super.update();
 			}
 			protected void initializeInfoGUI() 
@@ -430,8 +433,8 @@ public class MOPlacementListGUI extends CollapseableFileList
 				JMenuItem removeElem = new JMenuItem("Add Group");
 				removeElem.addActionListener(e -> 
 				{
-					int index = parent.data.getIndexForGroup(data.get(0).getGroupCategoryID());
-					MobGroup g = new MobGroup(index, data.get(0).getGroupCategoryID());
+					int index = parent.data.getIndexForGroup(groupID);
+					MobGroup g = new MobGroup(index, groupID);
 					parent.data.getMobGroups().add(g);
 					data.add(g);
 					subEntries.add(new GroupListGUI(g, padding + Settings.indentSize, this));

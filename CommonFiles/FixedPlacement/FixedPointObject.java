@@ -128,7 +128,7 @@ public class FixedPointObject implements Data
 		{
 			objectLine = "\t<<Object>> \"" + parent.name + "\"\n";
 		}
-		if(rot.xPos!=0.0||rot.yPos!=0.0||rot.zPos!=0.0)
+		if(rot.getXPos()!=0.0||rot.getYPos()!=0.0||rot.getZPos()!=0.0)
 		{
 			positionLine = "\t\t<<Position>> ";
 			positionLine += String.format("(%f,%f,%f)\n", round.format(rot.xPos), round.format(rot.zPos), round.format(rot.zPos));

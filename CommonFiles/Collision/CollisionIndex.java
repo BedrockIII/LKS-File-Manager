@@ -2,6 +2,7 @@ package CommonFiles.Collision;
 
 import java.nio.ByteBuffer;
 import bFM.Data;
+import bFM.Utils;
 
 class CollisionIndex implements Data
 {
@@ -9,20 +10,24 @@ class CollisionIndex implements Data
 	public short v2;
 	public short v3;
 	int offset;
-	public CollisionIndex(short v1, short v2, short v3) 
+	public Object tree;
+	public CollisionIndex(short v1, short v2, short v3, CollisionTree parent) 
 	{
+		tree = parent;
 		this.v1 = v1;
 		this.v2 = v2;
 		this.v3 = v3;
 	}
-	public CollisionIndex(ByteBuffer data) 
+	public CollisionIndex(ByteBuffer data, CollisionTree parent) 
 	{
+		tree = parent;
 		v1 = data.getShort();
 		v2 = data.getShort();
 		v3 = data.getShort();
 	}
-	public CollisionIndex(String line, int vertexOffset) 
+	public CollisionIndex(String line, int vertexOffset, CollisionTree parent) 
 	{
+		tree = parent;
 		offset = vertexOffset;
 		//System.out.println(vertexOffset);
 		if(line.indexOf('/')!=-1)
@@ -63,9 +68,9 @@ class CollisionIndex implements Data
 	public byte[] toBytes()
 	{
 		//orderIndex
-		byte[] ret = ColReader.longToBytes(v1, 2);
-		ret = bFM.Utils.mergeArrays(ret, ColReader.longToBytes(v2, 2));
-		ret = bFM.Utils.mergeArrays(ret, ColReader.longToBytes(v3, 2));
+		byte[] ret = Utils.longToBytes(v1, 2);
+		ret = Utils.mergeArrays(ret, Utils.longToBytes(v2, 2));
+		ret = Utils.mergeArrays(ret, Utils.longToBytes(v3, 2));
 		return ret;
 	}
 	public int[] getVerts() 

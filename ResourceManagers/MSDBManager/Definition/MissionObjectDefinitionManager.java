@@ -1,21 +1,23 @@
 package ResourceManagers.MSDBManager.Definition;
 
+import ResourceManagers.MSDBManager.Definition.AI.MobAiManager;
+import ResourceManagers.MSDBManager.Definition.Attack.MobAttackManager;
+import ResourceManagers.MSDBManager.Definition.Resource.MobResourceManager;
 import bFM.Data;
 
 public class MissionObjectDefinitionManager implements Data
 {
-	MobAiList AI;
-	MobResAsn Resources;
-	MobModList Definitions;
-	MobAttackList Attacks;
+	MobAiManager AI;
+	MobResourceManager Resources;
+	MobAttackManager Attacks;
 	MobDamageColList DamageCol;
 	MobPresetTableList PresetTable;
 	public MissionObjectDefinitionManager(byte[] ai, byte[] res, byte[] mod, byte[] AttackCol, byte[] AttackElem, byte[] AttackInfo, byte[] DamageCol, byte[] PresetTable)
 	{
-		this.AI = new MobAiList(ai);
-		this.Resources = new MobResAsn(res);
-		this.Definitions = new MobModList(mod);
-		this.Attacks = new MobAttackList(AttackInfo, AttackElem, AttackCol);
+		this.AI = new MobAiManager(ai);
+		this.Resources = new MobResourceManager(res, mod);
+		//this.Definitions = new MobModList(mod);
+		this.Attacks = new MobAttackManager(AttackInfo, AttackElem, AttackCol);
 		this.DamageCol = new MobDamageColList(DamageCol);
 		this.PresetTable = new MobPresetTableList(PresetTable);
 	}
@@ -49,11 +51,11 @@ public class MissionObjectDefinitionManager implements Data
 	}
 	public byte[] getResource() 
 	{
-		return Resources.toBytes();
+		return Resources.toResourceBytes();
 	}
 	public byte[] getDefinition()
 	{
-		return Definitions.toBytes();
+		return Resources.toModificationBytes();
 	}
 	public byte[] getAttackElement()
 	{
@@ -77,21 +79,17 @@ public class MissionObjectDefinitionManager implements Data
 	}
 	public String getModCodeByName(int code) 
 	{
-		return Definitions.getModCodeByName(code);
+		return Resources.getModCodeByName(code);
 	}
-	public MobAttackList getAttacks()
+	public MobAttackManager getAttacks()
 	{
 		return Attacks;
 	}
-	public MobResAsn getResources()
+	public MobResourceManager getResources()
 	{
 		return Resources;
 	}
-	public MobModList getDefinitions()
-	{
-		return Definitions;
-	}
-	public MobAiList getAis()
+	public MobAiManager getAis()
 	{
 		return AI;
 	}

@@ -7,7 +7,7 @@ import bFM.Data;
 
 class CollisionTree implements Data
 {
-	CollisionObject parent = null;
+	ColReader file = null;
 	final public static int maxTreeSize = 32;
 	float boundingBoxXMin;
 	float boundingBoxZMin;
@@ -18,33 +18,32 @@ class CollisionTree implements Data
 	int treeRefVal3;
 	int treeRefVal4;
 	CollisionTree[] forest = new CollisionTree[4];
-	//int indexAmount;
-	int indexPos;
 	ArrayList<CollisionIndex> faces = new ArrayList<CollisionIndex>();
 	byte[] indexData;
 	int indexSize;
 	ArrayList<CollisionTree> trees = new ArrayList<CollisionTree>();
 	public CollisionTree(ColReader file, ByteBuffer data, int ofs, int refVal) 
 	{
+		this.file = file;
 		if(refVal < 0) throw new IllegalArgumentException("Tree Depth Cannot be Negative. Depth: " + refVal);
-		int startPos = data + refVal * 48;
-		file.position(startPos);
+		int startPos = ofs + refVal * 48;
+		data.position(startPos);
 		bFM.Utils.DebugPrint("Tree Starting at: " + startPos + " with Depth: " + refVal);
-		boundingBoxXMin = file.getFloat(startPos);
-		boundingBoxXMax = file.getFloat(startPos + 4);
-		boundingBoxZMin = file.getFloat(startPos + 8);
-		boundingBoxZMax = file.getFloat(startPos + 12);
-		bFM.Utils.DebugPrint("Checking for SubTree1 At: " + file.position());
-		treeRefVal1 = file.getInt(startPos + 16);
-		bFM.Utils.DebugPrint("Checking for SubTree2 At: " + file.position());
-		treeRefVal2 = file.getInt(startPos + 20);
-		bFM.Utils.DebugPrint("Checking for SubTree3 At: " + file.position());
-		treeRefVal3 = file.getInt(startPos + 24);
-		bFM.Utils.DebugPrint("Checking for SubTree4 At: " + file.position());
-		treeRefVal4 = file.getInt(startPos + 28);
+		boundingBoxXMin = data.getFloat(startPos);
+		boundingBoxXMax = data.getFloat(startPos + 4);
+		boundingBoxZMin = data.getFloat(startPos + 8);
+		boundingBoxZMax = data.getFloat(startPos + 12);
+		bFM.Utils.DebugPrint("Checking for SubTree1 At: " + data.position());
+		treeRefVal1 = data.getInt(startPos + 16);
+		bFM.Utils.DebugPrint("Checking for SubTree2 At: " + data.position());
+		treeRefVal2 = data.getInt(startPos + 20);
+		bFM.Utils.DebugPrint("Checking for SubTree3 At: " + data.position());
+		treeRefVal3 = data.getInt(startPos + 24);
+		bFM.Utils.DebugPrint("Checking for SubTree4 At: " + data.position());
+		treeRefVal4 = data.getInt(startPos + 28);
 		if(treeRefVal1!=0)
 		{
-			forest[0] = new CollisionTree(file, data, treeRefVal1);
+			forest[0] = new CollisionTree(file, data, ofs, treeRefVal1);
 		}
 		else
 		{
@@ -53,7 +52,7 @@ class CollisionTree implements Data
 		}
 		if(treeRefVal2!=0)
 		{
-			forest[1] = new CollisionTree(file, data, treeRefVal2);
+			forest[1] = new CollisionTree(file, data, ofs, treeRefVal2);
 		}
 		else
 		{
@@ -62,7 +61,7 @@ class CollisionTree implements Data
 		}
 		if(treeRefVal3!=0)
 		{
-			forest[2] = new CollisionTree(file, data, treeRefVal3);
+			forest[2] = new CollisionTree(file, data, ofs, treeRefVal3);
 		}
 		else
 		{
@@ -71,24 +70,24 @@ class CollisionTree implements Data
 		}
 		if(treeRefVal4!=0)
 		{
-			forest[3] = new CollisionTree(file, data, treeRefVal4);
+			forest[3] = new CollisionTree(file, data, ofs, treeRefVal4);
 		}
 		else
 		{
 			bFM.Utils.DebugPrint("Checking for SubTree4 Not Found");
 			forest[3] = null;
 		}
-		int indexAmount = file.getInt(startPos + 32);
-		indexPos = file.getInt(startPos + 36);
-		if(indexAmount > 0 && indexPos > 0) makeIndex(file, indexAmount);
+		int indexAmount = data.getInt(startPos + 32);
+		int indexPos = data.getInt(startPos + 36);
+		if(indexAmount > 0 && indexPos > 0) makeIndex(data, indexAmount, indexPos);
 	}
-	public CollisionTree(CollisionObject collisionObject) 
+	public CollisionTree(ColReader collisionObject) 
 	{
-		parent = collisionObject;
-		boundingBoxXMin = Float.MAX_VALUE;
+		file = collisionObject;
+		boundingBoxXMin = -Float.MAX_VALUE;
 		boundingBoxZMin = -Float.MAX_VALUE;
 		boundingBoxXMax = Float.MAX_VALUE;
-		boundingBoxZMax = -Float.MAX_VALUE;
+		boundingBoxZMax = Float.MAX_VALUE;
 		treeRefVal1 = 0;
 		treeRefVal2 = 0;
 		treeRefVal3 = 0;
@@ -98,18 +97,7 @@ class CollisionTree implements Data
 	{
 		return treeRefVal1!=0||treeRefVal2!=0||treeRefVal3!=0||treeRefVal4!=0;
 	}
-	public void updateTree(int indexAmount, int indexPos)
-	{
-		
-		//this.indexAmount = indexAmount;
-		this.indexPos = indexPos;
-		if(getMaxIndex()==-1) indexPos = 0;
-	}
-	public void updateTree(int indexPos)
-	{
-		this.indexPos = indexPos;
-	}
-	private void makeIndex(ByteBuffer data, int size) 
+	private void makeIndex(ByteBuffer data, int size, int indexPos) 
 	{
 		if(data.limit() < indexPos || indexPos < 0)
 		{
@@ -120,7 +108,9 @@ class CollisionTree implements Data
 		data.position(indexPos);
 		for(int i = 0; i<size; i++)
 		{
-			faces.add(new CollisionIndex(data));
+			CollisionIndex index = new CollisionIndex(data, this);
+			faces.add(index);
+			file.register(index);
 		}
 	}
 	public int getIndexDataSize()
@@ -216,10 +206,6 @@ class CollisionTree implements Data
 		ret += this.toString(offset);
 		return ret;
 	}
-	public void setIndexPos(int indexPos) 
-	{
-		this.indexPos = indexPos;
-	}
 	public boolean equals(String name) 
 	{
 		throw new UnsupportedOperationException("equals() should not be called on type " + this.getClass());
@@ -230,7 +216,11 @@ class CollisionTree implements Data
 	}
 	public byte[] toBytes() 
 	{
-		if(faces.size()==0)indexPos=0;
+		int indexPos=0;
+		if(faces.size()!=0)
+		{
+			indexPos = file.getIndex(faces.get(0));
+		}
 		ByteBuffer ret = ByteBuffer.allocate(48);
 		ret.putFloat(boundingBoxXMin);
 		ret.putFloat(boundingBoxXMax);
@@ -268,17 +258,35 @@ class CollisionTree implements Data
 	}
 	public CollisionIndex addFaceLine(String line, int vertexCount) 
 	{
-		if(parent == null) 
+		if(file == null) 
 		{
 			throw(new UnsupportedOperationException("This Shouldn't Happen, addFaceLine(String line, int vertexCount) " + getClass()));
 		}
-		CollisionIndex face = new CollisionIndex(line, vertexCount);
+		CollisionIndex face = new CollisionIndex(line, vertexCount, this);
 		faces.add(face);
-		boundingBoxXMin = Math.min(boundingBoxXMin, parent.getMinX(face));
-		boundingBoxZMin = Math.min(boundingBoxZMin, parent.getMinZ(face));
-		boundingBoxXMax = Math.max(boundingBoxXMax, parent.getMaxX(face));
-		boundingBoxZMax = Math.max(boundingBoxZMax, parent.getMaxZ(face));
-		
+		file.register(face);
 		return face;
+	}
+	public byte[] toIndexBytes() 
+	{
+		int size = faces.size() * ColReader.CollisionSize.COL_INDEX.size;
+		size = ((size+15)/16)*16;
+		ByteBuffer ret = ByteBuffer.allocate(size);
+		for(CollisionIndex i : faces)
+		{
+			ret.put(i.toBytes());
+		}
+		return ret.array();
+	}
+	protected void setBounds(float[] boundingBox)
+	{
+		boundingBoxXMin = boundingBox[3];
+		boundingBoxZMin = boundingBox[5];
+		boundingBoxXMax = boundingBox[0];
+		boundingBoxZMax = boundingBox[2];
+		for(CollisionTree t : forest)
+		{
+			if(t != null) t.setBounds(boundingBox);
+		}
 	}
 }

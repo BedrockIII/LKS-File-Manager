@@ -1,4 +1,4 @@
-package ResourceManagers.MSDBManager.Definition;
+package ResourceManagers.MSDBManager.Definition.Attack;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;

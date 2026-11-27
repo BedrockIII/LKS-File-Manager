@@ -103,8 +103,8 @@ public class GroupInfoGUI extends GenericFileInfoGUI
 		add(new LabeledInputBox("Object Count: ",  objectCount), layout);
 		add(new LabeledInputBox("Group Num 1: ",  num1), layout);
 		add(new LabeledInputBox("Group Num 4: ",  num4), layout);
-		add(new LabeledInputBox("Group Num 5: ",  num6), layout);
-		add(new LabeledInputBox("Group Num 6: ",  num7), layout);
+		add(new LabeledInputBox("Summon Group ID: ",  num6), layout);
+		add(new LabeledInputBox("Percent Chance to Summon Group: ",  num7), layout);
 		add(new LabeledInputBox("Group Num 8: ",  num8), layout);
 		layout.weighty = 1.0;
 		add(new LabeledInputBox("Group Num 9: ",  num9), layout);

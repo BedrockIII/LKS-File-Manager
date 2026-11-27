@@ -1,19 +1,19 @@
-package GUI.FileInfo.MissionDataBase;
+package GUI.FileInfo.MissionDataBase.Definition.AI;
 
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import javax.swing.JLabel;
 import GUI.LabeledInputBox;
 import GUI.FileInfo.GenericFileInfoGUI;
-import ResourceManagers.MSDBManager.Definition.MobAttackList;
+import ResourceManagers.MSDBManager.Definition.AI.MobAiManager;
 import bFM.Settings;
 
 @SuppressWarnings("serial")
-public class AttacksInfoGUI extends GenericFileInfoGUI 
+public class AiManagerInfoGUI extends GenericFileInfoGUI 
 {
-	MobAttackList object = null;
-	JLabel objectCount;
-	public AttacksInfoGUI(MobAttackList attacks) 
+	MobAiManager object = null;
+	JLabel aiCount;
+	public AiManagerInfoGUI(MobAiManager attacks) 
 	{
 		object = attacks;
 		makeGUI();
@@ -21,7 +21,7 @@ public class AttacksInfoGUI extends GenericFileInfoGUI
 	}
 	private void makeGUI()
 	{
-		objectCount = new JLabel("" + object.getAttacks().size());
+		aiCount = new JLabel("" + object.getAI().size());
 	}
 	private void addGUI()
 	{
@@ -29,11 +29,11 @@ public class AttacksInfoGUI extends GenericFileInfoGUI
 		setLayout(new GridBagLayout());
 		GridBagConstraints layout = Settings.getDefaultConstraints();
 		layout.weighty = 1.0;
-		add(new LabeledInputBox("Attack Count: ",  objectCount), layout);
+		add(new LabeledInputBox("AI Count: ",  aiCount), layout);
 	}
 	public void update()
 	{
-		objectCount.setText("" + object.getAttacks().size());
+		aiCount.setText("" + object.getAI().size());
 		super.update();
 	}
 }

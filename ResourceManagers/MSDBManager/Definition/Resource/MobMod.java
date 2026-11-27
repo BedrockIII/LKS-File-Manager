@@ -1,12 +1,16 @@
-package ResourceManagers.MSDBManager.Definition;
+package ResourceManagers.MSDBManager.Definition.Resource;
 
 import java.nio.ByteBuffer;
 import java.util.Arrays;
 
+import bFM.Data;
 import bFM.Utils;
 
-public class MobMod 
+public class MobMod implements Data
 {
+	MobResourceManager file;
+	MobRes parent;
+	
 	int modCode = -1;
 	int summonIDOnDeath = -1; //becomes this UMA when activated
 	int health = -1;
@@ -29,7 +33,7 @@ public class MobMod
 	int MissionTypeFlags1 = 0;
 	int StackLimit = 20;
 	int EffectVulnerabilityFlags = 514;
-	int ModelResourceID = -1;
+	//int ModelResourceID = -1;
 	/*
 	0x0001;Small Smoke when spawned
 	0x0002;
@@ -111,8 +115,9 @@ public class MobMod
 	byte num25b = 0;
 	float num26 = 0;
 	String name;//32
-	public MobMod(byte[] data)
+	public MobMod(byte[] data, MobResourceManager file)
 	{
+		this.file = file;
 		ByteBuffer data2 = ByteBuffer.wrap(data);
 		modCode = bFM.Utils.getShort(data, 0);
 		summonIDOnDeath= bFM.Utils.getShort(data, 2);
@@ -126,7 +131,8 @@ public class MobMod
 		MissionTypeFlags1 = bFM.Utils.getShort(data, 18);
 		StackLimit = bFM.Utils.getShort(data, 20);
 		EffectVulnerabilityFlags = bFM.Utils.getShort(data, 22);
-		ModelResourceID = data2.getInt(24);
+		int ModelResourceID = data2.getInt(24);
+		file.getResource(ModelResourceID).addModification(this);
 		BasicAttackID = bFM.Utils.getShort(data, 28);
 		num15a = data[30];
 		MissionTypeFlags2 = data[31];
@@ -174,7 +180,7 @@ public class MobMod
 		MissionTypeFlags1 = getInt(9);
 		StackLimit = getInt(10);
 		EffectVulnerabilityFlags = getInt(11);
-		ModelResourceID = getInt(13);
+		//ModelResourceID = getInt(13);
 		BasicAttackID = getInt(14);
 		//num15 = getInt(15);
 		//num16 = getInt(16);
@@ -244,7 +250,7 @@ public class MobMod
 		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(2).putShort((short) MissionTypeFlags1).array());
 		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(2).putShort((short) StackLimit).array());
 		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(2).putShort((short) EffectVulnerabilityFlags).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(ModelResourceID).array());
+		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(parent.code).array());
 		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(2).putShort((short) BasicAttackID).array());
 		ret = bFM.Utils.mergeArrays(ret, num15a);
 		ret = bFM.Utils.mergeArrays(ret, MissionTypeFlags2);
@@ -304,7 +310,7 @@ public class MobMod
 		if(MissionTypeFlags1 != 0) ret += "\t<<Mission Type Flags 1>> " + MissionTypeFlags1 + "\n";
 		if(StackLimit != 20) ret += "\t<<Stack Limit>> " + StackLimit + "\n";
 		if(EffectVulnerabilityFlags != 514) ret += "\t<<Effect Vulnerability Flags>> " + EffectVulnerabilityFlags + "\n";
-		if(ModelResourceID != -1) ret += "\t<<Model Resource ID>> " + ModelResourceID + "\n";
+		if(parent.code != -1) ret += "\t<<Model Resource ID>> " + parent.code + "\n";
 		if(BasicAttackID != -1) ret += "\t<<Basic Attack ID>> " + BasicAttackID + "\n";
 		if(num15a != 0) ret += "\t<<Num 15a>> " + num15a + "\n";
 		if(MissionTypeFlags2 != 0) ret += "\t<<Mission Type Flags 2>> " + MissionTypeFlags2 + "\n";
@@ -346,7 +352,7 @@ public class MobMod
 		else if(line.indexOf("<<Mission Type Flags 1>>") != -1) MissionTypeFlags1 = bFM.Utils.formatFlag(line);
 		else if(line.indexOf("<<Stack Limit>>") != -1) StackLimit = bFM.Utils.formatFlag(line);
 		else if(line.indexOf("<<Effect Vulnerability Flags>>") != -1) EffectVulnerabilityFlags = bFM.Utils.formatFlag(line);
-		else if(line.indexOf("<<Model Resource ID>>") != -1) ModelResourceID = bFM.Utils.formatFlag(line);
+		else if(line.indexOf("<<Model Resource ID>>") != -1) file.getResource(Utils.formatFlag(line)).addModification(this);
 		else if(line.indexOf("<<Basic Attack ID>>") != -1) BasicAttackID = bFM.Utils.formatFlag(line);
 		else if(line.indexOf("<<Num 15a>>") != -1) num15a = (byte) bFM.Utils.formatFlag(line);
 		else if(line.indexOf("<<Mission Type Flags 2>>") != -1) MissionTypeFlags2 = (byte) bFM.Utils.formatFlag(line);
@@ -371,5 +377,243 @@ public class MobMod
 		else if(line.indexOf("<<Num 25a>>") != -1) num25a = (byte) bFM.Utils.formatFlag(line);
 		else if(line.indexOf("<<Num 25b>>") != -1) num25b = (byte) bFM.Utils.formatFlag(line);
 		else if(line.indexOf("<<Num 26>>") != -1) num26 = bFM.Utils.formatFloat(line);
+	}
+	public void setParent(MobRes Resource)
+	{
+		parent = Resource;
+	}
+	public void setData(byte[] data) 
+	{
+		throw new UnsupportedOperationException("setData(byte[] data) should not be called on type " + this.getClass());
+	}
+	public int getSize() 
+	{
+		throw new UnsupportedOperationException("getSize() should not be called on type " + this.getClass());
+	}
+	public String getName()
+	{
+		return name;
+	}
+	public int getSummonIDOnDeath() {
+		return summonIDOnDeath;
+	}
+	public void setSummonIDOnDeath(int summonIDOnDeath) {
+		this.summonIDOnDeath = summonIDOnDeath;
+	}
+	public int getHealth() {
+		return health;
+	}
+	public void setHealth(int health) {
+		this.health = health;
+	}
+	public int getNum3() {
+		return num3;
+	}
+	public void setNum3(int num3) {
+		this.num3 = num3;
+	}
+	public int getLootTableID() {
+		return LootTableID;
+	}
+	public void setLootTableID(int lootTableID) {
+		LootTableID = lootTableID;
+	}
+	public int getReferenceSaveDataArrayID() {
+		return ReferenceSaveDataArrayID;
+	}
+	public void setReferenceSaveDataArrayID(int referenceSaveDataArrayID) {
+		ReferenceSaveDataArrayID = referenceSaveDataArrayID;
+	}
+	public int getNum6() {
+		return num6;
+	}
+	public void setNum6(int num6) {
+		this.num6 = num6;
+	}
+	public int getNum7() {
+		return num7;
+	}
+	public void setNum7(int num7) {
+		this.num7 = num7;
+	}
+	public int getNum8() {
+		return num8;
+	}
+	public void setNum8(int num8) {
+		this.num8 = num8;
+	}
+	public int getMissionTypeFlags1() {
+		return MissionTypeFlags1;
+	}
+	public void setMissionTypeFlags1(int missionTypeFlags1) {
+		MissionTypeFlags1 = missionTypeFlags1;
+	}
+	public int getStackLimit() {
+		return StackLimit;
+	}
+	public void setStackLimit(int stackLimit) {
+		StackLimit = stackLimit;
+	}
+	public int getEffectVulnerabilityFlags() {
+		return EffectVulnerabilityFlags;
+	}
+	public void setEffectVulnerabilityFlags(int effectVulnerabilityFlags) {
+		EffectVulnerabilityFlags = effectVulnerabilityFlags;
+	}
+	public int getBasicAttackID() {
+		return BasicAttackID;
+	}
+	public void setBasicAttackID(int basicAttackID) {
+		BasicAttackID = basicAttackID;
+	}
+	public byte getNum15a() {
+		return num15a;
+	}
+	public void setNum15a(byte num15a) {
+		this.num15a = num15a;
+	}
+	public byte getMissionTypeFlags2() {
+		return MissionTypeFlags2;
+	}
+	public void setMissionTypeFlags2(byte missionTypeFlags2) {
+		MissionTypeFlags2 = missionTypeFlags2;
+	}
+	public byte getMissionType() {
+		return MissionType;
+	}
+	public void setMissionType(byte missionType) {
+		MissionType = missionType;
+	}
+	public byte getEntranceFlags() {
+		return EntranceFlags;
+	}
+	public void setEntranceFlags(byte entranceFlags) {
+		EntranceFlags = entranceFlags;
+	}
+	public byte getDisapearanceFlags() {
+		return DisapearanceFlags;
+	}
+	public void setDisapearanceFlags(byte disapearanceFlags) {
+		DisapearanceFlags = disapearanceFlags;
+	}
+	public byte getNum17b() {
+		return num17b;
+	}
+	public void setNum17b(byte num17b) {
+		this.num17b = num17b;
+	}
+	public byte getMapIconType() {
+		return MapIconType;
+	}
+	public void setMapIconType(byte mapIconType) {
+		MapIconType = mapIconType;
+	}
+	public byte getLightType() {
+		return LightType;
+	}
+	public void setLightType(byte lightType) {
+		LightType = lightType;
+	}
+	public byte getHPDisplayType() {
+		return HPDisplayType;
+	}
+	public void setHPDisplayType(byte hPDisplayType) {
+		HPDisplayType = hPDisplayType;
+	}
+	public byte getNPCReactionLimit() {
+		return NPCReactionLimit;
+	}
+	public void setNPCReactionLimit(byte nPCReactionLimit) {
+		NPCReactionLimit = nPCReactionLimit;
+	}
+	public byte getIdleMovementSpeedTableIndex() {
+		return IdleMovementSpeedTableIndex;
+	}
+	public void setIdleMovementSpeedTableIndex(byte idleMovementSpeedTableIndex) {
+		IdleMovementSpeedTableIndex = idleMovementSpeedTableIndex;
+	}
+	public byte getIdleRotationSpeedTableIndex() {
+		return IdleRotationSpeedTableIndex;
+	}
+	public void setIdleRotationSpeedTableIndex(byte idleRotationSpeedTableIndex) {
+		IdleRotationSpeedTableIndex = idleRotationSpeedTableIndex;
+	}
+	public byte getAttackMovementSpeedTableIndex() {
+		return AttackMovementSpeedTableIndex;
+	}
+	public void setAttackMovementSpeedTableIndex(byte attackMovementSpeedTableIndex) {
+		AttackMovementSpeedTableIndex = attackMovementSpeedTableIndex;
+	}
+	public byte getAttackRotationSpeedTableIndex() {
+		return AttackRotationSpeedTableIndex;
+	}
+	public void setAttackRotationSpeedTableIndex(byte attackRotationSpeedTableIndex) {
+		AttackRotationSpeedTableIndex = attackRotationSpeedTableIndex;
+	}
+	public byte getNum22a() {
+		return num22a;
+	}
+	public void setNum22a(byte num22a) {
+		this.num22a = num22a;
+	}
+	public byte getHPDisplayDuringState() {
+		return HPDisplayDuringState;
+	}
+	public void setHPDisplayDuringState(byte hPDisplayDuringState) {
+		HPDisplayDuringState = hPDisplayDuringState;
+	}
+	public byte getStateMapIconType() {
+		return StateMapIconType;
+	}
+	public void setStateMapIconType(byte stateMapIconType) {
+		StateMapIconType = stateMapIconType;
+	}
+	public byte getDiscoveryLogType() {
+		return DiscoveryLogType;
+	}
+	public void setDiscoveryLogType(byte discoveryLogType) {
+		DiscoveryLogType = discoveryLogType;
+	}
+	public byte getNum24a() {
+		return num24a;
+	}
+	public void setNum24a(byte num24a) {
+		this.num24a = num24a;
+	}
+	public byte getNum24b() {
+		return num24b;
+	}
+	public void setNum24b(byte num24b) {
+		this.num24b = num24b;
+	}
+	public byte getNum25a() {
+		return num25a;
+	}
+	public void setNum25a(byte num25a) {
+		this.num25a = num25a;
+	}
+	public byte getNum25b() {
+		return num25b;
+	}
+	public void setNum25b(byte num25b) {
+		this.num25b = num25b;
+	}
+	public float getNum26() {
+		return num26;
+	}
+	public void setNum26(float num26) {
+		this.num26 = num26;
+	}
+	public String getModLine() {
+		return modLine;
+	}
+	public void setModLine(String modLine) {
+		this.modLine = modLine;
+	}
+	public void setModCode(int modCode) {
+		this.modCode = modCode;
+	}
+	public void setName(String name) {
+		this.name = name;
 	}
 }

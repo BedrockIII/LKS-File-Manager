@@ -1,13 +1,16 @@
-package ResourceManagers.MSDBManager.Definition;
+package ResourceManagers.MSDBManager.Definition.Resource;
 
 import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
+import java.util.ArrayList;
 import java.util.Arrays;
 
+import bFM.Data;
 import bFM.Utils;
 
-public class MobRes 
+public class MobRes implements Data
 {
+	ArrayList<MobMod> Modifications = new ArrayList<MobMod>();
 	String location = ""; //First 32 Bytes
 	String name = ""; //Next 32 Bytes
 	int code = -1; //Next 2 Bytes
@@ -20,6 +23,10 @@ public class MobRes
 	float soundSizeOrVolume2 = 0; //Next 4 Bytes
 	float num7 = 0;
 	String soundType = ""; //Next 16 Bytes
+	public MobRes() 
+	{
+		
+	}
 	public MobRes(byte[] data) 
 	{
 		location = Utils.decodeBytesToString(Utils.removeEmptySpace(Arrays.copyOfRange(data, 0, 32)));
@@ -75,9 +82,6 @@ public class MobRes
 		ret = ret1;
 		return ret;
 	}
-	public MobRes() 
-	{
-	}
 	public String toCSV()
 	{
 		return "Monster Resource " + code +": \"" +location + "\", \"" +name + "\", " +aiCode + ", " +memSize + ", " +num4 + ", " +num5 + ", " +num6 + ", " +soundSizeOrVolume1+ ", " +soundSizeOrVolume2+ ", " + num7 + ", \"" +soundType+"\"\n";
@@ -116,5 +120,26 @@ public class MobRes
 		if(soundType.equals("") == false) ret += "\t<<Sound Effect>> \"" + soundType + "\"\n";
 		return ret;
 		//if( != -1) ret += "<<\t>> " +  + "\n";
+	}
+	public ArrayList<MobMod> getModifications()
+	{
+		return Modifications;
+	}
+	public void addModification(MobMod Modification)
+	{
+		Modifications.add(Modification);
+		Modification.setParent(this);
+	}
+	public void setData(byte[] data) 
+	{
+		throw new UnsupportedOperationException("setData(byte[] data) should not be called on type " + this.getClass());
+	}
+	public int getSize() 
+	{
+		throw new UnsupportedOperationException("getSize() should not be called on type " + this.getClass());
+	}
+	public String getName()
+	{
+		return name;
 	}
 }

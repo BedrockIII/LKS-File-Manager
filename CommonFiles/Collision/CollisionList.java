@@ -11,11 +11,8 @@ public class CollisionList
 	{
 		this.file = file;
 		ColReader.DebugPrint("List Position: " + ofs);
-		//ColReader.DebugPrint("List Exists: " + ());
-		
 		
 		int treePos = data.getInt(ofs);
-		//bFM.Utils.DebugPrint("Tree Position Position: " + listPos);
 		if(treePos > 0)
 		{
 			bFM.Utils.DebugPrint("Tree Position: " + treePos);
@@ -25,5 +22,24 @@ public class CollisionList
 				file.register(Tree);
 			}
 		}
+	}
+	public CollisionList(ColReader file)
+	{
+		this.file = file;
+		Tree = new CollisionTree(file);
+		file.register(Tree);
+	}
+	public byte[] toBytes()
+	{
+		ByteBuffer ret = ByteBuffer.allocate(32);
+		ret.putInt(4, 0);
+		ret.putInt(0, file.getIndex(Tree));
+		ret.putInt(8, 0xaaaaaaaa);
+		ret.putInt(12, 0xaaaaaaaa);
+		ret.putInt(16, 0xaaaaaaaa);
+		ret.putInt(20, 0xaaaaaaaa);
+		ret.putInt(24, 0xaaaaaaaa);
+		ret.putInt(28, 0xaaaaaaaa);
+		return ret.array();
 	}
 }

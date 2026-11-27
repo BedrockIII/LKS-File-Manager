@@ -130,12 +130,14 @@ public class SplitPanel extends JPanel
 	public void setRightComponent(JComponent right) 
 	{
 		this.right = right;
+		addGUI();
 		update();
 		setTheme();
 	}
 	public void setLeftComponent(JComponent left) 
 	{
 		this.left = left;
+		addGUI();
 		update();
 		setTheme();
 	}

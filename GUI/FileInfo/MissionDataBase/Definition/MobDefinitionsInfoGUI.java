@@ -1,4 +1,4 @@
-package GUI.FileInfo.MissionDataBase;
+package GUI.FileInfo.MissionDataBase.Definition;
 
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -28,7 +28,7 @@ public class MobDefinitionsInfoGUI extends GenericFileInfoGUI
 	{
 		attackCount = new JLabel("" + object.getAttacks().getAttacks().size());
 		resCount = new JLabel("" + object.getResources().getResources().size());
-		modCount = new JLabel("" + object.getDefinitions().getSize());
+		//modCount = new JLabel("" + object.getDefinitions().getSize());
 		aiCount = new JLabel("" + object.getAis().getSize());
 		tableCount = new JLabel("" + object.getPresetTable().getSize());
 		damageCount = new JLabel("" + object.getDamageCols().getSize());
@@ -50,7 +50,7 @@ public class MobDefinitionsInfoGUI extends GenericFileInfoGUI
 	{
 		attackCount.setText("" + object.getAttacks().getAttacks().size());
 		resCount.setText("" + object.getResources().getResources().size());
-		modCount.setText("" + object.getDefinitions().getSize());
+		//modCount.setText("" + object.getDefinitions().getSize());
 		aiCount.setText("" + object.getAis().getSize());
 		tableCount.setText("" + object.getPresetTable().getSize());
 		damageCount.setText("" + object.getDamageCols().getSize());

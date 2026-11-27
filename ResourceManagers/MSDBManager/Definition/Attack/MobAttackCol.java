@@ -1,4 +1,4 @@
-package ResourceManagers.MSDBManager.Definition;
+package ResourceManagers.MSDBManager.Definition.Attack;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -11,7 +11,7 @@ import bFM.Utils;
 
 public class MobAttackCol implements Data, Nameable 
 {
-	int attackCode = -1;
+	int AttackElementID = -1;
 	int num1 = -1;
 	String boneAttachmentName = "null";//16 bytes
 	float num2 = 9999.9f;
@@ -20,7 +20,7 @@ public class MobAttackCol implements Data, Nameable
 	float num5 = 9999.9f;
 	public MobAttackCol(byte[] data)
 	{
-		attackCode = Utils.getShort(data, 0);
+		AttackElementID = Utils.getShort(data, 0);
 		num1 = Utils.getShort(data, 2);
 		boneAttachmentName = Utils.decodeBytesToString(bFM.Utils.removeEmptySpace(Arrays.copyOfRange(data, 4, 20)));
 		num2 = ByteBuffer.wrap(data).order(ByteOrder.BIG_ENDIAN).getFloat(20);
@@ -32,7 +32,7 @@ public class MobAttackCol implements Data, Nameable
 	{
 		// Parse from CSV
 		String[] data = Utils.toStrArr(line);
-		attackCode = Utils.strToInt(data[0]);
+		AttackElementID = Utils.strToInt(data[0]);
 		//System.out.println(data[0]);
 		num1 = Utils.strToInt(data[1]);
 		boneAttachmentName = Utils.formatString(data[2]);
@@ -46,11 +46,11 @@ public class MobAttackCol implements Data, Nameable
 	}
 	public String toString()
 	{
-		return "Attack Collision "+attackCode +": "+num1 +", \""+boneAttachmentName+"\", "+num2 + ", "+num3 + ", "+num4 + ", "+num5 + "\n";
+		return "Attack Collision "+AttackElementID +": "+num1 +", \""+boneAttachmentName+"\", "+num2 + ", "+num3 + ", "+num4 + ", "+num5 + "\n";
 	}
 	public byte[] toBytes() 
 	{
-		byte[] ret = Utils.toByteArr(attackCode, 2);
+		byte[] ret = Utils.toByteArr(AttackElementID, 2);
 		ret = Utils.mergeArrays(ret, Utils.toByteArr(num1, 2));
 		try {
 			ret = Utils.mergeArrays(ret, Utils.encodeStringToBytes(boneAttachmentName, Charset.forName("Shift-JIS")));
@@ -115,11 +115,18 @@ public class MobAttackCol implements Data, Nameable
 	public void setNum5(float num5) {
 		this.num5 = num5;
 	}
-	public void setAttackCode(int attackCode) {
-		this.attackCode = attackCode;
+	public void setAttackElementID(int attackCode) {
+		this.AttackElementID = attackCode;
+	}
+	public int getAttackElementID() {
+		return AttackElementID;
 	}
 	public String getName()
 	{
 		return boneAttachmentName;
+	}
+	public String toCSV()
+	{
+		return ", " + boneAttachmentName + ", " + AttackElementID + ", " + num1 + ", " + num2 + ", " + num3 + ", " + num4 + ", " + num5;
 	}
 }

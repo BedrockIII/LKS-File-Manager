@@ -2,12 +2,12 @@ package CommonFiles.Collision;
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
-import java.nio.charset.MalformedInputException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
+import CommonFiles.Main;
 import bFM.OpenedFile;
 import bFM.Utils;
 
@@ -58,9 +58,9 @@ public class ColReader implements OpenedFile
 	public ColReader(String name)
 	{
 		this.name = name;
-		CollisionObjects.add(new CollisionObject("Collision",-1, 0));
-		CollisionObjects.add(new CollisionObject("Ground", 0, 1));
-		CollisionObjects.add(new CollisionObject("Wall", 0, 2));
+		CollisionObjects.add(new CollisionObject("Collision",-1, 0, this));
+		CollisionObjects.add(new CollisionObject("Ground", 0, 1, this));
+		CollisionObjects.add(new CollisionObject("Wall", 0, 2, this));
 	}
 	public ColReader(byte[] file, String name)
 	{
@@ -94,7 +94,7 @@ public class ColReader implements OpenedFile
 			DebugPrint("File Index: " + i);
 			try
 			{
-				CollisionObjects.add(new CollisionObject(this, offset, data));
+				CollisionObjects.add(new CollisionObject(this, data, offset));
 			}
 			catch(IllegalArgumentException e)
 			{
@@ -103,87 +103,29 @@ public class ColReader implements OpenedFile
 			}
 		}
 	}
-	
-	
-	
-	private void updateColObject(CollisionObject object)
+	public byte[] toBytes()
 	{
-		int otherObjectPos = 0;
-		int vertexPos = 0;
-		int headerPos = 0;
-		int listPos = 0;
-		int treePos = 0;
-		int indexPos = 0;
-		int pos = 96;
-		pos +=160*CollisionObjects.size();
-		otherObjectPos = pos;
-		for(int i = 0; i<CollisionObjects.size(); i++)
+		for(int i = CollisionObjects.size()-1; i >=0; i--)
 		{
-			if (CollisionObjects.get(i).equals(object)) 
-			{
-				otherObjectPos = pos;
-			}
-			pos+=160*CollisionObjects.get(i).amountNormalObjects;
+			if(CollisionObjects.get(i) == null) CollisionObjects.remove(i);
 		}
-		//bFM.Utils.DebugPrint("Calculated Head Pos: " + pos);
-		pos+=32;
-		for(int i = 0; i<CollisionObjects.size(); i++)
+		for(int i = CollisionAttributes.size()-1; i >=0; i--)
 		{
-			if (CollisionObjects.get(i).equals(object)) 
-			{
-				headerPos = pos;
-			}
-			pos+=CollisionObjects.get(i).getHeaderDataSize();
+			if(CollisionAttributes.get(i) == null) CollisionAttributes.remove(i);
 		}
-		//bFM.Utils.DebugPrint("Calculated List Pos: " + pos);
-		pos+=32;
-		for(int i = 0; i<CollisionObjects.size(); i++)
+		for(int i = CollisionHeaders.size()-1; i >=0; i--)
 		{
-			if (CollisionObjects.get(i).equals(object)) 
-			{
-				listPos = pos;
-			}
-			pos+=32*CollisionObjects.get(i).getListAmount();
+			if(CollisionHeaders.get(i) == null) CollisionHeaders.remove(i);
 		}
-		//bFM.Utils.DebugPrint("Calculated Tree Pos: " + pos);
-		pos+=32;
-		for(int i = 0; i<CollisionObjects.size(); i++)
+		for(int i = CollisionLists.size()-1; i >=0; i--)
 		{
-			if (CollisionObjects.get(i).equals(object)) 
-			{
-				treePos = pos;
-			}
-			pos+=CollisionObjects.get(i).getTreeDataSize();
+			if(CollisionLists.get(i) == null) CollisionLists.remove(i);
 		}
-		//bFM.Utils.DebugPrint("Calculated Index Pos: " + pos);
-		pos+=32;
-		for(int i = 0; i<CollisionObjects.size(); i++)
+		for(int i = CollisionTrees.size()-1; i >=0; i--)
 		{
-			if (CollisionObjects.get(i).equals(object)) 
-			{
-				indexPos = pos;
-			}
-			pos+=CollisionObjects.get(i).getIndexSize();
+			if(CollisionTrees.get(i) == null) CollisionTrees.remove(i);
 		}
-		//bFM.Utils.DebugPrint("Calculated Vertex Pos: " + pos);
-		pos+=32;
-		for(int i = 0; i<CollisionObjects.size(); i++)
-		{
-			if (CollisionObjects.get(i).equals(object)) 
-			{
-				vertexPos = pos;
-			}
-			pos+=CollisionObjects.get(i).getVertexDataSize();
-		}
-		object.updatePositions(otherObjectPos, headerPos, listPos, treePos, indexPos, vertexPos);
-	}
-	public byte[] getBytes()
-	{
-		for(int i = 0; i<CollisionObjects.size(); i++)
-		{
-			updateColObject(CollisionObjects.get(i));
-		}
-		byte[] ret = new byte[startPos];
+		byte[] ret = new byte[CollisionSize.COL_FILE_HEADER.size];
 		for(int i = 0; i<type.length(); i++)
 		{
 			ret[i] = (byte) type.charAt(i);
@@ -192,53 +134,55 @@ public class ColReader implements OpenedFile
 		{
 			ret[i+32] = (byte) colName.charAt(i);
 		}
-		byte[] num = longToBytes(CollisionObjects.size(), 4);
+		byte[] num = Utils.longToBytes(CollisionObjects.size(), 4);
 		for(int i = 0; i<num.length; i++)
 		{
 			ret[67-i] = num[num.length-i-1];
 		}
-		 num = longToBytes(startPos, 4);
+		num = Utils.longToBytes(CollisionSize.COL_FILE_HEADER.size, 4);
 		for(int i = 0; i<num.length; i++)
 		{
 			ret[71-i] = num[num.length-i-1];
 		}
-		for(int i = 0; i<CollisionObjects.size(); i++)
+		for(CollisionObject c : CollisionObjects)
 		{
-			ret = bFM.Utils.mergeArrays(ret, CollisionObjects.get(i).getObjects());
+			if(c != null)
+				ret = bFM.Utils.mergeArrays(ret, c.toBytes());
 		}
-		for(int i = 0; i<CollisionObjects.size(); i++)
+		for(CollisionMaterial a : CollisionAttributes)
 		{
-			ret = bFM.Utils.mergeArrays(ret, CollisionObjects.get(i).getOtherObjects());
+			ret = bFM.Utils.mergeArrays(ret, a.toBytes());
 		}
-		//bFM.Utils.DebugPrint("Head Pos: " + ret.length);
 		ret = bFM.Utils.mergeArrays(ret, bFM.Utils.mergeArrays(Utils.encodeStringToBytes("HEAD"), new byte[28]));
-		for(int i = 0; i<CollisionObjects.size(); i++)
+		for(CollisionHeader h : CollisionHeaders)
 		{
-			ret = bFM.Utils.mergeArrays(ret, CollisionObjects.get(i).getHeader());
+			ret = bFM.Utils.mergeArrays(ret, h.toBytes());
 		}
-		//bFM.Utils.DebugPrint("List Pos: " + ret.length);
 		ret = bFM.Utils.mergeArrays(ret, bFM.Utils.mergeArrays(Utils.encodeStringToBytes("LIST"), new byte[28]));
-		for(int i = 0; i<CollisionObjects.size(); i++)
+		for(CollisionList l : CollisionLists)
 		{
-			ret = bFM.Utils.mergeArrays(ret, CollisionObjects.get(i).getList());
+			ret = bFM.Utils.mergeArrays(ret, l.toBytes());
 		}
-		//bFM.Utils.DebugPrint("Tree Pos: " + ret.length);
 		ret = bFM.Utils.mergeArrays(ret, bFM.Utils.mergeArrays(Utils.encodeStringToBytes("TREE"), new byte[28]));
-		for(int i = 0; i<CollisionObjects.size(); i++)
+		for(CollisionTree t : CollisionTrees)
 		{
-			ret = bFM.Utils.mergeArrays(ret, CollisionObjects.get(i).getTree());
+			ret = bFM.Utils.mergeArrays(ret, t.toBytes());
 		}
-		//bFM.Utils.DebugPrint("Index Pos: " + ret.length);
+		if(ret.length % 32 != 0)
+		{
+			int remainder = (((ret.length + 31) / 32) * 32) - ret.length;
+			ret = bFM.Utils.mergeArrays(ret, new byte[remainder]);
+		}
 		ret = bFM.Utils.mergeArrays(ret, bFM.Utils.mergeArrays(Utils.encodeStringToBytes("INDEX"), new byte[27]));
-		for(int i = 0; i<CollisionObjects.size(); i++)
+		for(CollisionTree t : CollisionTrees)
 		{
-			ret = bFM.Utils.mergeArrays(ret, CollisionObjects.get(i).getIndex());
+			ret = bFM.Utils.mergeArrays(ret, t.getIndex());
 		}
-		//bFM.Utils.DebugPrint("Vertex Pos: " + ret.length);
 		ret = bFM.Utils.mergeArrays(ret, bFM.Utils.mergeArrays(Utils.encodeStringToBytes("VERTEX"), new byte[26]));
-		for(int i = 0; i<CollisionObjects.size(); i++)
+		for(CollisionObject o : CollisionObjects)
 		{
-			ret = bFM.Utils.mergeArrays(ret, CollisionObjects.get(i).getVertex());
+			if(o != null)
+				ret = bFM.Utils.mergeArrays(ret, o.getVertexBytes());
 		}
 		return ret;
 	}
@@ -255,16 +199,16 @@ public class ColReader implements OpenedFile
 		if(Main.grid || colName.equals(nameForChunks))
 		{
 			//A Chunk
-			CollisionObjects.add(new CollisionObject("col" + colCode, -1, CollisionObjects.size()));
-			CollisionObjects.add(new CollisionObject("Ground_"+colCode, 0, CollisionObjects.size()));
-			CollisionObjects.add(new CollisionObject("Wall_"+colCode, 0, CollisionObjects.size()));
+			CollisionObjects.add(new CollisionObject("col" + colCode, -1, CollisionObjects.size(), this));
+			CollisionObjects.add(new CollisionObject("Ground_"+colCode, 0, CollisionObjects.size(), this));
+			CollisionObjects.add(new CollisionObject("Wall_"+colCode, 0, CollisionObjects.size(), this));
 		}
 		else
 		{
 			//A Buidling
-			CollisionObjects.add(new CollisionObject(colCode, -1, CollisionObjects.size()));
-			CollisionObjects.add(new CollisionObject("Ground", 0, CollisionObjects.size()));
-			CollisionObjects.add(new CollisionObject("Wall", 0, CollisionObjects.size()));
+			CollisionObjects.add(new CollisionObject(colCode, -1, CollisionObjects.size(), this));
+			CollisionObjects.add(new CollisionObject("Ground", 0, CollisionObjects.size(), this));
+			CollisionObjects.add(new CollisionObject("Wall", 0, CollisionObjects.size(), this));
 		}
 
 		CollisionObject lastColObject = null;
@@ -282,11 +226,11 @@ public class ColReader implements OpenedFile
 				line = line.substring(2);
 				if(line.indexOf("Ground") != -1)
 				{
-					lastColObject = new CollisionObject(line, 1, CollisionObjects.size());
+					lastColObject = new CollisionObject(line, 1, CollisionObjects.size(), this);
 				}
 				else if(line.indexOf("Wall") != -1)
 				{
-					lastColObject = new CollisionObject(line, 2, CollisionObjects.size());
+					lastColObject = new CollisionObject(line, 2, CollisionObjects.size(), this);
 				}
 				else
 				{
@@ -307,6 +251,7 @@ public class ColReader implements OpenedFile
 			{
 				lastColObject.addVertexLine(line);
 				vertexCount++;
+			
 			}
 			if(line.charAt(0)=='f')
 			{
@@ -331,16 +276,6 @@ public class ColReader implements OpenedFile
 		}
 		return ret;
 	}
-	public void setData(byte[] file)
-	{
-		ByteBuffer data = ByteBuffer.wrap(file);
-		int objects = data.getInt(64);
-		makeColObjects(data, objects);
-	}
-	public byte[] toBytes()
-	{
-		return getBytes();
-	}
 	public String getName()
 	{
 		return name;
@@ -357,6 +292,12 @@ public class ColReader implements OpenedFile
 	{
 		List<String> lines = bFM.Utils.bytesToStrs(data);
 		CollisionObjects.removeAll(CollisionObjects);
+		CollisionAttributes.removeAll(CollisionAttributes);
+		CollisionHeaders.removeAll(CollisionHeaders);
+		CollisionLists.removeAll(CollisionLists);
+		CollisionTrees.removeAll(CollisionTrees);
+		CollisionIndicies.removeAll(CollisionIndicies);
+		CollisionVerticies.removeAll(CollisionVerticies);
 		importOBJ(lines);
 	}
 	public byte[] toOBJ()
@@ -371,10 +312,6 @@ public class ColReader implements OpenedFile
 	{
 		return name.equals(this.name);
 	}
-	
-	
-	
-	
 	public static boolean isCollisionFile(byte[] data)
 	{
 		String header = "MDF_COL_WII_100";
@@ -416,5 +353,143 @@ public class ColReader implements OpenedFile
 	public void register(CollisionList list)
 	{
 		CollisionLists.add(list);
+	}
+	public void register(CollisionTree tree)
+	{
+		CollisionTrees.add(tree);
+	}
+	public void register(CollisionIndex list)
+	{
+		CollisionIndicies.add(list);
+	}
+	public void register(CollisionHeader header)
+	{
+		CollisionHeaders.add(header);
+	}
+	protected int getIndex(CollisionObject object)
+	{
+		if(CollisionObjects.indexOf(object) == -1)
+		{
+			throw new IllegalArgumentException("Object Has Not Been Registered to Collision File");
+		}
+		return CollisionSize.COL_FILE_HEADER.size + CollisionSize.COL_OBJECT.size * CollisionObjects.indexOf(object);
+	}
+	protected int getIndex(CollisionMaterial object)
+	{
+		if(CollisionAttributes.indexOf(object) == -1)
+		{
+			throw new IllegalArgumentException("Attribute Has Not Been Registered to Collision File");
+		}
+		return CollisionSize.COL_FILE_HEADER.size
+				+ CollisionSize.COL_OBJECT.size * CollisionObjects.size()
+				+ CollisionSize.COL_ATTRIBUTE.size * CollisionAttributes.indexOf(object);
+	}
+	protected int getIndex(CollisionHeader object)
+	{
+		if(CollisionHeaders.indexOf(object) == -1)
+		{
+			throw new IllegalArgumentException("Header Has Not Been Registered to Collision File");
+		}
+		return CollisionSize.COL_FILE_HEADER.size
+				+ CollisionSize.COL_OBJECT.size * CollisionObjects.size()
+				+ CollisionSize.COL_ATTRIBUTE.size * CollisionAttributes.size()
+				+ 32 //Header File
+				+ CollisionSize.COL_HEADER.size * CollisionHeaders.indexOf(object);
+	}
+	protected int getIndex(CollisionList object)
+	{
+		if(CollisionLists.indexOf(object) == -1)
+		{
+			throw new IllegalArgumentException("List Has Not Been Registered to Collision File");
+		}
+		return CollisionSize.COL_FILE_HEADER.size
+				+ CollisionSize.COL_OBJECT.size * CollisionObjects.size()
+				+ CollisionSize.COL_ATTRIBUTE.size * CollisionAttributes.size()
+				+ 32 //Header File
+				+ CollisionSize.COL_HEADER.size * CollisionHeaders.size()
+				+ 32 //List Header
+				+ CollisionSize.COL_LIST.size * CollisionLists.indexOf(object);
+	}
+	protected int getIndex(CollisionTree object)
+	{
+		if(CollisionTrees.indexOf(object) == -1)
+		{
+			throw new IllegalArgumentException("Tree Has Not Been Registered to Collision File");
+		}
+		return CollisionSize.COL_FILE_HEADER.size
+				+ CollisionSize.COL_OBJECT.size * CollisionObjects.size()
+				+ CollisionSize.COL_ATTRIBUTE.size * CollisionAttributes.size()
+				+ 32 //Header File
+				+ CollisionSize.COL_HEADER.size * CollisionHeaders.size()
+				+ 32 //List Header
+				+ CollisionSize.COL_LIST.size * CollisionLists.size()
+				+ 32 //Tree Header
+				+ CollisionSize.COL_TREE.size * CollisionTrees.indexOf(object);
+	}
+	protected int getIndex(CollisionIndex object)
+	{
+		if(CollisionIndicies.indexOf(object) == -1)
+		{
+			throw new IllegalArgumentException("Index Has Not Been Registered to Collision File");
+		}
+		int ret =  CollisionSize.COL_FILE_HEADER.size
+				+ CollisionSize.COL_OBJECT.size * CollisionObjects.size()
+				+ CollisionSize.COL_ATTRIBUTE.size * CollisionAttributes.size()
+				+ 32 //Header File
+				+ CollisionSize.COL_HEADER.size * CollisionHeaders.size()
+				+ 32 //List Header
+				+ CollisionSize.COL_LIST.size * CollisionLists.size()
+				+ 32 //Tree Header
+				+ CollisionSize.COL_TREE.size * CollisionTrees.size()
+				+ 32;//Face Header
+			ret = ((ret + 31) / 32) * 32;
+			for(CollisionTree t : CollisionTrees)
+			{
+				if(t == object.tree)
+				{
+					ret = ((ret + 31) / 32) * 32;
+					return ret;
+				}
+				else
+					ret += t.getIndexSize();
+			}
+			throw new IllegalArgumentException("Index Has Not Been Registered to Collision File");
+	}
+	protected int getIndex(CollisionVertex object)
+	{
+		if(CollisionVerticies.indexOf(object) == -1)
+		{
+			throw new IllegalArgumentException("Index Has Not Been Registered to Collision File");
+		}
+		int ret =  CollisionSize.COL_FILE_HEADER.size
+				+ CollisionSize.COL_OBJECT.size * CollisionObjects.size()
+				+ CollisionSize.COL_ATTRIBUTE.size * CollisionAttributes.size()
+				+ 32 //Header File
+				+ CollisionSize.COL_HEADER.size * CollisionHeaders.size()
+				+ 32 //List Header
+				+ CollisionSize.COL_LIST.size * CollisionLists.size()
+				+ 32 //Tree Header
+				+ CollisionSize.COL_TREE.size * CollisionTrees.size()
+				+ 32;//Face Header
+		for(CollisionTree t : CollisionTrees)
+		{
+			ret += t.getIndexSize();
+		}
+		ret += 32;//Vertex Header
+		for(CollisionObject o : CollisionObjects)
+		{
+			if(o == object.object)
+			{
+				ret = ((ret + 31) / 32) * 32;
+				return ret;
+			}
+			else if(o != null)
+				ret += o.getVertexSize();
+		}
+		return ret;
+	}
+	public void setData(byte[] data)
+	{
+		initializeFromBytes(data);
 	}
 }

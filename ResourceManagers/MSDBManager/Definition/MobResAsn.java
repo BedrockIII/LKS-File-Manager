@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import ResourceManagers.MSDBManager.Definition.Resource.MobRes;
 import bFM.Utils;
 
 public class MobResAsn 

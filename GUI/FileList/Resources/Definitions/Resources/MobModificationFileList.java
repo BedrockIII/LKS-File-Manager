@@ -1,0 +1,50 @@
+package GUI.FileList.Resources.Definitions.Resources;
+
+import GUI.FileList.FileList;
+import ResourceManagers.MSDBManager.Definition.Resource.MobMod;
+import bFM.Settings;
+
+public class MobModificationFileList extends FileList
+{
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = -2755270090143451341L;
+	MobMod Definition;
+	MobResourceFileList parent;
+	public MobModificationFileList(MobMod file, MobResourceFileList parent)
+	{
+		this.parent = parent;
+		this.file = file;
+		Definition = file;
+		this.padding = parent.getPadding() + Settings.indentSize;
+		initializeAll();
+	}
+	protected void initializeAll()
+	{
+		initializeListGUI("Definition: " + Definition.getName());
+		addActions();
+	}
+	protected void initializeInfoGUI()
+	{
+		//TODO
+		//infoGUI = new AttackCollisionInfoGUI(Collision, this);
+	}
+	protected void addActions()
+	{
+		addDeleteAction("Delete Definition", parent, parent.Resource.getModifications());
+		addMoveUpAction(parent, parent.Resource.getModifications());
+		addMoveDownAction(parent, parent.Resource.getModifications());
+		add(actions);
+		addMouseListener();
+	}
+	public void update()
+	{
+		fileName.setText("Definition: " + Definition.getName());
+		super.update();
+	}
+	public void setInfoGUIToAttackElementByID()
+	{
+		//parent.parent.parent.setInfoGUIToAttackElementByID(Collision.getAttackElementID());
+	}
+}

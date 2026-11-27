@@ -14,16 +14,16 @@ import ResourceManagers.MSDBManager.BetaManager.BetaConstPlace;
 import ResourceManagers.MSDBManager.BetaManager.BetaGroup;
 import ResourceManagers.MSDBManager.BetaManager.BetaObject;
 import ResourceManagers.MSDBManager.CollisionRectangle.MobRectangleList;
-import ResourceManagers.MSDBManager.Definition.MobAiList;
-import ResourceManagers.MSDBManager.Definition.MobAttackCol;
-import ResourceManagers.MSDBManager.Definition.MobAttackColList;
-import ResourceManagers.MSDBManager.Definition.MobAttackElemList;
-import ResourceManagers.MSDBManager.Definition.MobAttackInfoList;
-import ResourceManagers.MSDBManager.Definition.MobAttackList;
 import ResourceManagers.MSDBManager.Definition.MobDamageColList;
 import ResourceManagers.MSDBManager.Definition.MobModList;
 import ResourceManagers.MSDBManager.Definition.MobPresetTableList;
 import ResourceManagers.MSDBManager.Definition.MobResAsn;
+import ResourceManagers.MSDBManager.Definition.AI.MobAiManager;
+import ResourceManagers.MSDBManager.Definition.Attack.MobAttackCol;
+import ResourceManagers.MSDBManager.Definition.Attack.MobAttackColList;
+import ResourceManagers.MSDBManager.Definition.Attack.MobAttackElemList;
+import ResourceManagers.MSDBManager.Definition.Attack.MobAttackInfoList;
+import ResourceManagers.MSDBManager.Definition.Attack.MobAttackManager;
 import ResourceManagers.MSDBManager.Placement.MissionObjectPlacementManager;
 import ResourceManagers.MSDBManager.Placement.MobAreaDataList;
 import ResourceManagers.MSDBManager.Placement.MobConstantPlace;
@@ -60,7 +60,8 @@ public class ExtractionTester
 			//testPlacement();
 			//testItems(); 
 			//testDefinition();
-			testRepacDefinition();
+			//testRepacDefinition();
+			fixAttacks();
 			//testItemDropTableExtract();
 			throw new IOException("all okay");
 		} catch (IOException e) {
@@ -198,16 +199,16 @@ public class ExtractionTester
 	private static void testDefinition() throws IOException
 	{
 		MobAttackElemList AttackElem;
-		MobAttackList Attacks = null;
+		MobAttackManager Attacks = null;
 		boolean fromString = false;
 		if(!fromString)
 		{
-			MobAiList ai = new MobAiList(Files.readAllBytes(Paths.get(inputPath+"MOB_24_AI.lst")));
+			MobAiManager ai = new MobAiManager(Files.readAllBytes(Paths.get(inputPath+"MOB_24_AI.lst")));
 			//Files.write(Paths.get(outputPath+"MobAiList.lst"), ai.toString().getBytes("Shift-JIS"));
 			MobResAsn res = new MobResAsn(Files.readAllBytes(Paths.get(inputPath+"MOB_24_RES_ASN.lst")));
 			//Files.write(Paths.get(outputPath+"MobResList.bMos"), res.toBMos().getBytes("Shift-JIS"));
 			MobModList mod = new MobModList(Files.readAllBytes(Paths.get(inputPath+"MOB_24_MOD.lst")));
-			Attacks = new MobAttackList(Files.readAllBytes(Paths.get(inputPath+"MOB_24_ATK_INFO.lst")), 
+			Attacks = new MobAttackManager(Files.readAllBytes(Paths.get(inputPath+"MOB_24_ATK_INFO.lst")), 
 					Files.readAllBytes(Paths.get(inputPath+"MOB_24_ATK_ELM.lst")), Files.readAllBytes(Paths.get(inputPath+"MOB_24_ATK_COL.lst")));
 			//Files.write(Paths.get(outputPath+"MobModList.bMos"), mod.toBMos().getBytes("Shift-JIS"));
 			//MobAttackColList AttackCol = new MobAttackColList(Files.readAllBytes(Paths.get(inputPath+"MOB_24_ATK_COL.lst")));
@@ -360,7 +361,7 @@ public class ExtractionTester
 	}
 	public static void testAll() throws IOException
 	{
-			MobAiList ai = new MobAiList(Files.readAllBytes(Paths.get(inputPath+"MOB_24_AI.lst")));
+			MobAiManager ai = new MobAiManager(Files.readAllBytes(Paths.get(inputPath+"MOB_24_AI.lst")));
 			Files.write(Paths.get(outputPath+"MobAiList.lst"), ai.toString().getBytes("Shift-JIS"));
 			MobResAsn res = new MobResAsn(Files.readAllBytes(Paths.get(inputPath+"MOB_24_RESASN.lst")));
 			Files.write(Paths.get(outputPath+"MobResList.lst"), res.toCSV().getBytes("Shift-JIS"));
@@ -393,7 +394,7 @@ public class ExtractionTester
 	}
 	public static void testAll3(PCKGManager src) throws IOException
 	{
-			MobAiList ai = new MobAiList(src.getFile("MOB__24__AI.lst"));
+			MobAiManager ai = new MobAiManager(src.getFile("MOB__24__AI.lst"));
 			Files.write(Paths.get(outputPath+"MobAiList.lst"), ai.toString().getBytes("Shift-JIS"));
 			MobResAsn res = new MobResAsn(src.getFile("MOB__24__RES_ASN.lst"));
 			Files.write(Paths.get(outputPath+"MobResList.lst"), res.toString().getBytes("Shift-JIS"));
@@ -417,6 +418,24 @@ public class ExtractionTester
 			Files.write(Paths.get(outputPath+"MobAttackCollisionList.lst"), AttackCol.toString().getBytes("Shift-JIS"));
 			
 			Files.write(Paths.get(outputPath+"MonsterHP.lst"), mod.toHP().getBytes("Shift-JIS"));
+	}
+	public static void fixAttacks() throws IOException
+	{
+		PCKGManager MonsterDataBase = new PCKGManager("MSDB");
+		try
+		{
+			MonsterDataBase = new PCKGManager(Files.readAllBytes(Paths.get(Settings.outputPath+"Resources\\msDB27.pac")));
+		}
+		catch (IOException e)
+		{
+			bFM.Utils.DebugPrint("Failed to locate package file at: "+Settings.outputPath+"Resources\\msDB27.pac");
+			bFM.Utils.DebugPrint("Program will now return.");
+			return;
+		}
+		MonsterDataBase.addFile("MOB_24_ATK_COL.lst", Files.readAllBytes(Paths.get("D:\\ModTest\\MOB_24_ATK_COL.lst")));
+		MonsterDataBase.addFile("MOB_24_ATK_ELM.lst", Files.readAllBytes(Paths.get("D:\\ModTest\\MOB_24_ATK_ELM.lst")));
+		MonsterDataBase.addFile("MOB_24_ATK_INFO.lst", Files.readAllBytes(Paths.get("D:\\ModTest\\MOB_24_ATK_INFO.lst")));
+		Files.write(Paths.get(Settings.outputPath+"Resources\\msDB27.pac"), MonsterDataBase.toBytes());
 	}
 }
 

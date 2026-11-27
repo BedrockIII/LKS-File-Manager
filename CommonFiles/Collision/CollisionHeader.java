@@ -13,12 +13,15 @@ class CollisionHeader implements Data
 		this.file = file;
 		ColReader.DebugPrint("Header Position: " + headerPos);
 		//ColReader.DebugPrint("List Exists: " + ());
-		List = new CollisionList(file, data, headerPos + 4);
+		if(data.getInt(headerPos + 4) != 0)
+			List = new CollisionList(file, data, data.getInt(headerPos + 4));
 		file.register(List);
 	}
-	public boolean equals(String name) 
+	public CollisionHeader(ColReader file)
 	{
-		throw new UnsupportedOperationException("equals() should not be called on type " + this.getClass());
+		this.file = file;
+		List = new CollisionList(file);
+		file.register(List);
 	}
 	public void setData(byte[] data) 
 	{
@@ -27,17 +30,9 @@ class CollisionHeader implements Data
 	public byte[] toBytes()
 	{
 		ByteBuffer ret = ByteBuffer.allocate(32);
-		ret.putInt(0, amount * 2);
-		ret.putInt(4, pos);
+		ret.putInt(0, 2);
+		ret.putInt(4, file.getIndex(List));
 		return ret.array();
-	}
-	public void setName(String name) 
-	{
-		throw new UnsupportedOperationException("setName(String name) should not be called on type " + this.getClass());
-	}
-	public String getName() 
-	{
-		throw new UnsupportedOperationException("getName() should not be called on type " + this.getClass());
 	}
 	public int getSize() 
 	{

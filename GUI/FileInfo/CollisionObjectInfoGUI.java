@@ -30,9 +30,9 @@ public class CollisionObjectInfoGUI extends GenericFileInfoGUI
 	{
 		faceCount = new JLabel("" + object.getFaceAmount());
 		vertexCount = new JLabel("" + object.getVertexAmount());
-		xOffsetText = bFM.GUIUtils.createFloatTextField(object.getXOffset(), object::setXOffset);
-		yOffsetText = bFM.GUIUtils.createFloatTextField(object.getYOffset(), object::setYOffset);
-		zOffsetText = bFM.GUIUtils.createFloatTextField(object.getZOffset(), object::setZOffset);
+		xOffsetText = bFM.GUIUtils.createFloatTextField(object.getTranslationMatrix().getXPos(), object.getTranslationMatrix()::setXPos);
+		yOffsetText = bFM.GUIUtils.createFloatTextField(object.getTranslationMatrix().getYPos(), object.getTranslationMatrix()::setYPos);
+		zOffsetText = bFM.GUIUtils.createFloatTextField(object.getTranslationMatrix().getZPos(), object.getTranslationMatrix()::setZPos);
 	}
 	private void addGUI()
 	{

@@ -11,14 +11,12 @@ class CollisionVertex implements Data
 	float x;
 	float y;
 	float z;
-	public CollisionVertex(float x, float y, float z)
+	public CollisionObject object;
+	public CollisionVertex(String line, ColReader file, CollisionObject parent) 
 	{
-		this.x = x;
-		this.y = y;
-		this.z = z;
-	}
-	public CollisionVertex(String line) 
-	{
+		object = parent;
+		this.file = file;
+		
 		line = line.substring(2);
 		String A = line.substring(0, line.indexOf(' '));
 		line = line.substring(line.indexOf(' ')+1);
@@ -30,18 +28,9 @@ class CollisionVertex implements Data
 		z = (float)(Float.parseFloat(C)*1);
 		if(y>-.001&&y<.001)y=0;
 	}
-	public CollisionVertex(byte[] bytes)
+	public CollisionVertex(ColReader file, ByteBuffer data, int offset, CollisionObject parent) 
 	{
-		
-		byte[] xArr = {bytes[0],bytes[1],bytes[2],bytes[3]};
-		x = ByteBuffer.wrap(xArr).order(ByteOrder.BIG_ENDIAN).getFloat();
-		byte[] yArr = {bytes[4],bytes[5],bytes[6],bytes[7]};
-		y = ByteBuffer.wrap(yArr).order(ByteOrder.BIG_ENDIAN).getFloat();
-		byte[] zArr = {bytes[8],bytes[9],bytes[10],bytes[11]};
-		z = ByteBuffer.wrap(zArr).order(ByteOrder.BIG_ENDIAN).getFloat();
-	}
-	public CollisionVertex(ColReader file, ByteBuffer data, int offset) 
-	{
+		object = parent;
 		this.file = file;
 		
 		x = data.getFloat(offset);

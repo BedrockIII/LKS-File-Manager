@@ -369,7 +369,27 @@ public abstract class GUIUtils
 		
 		return field;
 	}
-
+	public static JTextField createUpdatingIntTextField(int value, Consumer<Integer> setterFunction)
+	{
+		JTextField field = new JTextField("" + value);
+		
+		field.getDocument().addDocumentListener(new DocumentListener()
+		{
+			public void insertUpdate(DocumentEvent e)
+			{
+				setterFunction.accept(Utils.strToInt(field.getText()));
+				GUI.update();
+			}
+			public void removeUpdate(DocumentEvent e)
+			{
+				setterFunction.accept(Utils.strToInt(field.getText()));
+				GUI.update();
+			}
+			public void changedUpdate(DocumentEvent e) {}
+		});
+		
+		return field;
+	}
 	public static JTextField createFloatTextField(float value, Consumer<Float> setterFunction)
 	{
 		JTextField field = new JTextField("" + value);

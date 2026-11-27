@@ -1,4 +1,4 @@
- package CommonFiles.Collision;
+ package CommonFiles;
 
 
 import java.io.File;
@@ -10,6 +10,7 @@ import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.List;
 
+import CommonFiles.Collision.ColReader;
 import CommonFiles.FixedPlacement.FixedPointManager;
 import CommonFiles.LZ10Convertor.LZ_PCKGManager;
 import CommonFiles.PCKGManager.PCKGManager;
@@ -45,7 +46,7 @@ public class Main
 		Settings.importPath = "D:\\LKS Mod\\";
 		Settings.outputPath = "D:\\Dolphin_Emulator\\Load\\Riivolution\\LKSMapTesting\\";
 		bFM.Utils.setDebugOutput(true);
-		CommonFiles.Collision.ColReader.optimizeCollision = false;
+		//CommonFiles.Collision.ColReader.optimizeCollision = false;
 		//bFM.Utils.autoEditSubPackFile = false;
 		bFM.Utils.DebugPrint("Debug Data Enabled");
 		//try{tester();} catch (IOException e) {e.printStackTrace();}

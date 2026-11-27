@@ -1,13 +1,14 @@
 package bFM;
 
 import java.nio.ByteBuffer;
-import java.util.Arrays;
 
 public class RotationMatrix
 {
 	float xScale, yScale, zScale;
 	float xRotation, yRotation, zRotation;
-	float xPos, yPos, zPos;
+	public float xPos;
+	public float yPos;
+	public float zPos;
 	public RotationMatrix()
 	{
 		xScale = 1;
@@ -188,13 +189,13 @@ public class RotationMatrix
 		fixedMtx[1][2] = rotationMtx[2][1];
 		fixedMtx[2][2] = rotationMtx[2][2];
 				
-		Utils.DebugPrint(toString());
+		//Utils.DebugPrint(toString());
 		float[][] mtx = applyScaling(fixedMtx);
-		Utils.DebugPrint("Pre Scaling:\n" + toString(rotationMtx));
+		//Utils.DebugPrint("Pre Scaling:\n" + toString(rotationMtx));
 		mtx[3][0] = xPos;
 		mtx[3][1] = yPos;
 		mtx[3][2] = zPos;
-		Utils.DebugPrint("Post Scaling:\n" + toString(mtx));
+		//Utils.DebugPrint("Post Scaling:\n" + toString(mtx));
 		
 		
 		ByteBuffer ret = ByteBuffer.allocate(0x40);
@@ -214,10 +215,12 @@ public class RotationMatrix
 		ret.putFloat(0x34, mtx[3][1]);
 		ret.putFloat(0x38, mtx[3][2]);
 		ret.putFloat(0x3c, mtx[3][3]);
+		/*
 		System.out.println(Arrays.toString(mtx[0]) + "\n" + 
 		Arrays.toString(mtx[1]) + "\n" + 
 		Arrays.toString(mtx[2]) + "\n" + 
 		Arrays.toString(mtx[3]));
+		*/
 		return ret.array();
 	}
 	public String toString()
@@ -248,6 +251,28 @@ public class RotationMatrix
 	public void setYPos(float yPos) 
 	{
 		this.yPos = yPos;
-		toArray();//ForDebugPrint
+		//toArray();//ForDebugPrint
+	}
+	public float getXPos()
+	{
+		return xPos;
+	}
+	public float getYPos()
+	{
+		return yPos;
+	}
+	public float getZPos()
+	{
+		return zPos;
+	}
+	public void setXPos(float xPos) 
+	{
+		this.xPos = xPos;
+		//toArray();//ForDebugPrint
+	}
+	public void setZPos(float zPos) 
+	{
+		this.zPos = zPos;
+		//toArray();//ForDebugPrint
 	}
 }

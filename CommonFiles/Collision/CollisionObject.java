@@ -2,8 +2,6 @@
 
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
-import java.util.List;
-
 import CommonFiles.Collision.ColReader.CollisionSize;
 import bFM.Data;
 import bFM.RotationMatrix;
@@ -43,47 +41,21 @@ public class CollisionObject implements Data
 	CollisionObject parent;
 	ArrayList<CollisionMaterial> Attributes = new ArrayList<CollisionMaterial>();
 	CollisionHeader Header;
-	ArrayList<CollisionVertex> Verticies;
+	ArrayList<CollisionVertex> Verticies = new ArrayList<CollisionVertex>();
 	RotationMatrix position;
+	
+	ArrayList<CollisionObject> children = new ArrayList<CollisionObject>();
 	int val5;
 	int val6;
-	public CollisionObject(String name, int ref, int value)
+	public CollisionObject(String name, int ref, int value, ColReader file)
 	{
+		this.file = file;
 		this.name = name;
-		initializeFromOBJ(ref, value);
-	}
-	private void initializeFromOBJ(int ref, int value)
-	{
-		boundingBoxMinX = Float.MAX_VALUE;
-		boundingBoxMinY = Float.MAX_VALUE;
-		boundingBoxMinZ = Float.MAX_VALUE;
-		boundingBoxMaxX = -Float.MAX_VALUE;
-		boundingBoxMaxY = -Float.MAX_VALUE;
-		boundingBoxMaxZ = -Float.MAX_VALUE;
-		if(ref>0) tree = new CollisionTree(this);
-		VERTEX = new ArrayList<CollisionVertex>();
-		zPos = 0;//east west
-		xPos = 0;//north south
-		yPos = 0;//up down
-		wPos = 1;
-		headerPos = 0;
-		val1 = 1;
-		val2 = 1;
-		val3 = 1;
-		val5 = 16777216;
-		val6 = 0;
-		referenceValue = ref;
-		this.value = value;
-		if(name.indexOf("Wall")!=0) 
-		{
-			//normalsList.add(new CollisionMaterial("collision",1));
-		}
-		else if(name.indexOf("Ground")!=0) 
-		{
-			//normalsList.add(new CollisionMaterial("collision",1));
-		}
-		//normalsList.add(new CollisionMaterial("37097291_0",0));
-		header = new CollisionHeader(referenceValue);
+		parent = file.getObjectFromIndex(ref);
+		if(ref != -1)parent.registerChild(this);
+		Header = new CollisionHeader(file);
+		file.register(Header);
+		position = new RotationMatrix();
 	}
 	public CollisionObject(ColReader file, ByteBuffer data, int offset) 
 	{
@@ -100,7 +72,7 @@ public class CollisionObject implements Data
 		ColReader.DebugPrint("Collision Object: " + name);
 		
 		parent = file.getObjectFromIndex(data.getInt(offset + CollisionOffsets.PARENT_INDEX_POS.ofs));
-		
+		if(parent != null) parent.registerChild(this);
 		int AttributeCount = data.getInt(offset + CollisionOffsets.COL_ATTRIBUTE_COUNT_POS.ofs);
 		int AttributePointer = data.getInt(offset + CollisionOffsets.COL_ATTRIBUTE_POINTER_POS.ofs);
 		if(AttributeCount > 0)
@@ -129,350 +101,226 @@ public class CollisionObject implements Data
 			for(int i = 0; i < VertexCount; i++)
 			{
 				ColReader.DebugPrint("Vertex Position: " + i);
-				CollisionVertex Vertex = new CollisionVertex(file, data, VertexPointer + i * CollisionSize.COL_VERTEX.size);
+				CollisionVertex Vertex = new CollisionVertex(file, data, VertexPointer + i * CollisionSize.COL_VERTEX.size, this);
 				Verticies.add(Vertex);
 				file.register(Vertex);
 			}
 		}
-		
-		Header = new CollisionHeader(file, data, data.getInt(offset + CollisionOffsets.HEADER_POINTER_POS.ofs));
+		if(data.getInt(offset + CollisionOffsets.HEADER_POINTER_POS.ofs) != 0)
+		{
+			Header = new CollisionHeader(file, data, data.getInt(offset + CollisionOffsets.HEADER_POINTER_POS.ofs));
+			file.register(Header);
+		}
 		
 		val5 = data.getInt(offset + CollisionOffsets.VAL5_COUNT_POS.ofs);
-		val6 = data.getInt(offset + CollisionOffsets.VAL5_COUNT_POS.ofs);
+		val6 = data.getInt(offset + CollisionOffsets.VAL6_POINTER_POS.ofs);
 	}
-	public byte[] getObjects()
-	{
-		byte[] ret = new byte[32];
-		for(int i = 0; i<name.length(); i++)
-		{
-			ret[i] = (byte) name.charAt(i);
-		}
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(value).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(referenceValue).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(amountNormalObjects).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(normalObjectLocation).array());
-		ret = bFM.Utils.mergeArrays(ret, position.toArray());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(VERTEX.size()).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(VertexPos).array());
-		int headerAmount = 0; 
-		if(header != null) headerAmount++;
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(headerAmount).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(headerPos).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(val5).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(val6).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(boundingBoxMaxX).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(boundingBoxMaxY).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(boundingBoxMaxZ).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(boundingBoxMinX).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(boundingBoxMinY).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(boundingBoxMinZ).array());
-		if(ret.length == 160)
-			return ret;
-		else
-		{
-			System.out.print("Col object length is wrong" + ret.length);
-			return null;
-		}
-	}
-	public byte[] getVertex()
-	{
-		if(referenceValue<1) return new byte[0];
-		if(VERTEX.size()==0) return new byte[0];
-		byte[] ret = VERTEX.get(0).toBytes();
-		for(int i = 1; i<VERTEX.size(); i++)
-		{
-			ret = bFM.Utils.mergeArrays(ret, VERTEX.get(i).toBytes());
-		}
-		if(ret.length%32!=0)
-		{
-			ret = bFM.Utils.mergeArrays(ret, new byte[32-ret.length%32]);
-		}
-		return ret;
-	}
-	public int getIndexSize()
-	{
-		if(tree == null) return 0;
-		if(referenceValue < 1) return 0;
-		return tree.getIndexSize();
-	}
-
- 	public byte[] toBytes()
-	{
-		byte[] ret = new byte[32];
-		for(int i = 0; i<name.length(); i++)
-		{
-			ret[i] = (byte)name.charAt(i);
-		}
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(value).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(referenceValue).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(amountNormalObjects).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(normalObjectLocation).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(val1).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(0).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(0).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(0).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(0).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(val2).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(0).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(0).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(0).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(0).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(val3).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(0).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(zPos).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(yPos).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(xPos).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(wPos).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(VERTEX.size()).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(VertexPos).array());
-		int headerAmount = 0; 
-		if(header != null) headerAmount++;
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(headerAmount).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(headerPos).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(val5).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putInt(val6).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(boundingBoxMaxX).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(boundingBoxMaxY).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(boundingBoxMaxZ).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(boundingBoxMinX).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(boundingBoxMinY).array());
-		ret = bFM.Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(boundingBoxMinZ).array());
-		return ret;
-	}
- 	public String toString()
- 	{
- 		String ret = "Collision Object: ";
- 		ret += name + "\n";
- 		return ret;
- 	}
-	public String toOBJ(int vertexOffset)
-	{
-		String ret = "o "+ name + "\n";
-		if(VERTEX!=null)
-		{
-			for(int i = 0; i < VERTEX.size();i++)
-			{
-				ret = ret + VERTEX.get(i).toString();
-			}
-		}
-		if(tree != null) ret = ret + tree.toString(vertexOffset);
-		return ret;
-	}
-	public String getName()
-	{
-		return name;
-	}
-	public byte[] getOtherObjects() 
-	{
-		
-		byte[] ret = new byte[0];
-		for(int i = 0; i< normalsList.size(); i++)
-		{
-			ret = bFM.Utils.mergeArrays(ret, normalsList.get(i).toBytes());
-		}
-		return ret;
-	}
-	float getMinX(CollisionIndex face)
-	{
-		float ret = Float.MAX_VALUE;
-		CollisionVertex v1 = VERTEX.get(face.v1);
-		CollisionVertex v2 = VERTEX.get(face.v2);
-		CollisionVertex v3 = VERTEX.get(face.v3);
-		return Math.min(Math.min(ret, v1.getX()), Math.min(v2.getX(), v3.getX()));
-	}
-	float getMaxX(CollisionIndex face)
-	{
-		float ret = -Float.MAX_VALUE;
-		CollisionVertex v1 = VERTEX.get(face.v1);
-		CollisionVertex v2 = VERTEX.get(face.v2);
-		CollisionVertex v3 = VERTEX.get(face.v3);
-		return Math.max(Math.max(ret, v1.getX()), Math.max(v2.getX(), v3.getX()));
-	}
-	float getMinY(CollisionIndex face)
-	{
-		float ret = Float.MAX_VALUE;
-		CollisionVertex v1 = VERTEX.get(face.v1);
-		CollisionVertex v2 = VERTEX.get(face.v2);
-		CollisionVertex v3 = VERTEX.get(face.v3);
-		return Math.min(Math.min(ret, v1.getY()), Math.min(v2.getY(), v3.getY()));
-	}
-	float getMaxY(CollisionIndex face)
-	{
-		float ret = -Float.MAX_VALUE;
-		CollisionVertex v1 = VERTEX.get(face.v1);
-		CollisionVertex v2 = VERTEX.get(face.v2);
-		CollisionVertex v3 = VERTEX.get(face.v3);
-		return Math.max(Math.max(ret, v1.getY()), Math.max(v2.getY(), v3.getY()));
-	}
-	float getMinZ(CollisionIndex face)
-	{
-		float ret = Float.MAX_VALUE;
-		CollisionVertex v1 = VERTEX.get(face.v1);
-		CollisionVertex v2 = VERTEX.get(face.v2);
-		CollisionVertex v3 = VERTEX.get(face.v3);
-		return Math.min(Math.min(ret, v1.getZ()), Math.min(v2.getZ(), v3.getZ()));
-	}
-	float getMaxZ(CollisionIndex face)
-	{
-		float ret = -Float.MAX_VALUE;
-		CollisionVertex v1 = VERTEX.get(face.v1);
-		CollisionVertex v2 = VERTEX.get(face.v2);
-		CollisionVertex v3 = VERTEX.get(face.v3);
-		return Math.max(Math.max(ret, v1.getZ()), Math.max(v2.getZ(), v3.getZ()));
-	}
-	public int getHeaderAmount() 
-	{
-		int headerAmount = 0; 
-		if(header != null) headerAmount++;
-		return headerAmount;
-	}
-	public int getListAmount() 
-	{
-		if(this.header==null) return 0;
-		return header.getListAmount();
-	}
-	public int getTreeAmount() 
-	{
-		if(this.header==null) return 0;
-		return tree.getMaxIndex();
-	}
-	public int getFaceAmount()
-	{
-		if(tree==null)return 0;
-		int ret = 0;
-		ret += tree.getFaceAmount();
-		return ret;
-	}
-	public int getVertexAmount() 
-	{
-		return VERTEX.size();
-	}
-	public float getXOffset() 
-	{
-		return xPos;
-	}
-	public float getYOffset() 
-	{
-		return yPos;
-	}
-	public float getZOffset() 
-	{
-		return zPos;
-	}
-	public int getReferenceIndex()
-	{
-		return referenceValue;
-	}
-	public void updatePositions(int otherObjectPos, int headerPos, int listPos, int treePos, int indexPos, int vertexPos) 
-	{
-		//bFM.Utils.DebugPrint("Updating Collision Object: " + name);
-		if(normalsList.size()>0) normalObjectLocation = otherObjectPos;
-		if(header!=null)this.headerPos = headerPos;
-		if(header!=null)header.setListPos(listPos);
-		this.treePos = treePos;
-		if(tree != null) tree.updateTree(indexPos);
-		if(VERTEX!=null&&VERTEX.size()>0)this.VertexPos = vertexPos;
-	}
-	public int getTreeDataSize() 
-	{
-		if(tree==null) return 0;
-		return tree.getSize();
-	}
-	public int getVertexDataSize() 
-	{
-		if(VERTEX==null) return 0;
-		int ret = VERTEX.size() * 16;
-		if(ret % 32 != 0)
-		{
-			ret = ((ret / 32) + 1) * 32;
-		}
-		return ret;
-	}
-	public int getHeaderDataSize() 
-	{
-		if (header == null) return 32;
-		return header.getSize();
-	}
-	public void replaceFromOBJ(List<String> lines, int ref, int vertexOffset, int value) 
-	{
-		tree = new CollisionTree(this);
-		VERTEX = new ArrayList<CollisionVertex>();
-		for(String line : lines)
-		{
-			if(line.charAt(0)=='o')
-			{
-				//If it is an object line
-			}
-			else if(line.charAt(0)=='v'&&line.charAt(1)==' ')
-			{
-				addVertexLine(line);
-			}
-			if(line.charAt(0)=='f')
-			{
-				addFaceLine(line, vertexOffset);
-			}
-		}
-	}
-	public void setName(String name)
+	public void setName(String name) 
 	{
 		this.name = name;
 	}
-	public boolean equals(String name) 
+	public String getName() 
 	{
-		return this.name.equals(name);
+		return name;
 	}
 	public void setData(byte[] data) 
 	{
 		throw new UnsupportedOperationException("setData(byte[] data) should not be called on type " + this.getClass());
 	}
-	public int getSize() 
+	public byte[] toBytes() 
 	{
-		//Return the size of the Collision Object
-		return 160;
-	}
-	public void setXOffset(float num) 
-	{
-		xPos = num;
-	}
-	public void setYOffset(float num) 
-	{
-		yPos = num;
-	}
-	public void setZOffset(float num) 
-	{
-		zPos = num;
-	}
-	public String toOBJ() 
-	{
-		String ret = "LKS Collision File \n";
-		ret += "o "+ name + "\n";
-		if(VERTEX!=null)
+		ByteBuffer ret = ByteBuffer.allocate(getSize());
+		for(int i = 0; i < name.length() && i < 32; i++)
 		{
-			for(int i = 0; i < VERTEX.size();i++)
+			ret.put(i, (byte) name.charAt(i));
+		}
+		
+		
+		ret.putInt(CollisionOffsets.INDEX_POS.ofs, file.CollisionObjects.indexOf(this));
+		if(parent == null)
+		{
+			ret.putInt(CollisionOffsets.PARENT_INDEX_POS.ofs, -1);
+		}
+		else
+		{
+			ret.putInt(CollisionOffsets.PARENT_INDEX_POS.ofs, file.CollisionObjects.indexOf(parent));
+		}
+		ret.putInt(CollisionOffsets.COL_ATTRIBUTE_COUNT_POS.ofs, Attributes.size());
+		if(Attributes.size() > 0)
+		{
+			ret.putInt(CollisionOffsets.COL_ATTRIBUTE_POINTER_POS.ofs, file.getIndex(Attributes.get(0)));
+		}
+		ret.put(CollisionOffsets.TRANSFORMATION_MATRIX_POS.ofs, position.toArray());
+		ret.putInt(CollisionOffsets.VERTEX_COUNT_POS.ofs, Verticies.size());
+		if(Verticies.size() > 0)
+		{
+			ret.putInt(CollisionOffsets.VERTEX_POINTER_POS.ofs, file.getIndex(Verticies.get(0)));
+		}
+		if(Header != null)
+		{
+			ret.putInt(CollisionOffsets.HEADER_COUNT_POS.ofs, 1);
+			ret.putInt(CollisionOffsets.HEADER_POINTER_POS.ofs, file.getIndex(Header));
+		}
+		ret.putInt(CollisionOffsets.VAL5_COUNT_POS.ofs, val5);
+		ret.putInt(CollisionOffsets.VAL6_POINTER_POS.ofs, val6);
+		float[] BoundingBox = getBoundingBox();
+		if(Header != null)
+		{
+			if(Header.List != null)
 			{
-				ret = ret + VERTEX.get(i).toString();
+				if(Header.List.Tree != null)
+				{
+					Header.List.Tree.setBounds(BoundingBox);
+				}
 			}
 		}
-		ret = ret + tree.toString(1);
+		ret.putFloat(CollisionOffsets.X_MAX_POS.ofs, BoundingBox[0]);
+		ret.putFloat(CollisionOffsets.Y_MAX_POS.ofs, BoundingBox[1]);
+		ret.putFloat(CollisionOffsets.Z_MAX_POS.ofs, BoundingBox[2]);
+		ret.putFloat(CollisionOffsets.X_MIN_POS.ofs, BoundingBox[3]);
+		ret.putFloat(CollisionOffsets.Y_MIN_POS.ofs, BoundingBox[4]);
+		ret.putFloat(CollisionOffsets.Z_MIN_POS.ofs, BoundingBox[5]);
+		return ret.array();
+	}
+	private float[] getBoundingBox()
+	{
+		float[] BoundingBox = new float[6];
+		float max = -Float.MAX_VALUE;
+		for(CollisionVertex v : Verticies)
+		{
+			if(v.x > max)
+			{
+				max = v.x;
+			}
+		}
+		BoundingBox[0] = max;
+		max = -Float.MAX_VALUE;
+		for(CollisionVertex v : Verticies)
+		{
+			if(v.y > max)
+			{
+				max = v.y;
+			}
+		}
+		BoundingBox[1] = max;
+		max = -Float.MAX_VALUE;
+		for(CollisionVertex v : Verticies)
+		{
+			if(v.z > max)
+			{
+				max = v.z;
+			}
+		}
+		BoundingBox[2] = max;
+		
+		float min = Float.MAX_VALUE;
+		for(CollisionVertex v : Verticies)
+		{
+			if(v.x < min)
+			{
+				min = v.x;
+			}
+		}
+		BoundingBox[3] = min;
+		min = Float.MAX_VALUE;
+		for(CollisionVertex v : Verticies)
+		{
+			if(v.y < min)
+			{
+				min = v.y;
+			}
+		}
+		BoundingBox[4] = min;
+		min = Float.MAX_VALUE;
+		for(CollisionVertex v : Verticies)
+		{
+			if(v.z < min)
+			{
+				min = v.z;
+			}
+		}
+		BoundingBox[5] = min;
+		return BoundingBox;
+	}
+	public int getSize() 
+	{
+		return ColReader.CollisionSize.COL_OBJECT.size;
+	}
+	public int getVertexSize()
+	{
+		if (Verticies==null || Verticies.size() <= 0) return 0;
+		int ret = Verticies.size() * ColReader.CollisionSize.COL_VERTEX.size;
+		return ((ret + 31) / 32) * 32;
+	}
+	public byte[] getVertexBytes()
+	{
+		ByteBuffer ret = ByteBuffer.allocate(getVertexSize());
+		for(CollisionVertex v : Verticies)
+			ret.put(v.toBytes());
+		return ret.array();
+	}
+	public int getFaceAmount()
+	{
+		if(Header == null) return 0;
+		if(Header.List == null) return 0;
+		if(Header.List.Tree == null) return 0;
+		return Header.List.Tree.getFaceAmount();
+	}
+	public int getVertexAmount()
+	{
+		return Verticies.size();
+	}
+	public RotationMatrix getTranslationMatrix()
+	{
+		return position;
+	}
+	public ArrayList<CollisionObject> getChildren()
+	{
+		return children;
+	}
+	private void registerChild(CollisionObject child)
+	{
+		children.add(child);
+	}
+	public boolean isParentNode()
+	{
+		return parent == null;
+	}
+	public void addVertexLine(String line)
+	{
+		CollisionVertex v = new CollisionVertex(line, file, this);
+		file.register(v);
+		Verticies.add(v);
+	}
+	public void addFaceLine(String line, int totalVertexCount)
+	{
+		Header.List.Tree.addFaceLine(line, totalVertexCount);
+	}
+	public String toOBJ(int vertexOffset) 
+	{
+		String ret = "";
+		ret += "o "+ name + "\n";
+		if(Verticies!=null)
+		{
+			for(int i = 0; i < Verticies.size();i++)
+			{
+				ret = ret + Verticies.get(i).toString();
+			}
+		}
+		if(Header != null)
+		{
+			if(Header.List != null)
+			{
+				if(Header.List.Tree != null)
+				{
+					ret = ret + Header.List.Tree.toString(vertexOffset);
+				}
+			}
+		}
 		return ret;
 	}
 	public byte[] toOBJBytes() 
 	{
-		return Utils.encodeStringToBytes(toOBJ());
-	}
-	public void addVertexLine(String line) 
-	{
-		VERTEX.add(new CollisionVertex(line));
-	}
-	public void addFaceLine(String line, int vertexCount) 
-	{
-		bFM.Utils.DebugPrint("Adding Face: " + line);
-		CollisionIndex face = tree.addFaceLine(line, vertexCount);
-		boundingBoxMinX = Math.min(boundingBoxMinX, getMinX(face));
-		boundingBoxMinY = Math.min(boundingBoxMinY, getMinY(face));
-		boundingBoxMinZ = Math.min(boundingBoxMinZ, getMinZ(face));
-		boundingBoxMaxX = Math.max(boundingBoxMaxX, getMaxX(face));
-		boundingBoxMaxY = Math.max(boundingBoxMaxY, getMaxY(face));
-		boundingBoxMaxZ = Math.max(boundingBoxMaxZ, getMaxZ(face));
+		return Utils.encodeStringToBytes(toOBJ(1));
 	}
 }

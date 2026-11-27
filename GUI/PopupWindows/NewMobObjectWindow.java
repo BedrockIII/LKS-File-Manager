@@ -17,13 +17,13 @@ public class NewMobObjectWindow extends GenericPopupWindow
 	GroupListGUI gui;
 	JComboBox<ObjectDefault> types;
 	JTextField modID;
-	int id = 0;
+	static int id = 1;
 	LabeledInputBox modIDLabel;
 	public NewMobObjectWindow(GroupListGUI gui)
 	{
 		super("Create new Object");
 		this.gui = gui;
-		setModID(1);
+		setModID(id);
 	}
 	protected void addGUI()
 	{
@@ -32,7 +32,7 @@ public class NewMobObjectWindow extends GenericPopupWindow
 		types.addItem(ObjectDefault.STILLUMA);
 		types.addItem(ObjectDefault.WANDERUMA);
 		
-		modID = GUIUtils.createIntTextField(1, this::setModID);
+		modID = GUIUtils.createIntTextField(id, this::setModID);
 		
 		modIDLabel = new LabeledInputBox("Mod Code", modID);
 		modIDLabel.setMinimumSize(new Dimension(Settings.buttonWidth * 3, Settings.assetHeight));
@@ -41,8 +41,9 @@ public class NewMobObjectWindow extends GenericPopupWindow
 	}
 	private void setModID(int id)
 	{
-		this.id = id;
+		NewMobObjectWindow.id = id;
 		String name = "Mod Code: (" + gui.parent.parent.parent.parent.MonsterDataPack.getModCodeByName(id) + ")";
+		if(modIDLabel == null) return;
 		modIDLabel.replaceText(name);
 	}
 	protected void execute()
