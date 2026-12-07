@@ -50,10 +50,10 @@ public class RandomAreaInfoGUI extends GenericFileInfoGUI
 		GridBagConstraints layout = Settings.getDefaultConstraints();
 		add(new LabeledInputBox("Area Code: ",  areaCode), layout);
 		add(new LabeledInputBox("Random Area Number 1: ",  num), layout);
-		add(new LabeledInputBox("Group Catergory 1: ",  group1), layout);
-		add(new LabeledInputBox("Group Catergory 2: ",  group2), layout);
-		add(new LabeledInputBox("Group Catergory 3: ",  group3), layout);
+		add(new LabeledInputBox("Group Category 1: ",  group1), layout);
+		add(new LabeledInputBox("Group Category 2: ",  group2), layout);
+		add(new LabeledInputBox("Group Category (Hole Spawns): ",  group3), layout);
 		layout.weighty = 1.0;
-		add(new LabeledInputBox("Group Catergory 4: ",  group4), layout);
+		add(new LabeledInputBox("Group Category 4: ",  group4), layout);
 	}
 }

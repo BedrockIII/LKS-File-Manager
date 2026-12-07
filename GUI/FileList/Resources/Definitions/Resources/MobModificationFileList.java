@@ -1,5 +1,6 @@
 package GUI.FileList.Resources.Definitions.Resources;
 
+import GUI.FileInfo.MissionDataBase.Definition.Resources.MobModInfoGUI;
 import GUI.FileList.FileList;
 import ResourceManagers.MSDBManager.Definition.Resource.MobMod;
 import bFM.Settings;
@@ -27,8 +28,7 @@ public class MobModificationFileList extends FileList
 	}
 	protected void initializeInfoGUI()
 	{
-		//TODO
-		//infoGUI = new AttackCollisionInfoGUI(Collision, this);
+		infoGUI = new MobModInfoGUI(Definition);
 	}
 	protected void addActions()
 	{
@@ -42,9 +42,5 @@ public class MobModificationFileList extends FileList
 	{
 		fileName.setText("Definition: " + Definition.getName());
 		super.update();
-	}
-	public void setInfoGUIToAttackElementByID()
-	{
-		//parent.parent.parent.setInfoGUIToAttackElementByID(Collision.getAttackElementID());
 	}
 }

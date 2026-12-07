@@ -62,21 +62,9 @@ public class Generic extends FileList
 	{
 		addExportAction();
 		addReplaceButton();
-		addDeleteAction();
 		addMouseListener();
 		add(actions);
 		update();
-	}
-	protected void addDeleteAction()
-	{
-		if(parent==null || padding == 0) return;
-		JMenuItem replace = new JMenuItem("Delete File");
-		replace.addActionListener(e -> 
-		{
-			parent.removeFile(this);
-			GUI.update();
-		});
-		actions.add(replace);
 	}
 	protected void addReplaceButton()
 	{

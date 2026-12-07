@@ -7,6 +7,7 @@ import ResourceManagers.ItemDatabaseManager.Item;
 import ResourceManagers.ItemDatabaseManager.itemDatabaseManager;
 import ResourceManagers.MSDBManager.ExtractionTester;
 import bFM.Data;
+import bFM.Utils;
 
 public class MobObject implements Data
 {
@@ -37,7 +38,7 @@ public class MobObject implements Data
 	protected float RadiusOfView; //Next 2 Bytes, normally same as num4
 	protected float DegreesOfView; //Next 2 Bytes
 	protected int AiCode; //Next 2 Bytes
-	protected int deathEffects; //Next 2 Bytes, 1 or 0. 1 = kill rest of group, 0 = not do that
+	protected int ScriptType; //Next 2 Bytes, 1 or 0. 1 = kill rest of group, 0 = not do that
 	protected int enemyDrop; //Spawn this mob Code when dead
 	protected int itemDrop; //Spawn this item Code when dead
 	protected MobObject()
@@ -55,7 +56,7 @@ public class MobObject implements Data
 		RadiusOfView = ByteBuffer.wrap(data).order(ByteOrder.BIG_ENDIAN).getFloat(24);
 		DegreesOfView = ByteBuffer.wrap(data).order(ByteOrder.BIG_ENDIAN).getFloat(28);
 		AiCode = (int)getShort(data, 32);
-		deathEffects = (int)getShort(data, 34);
+		ScriptType = (int)getShort(data, 34);
 		enemyDrop = (int)getShort(data, 36);
 		itemDrop = (int)getShort(data, 38);
 	}
@@ -121,7 +122,7 @@ public class MobObject implements Data
 		AiCode = Integer.valueOf(line.substring(0, index)).shortValue();
 		line = line.substring(index,line.length()-1);
 		index = line.indexOf(',');
-		deathEffects = Integer.valueOf(line.substring(0, index)).shortValue();
+		ScriptType = Integer.valueOf(line.substring(0, index)).shortValue();
 		line = line.substring(index,line.length()-1);
 		index = line.indexOf(',');
 		enemyDrop = Integer.valueOf(line.substring(0, index)).shortValue();
@@ -143,7 +144,7 @@ public class MobObject implements Data
 		RadiusOfView = float9;
 		DegreesOfView = float10;
 		AiCode = num7;
-		deathEffects = num82;
+		ScriptType = num82;
 		enemyDrop = num92;
 		itemDrop = enemyDrop2;
 	}
@@ -156,7 +157,7 @@ public class MobObject implements Data
 		mobModNumber = 1;
 		num4 = (float) 6.0;
 		numberOfSubObjects = 0;
-		deathEffects = 0;
+		ScriptType = 0;
 		enemyDrop = -1;
 		itemDrop = -1;
 		switch(objectType)
@@ -194,68 +195,35 @@ public class MobObject implements Data
 		if(RadiusOfView != float9) return false;
 		if(DegreesOfView != float10) return false;
 		if(AiCode != num7) return false;
-		if(deathEffects != num82) return false;
+		if(ScriptType != num82) return false;
 		if(enemyDrop != num92) return false;
 		if(itemDrop != enemyDrop2) return false;
 		return true;
 	}
 	public String toString()
 	{
-		return "Random Object: "+xOffset +", "+yOffset +", "+zOffset +", "+rotation +", "+num4 +", "+mobModNumber+", "+numberOfSubObjects +", "+RadiusOfView +", "+DegreesOfView +", "+AiCode +", "+deathEffects+", "+enemyDrop+", "+itemDrop+"\n";
-	}
-	public static byte[] mergeArrays(byte[] main, byte[] add)
-	{
-		if(add==null) return main;
-		if(main==null) return add;
-		byte[] ret = new byte[main.length+add.length];
-		for(int i = 0; i < main.length; i++)
-		{
-			ret[i] = main[i];
-		}
-		for(int i = 0; i < add.length; i++)
-		{
-			ret[i+main.length] = add[i];
-		}
-		return ret;
-	}
-	private byte[] toByteArr(int input, int arrLength) 
-	{
-		if(input>=0)
-		{
-			byte[] ret = new byte[arrLength];
-			for(int i = 1; i<=arrLength; i++)
-			{
-				ret[arrLength-i] = (byte) (input%256);
-				input/=256;
-				
-				
-			}
-			return ret;
-		}
-		if(input==-1)
-			return new byte[]{(byte) 0xff, (byte) 0xff};
-		return toByteArr(65536+input, arrLength);
+		return "Random Object: "+xOffset +", "+yOffset +", "+zOffset +", "+rotation +", "+num4 +", "+mobModNumber+", "+numberOfSubObjects +", "+RadiusOfView +", "+DegreesOfView +", "+AiCode +", "+ScriptType+", "+enemyDrop+", "+itemDrop+"\n";
 	}
 	public byte[] toBytes()
 	{
 		byte[] ret = ByteBuffer.allocate(4).putFloat(xOffset).array();
-		ret = mergeArrays(ret, ByteBuffer.allocate(4).putFloat(yOffset).array());
-		ret = mergeArrays(ret, ByteBuffer.allocate(4).putFloat(zOffset).array());
-		ret = mergeArrays(ret, ByteBuffer.allocate(4).putFloat(rotation).array());
-		ret = mergeArrays(ret, ByteBuffer.allocate(4).putFloat(num4).array());
-		ret = mergeArrays(ret, toByteArr(mobModNumber,2));
-		ret = mergeArrays(ret, toByteArr(numberOfSubObjects,2));
-		ret = mergeArrays(ret, ByteBuffer.allocate(4).putFloat(RadiusOfView).array());
-		ret = mergeArrays(ret, ByteBuffer.allocate(4).putFloat(DegreesOfView).array());
-		ret = mergeArrays(ret, toByteArr(AiCode,2));
-		ret = mergeArrays(ret, toByteArr(deathEffects,2));
-		ret = mergeArrays(ret, toByteArr(enemyDrop,2));
-		ret = mergeArrays(ret, toByteArr(itemDrop,2));
+		ret = Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(yOffset).array());
+		ret = Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(zOffset).array());
+		ret = Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(rotation).array());
+		ret = Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(num4).array());
+		ret = Utils.mergeArrays(ret, Utils.toByteArr(mobModNumber,2));
+		ret = Utils.mergeArrays(ret, Utils.toByteArr(numberOfSubObjects,2));
+		ret = Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(RadiusOfView).array());
+		ret = Utils.mergeArrays(ret, ByteBuffer.allocate(4).putFloat(DegreesOfView).array());
+		ret = Utils.mergeArrays(ret, Utils.toByteArr(AiCode,2));
+		ret = Utils.mergeArrays(ret, Utils.toByteArr(ScriptType,2));
+		ret = Utils.mergeArrays(ret, Utils.toByteArr(enemyDrop,2));
+		ret = Utils.mergeArrays(ret, Utils.toByteArr(itemDrop,2));
 		return ret;
 	}
 	public String bMos() 
 	{
-		return "\t\tMission Object: "+xOffset +", "+yOffset +", "+zOffset +", "+rotation +", "+num4 +", "+mobModNumber+", "+numberOfSubObjects +", "+RadiusOfView +", "+DegreesOfView +", "+AiCode +", "+deathEffects+", "+enemyDrop+", "+itemDrop +"\n";
+		return "\t\tMission Object: "+xOffset +", "+yOffset +", "+zOffset +", "+rotation +", "+num4 +", "+mobModNumber+", "+numberOfSubObjects +", "+RadiusOfView +", "+DegreesOfView +", "+AiCode +", "+ScriptType+", "+enemyDrop+", "+itemDrop +"\n";
 	}
 	public int getModCode() 
 	{
@@ -362,10 +330,10 @@ public class MobObject implements Data
 		AiCode = aiCode;
 	}
 	public int getDeathEffects() {
-		return deathEffects;
+		return ScriptType;
 	}
 	public void setDeathEffects(int deathEffects) {
-		this.deathEffects = deathEffects;
+		this.ScriptType = deathEffects;
 	}
 	public int getEnemyDrop() {
 		return enemyDrop;

@@ -393,7 +393,10 @@ public class VMCConverter implements OpenedFile
 	}
 	public void setData(byte[] data) 
 	{
-		throw new UnsupportedOperationException("setData(byte[] data) should not be called on type " + this.getClass());
+		Instructions.removeAll(Instructions);
+		code.removeAll(code);
+		Strings.removeAll(Strings);
+		initializeFromBytes(data);
 	}
 	public void setName(String name) 
 	{

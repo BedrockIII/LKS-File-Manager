@@ -75,7 +75,7 @@ public class BetaObject extends MobObject
 		RadiusOfView = data.getFloat();
 		DegreesOfView = data.getFloat();
 		AiCode = bFM.Utils.getShort(data);
-		deathEffects = bFM.Utils.getShort(data);
+		ScriptType = bFM.Utils.getShort(data);
 		enemyDrop = 0;
 		itemDrop = 0;
 	}
@@ -93,7 +93,7 @@ public class BetaObject extends MobObject
 		RadiusOfView = 0;
 		DegreesOfView = 0;
 		AiCode = 0;
-		deathEffects = 0;
+		ScriptType = 0;
 		enemyDrop = 0;
 		itemDrop = 0;
 	}
@@ -109,7 +109,7 @@ public class BetaObject extends MobObject
 		RadiusOfView = data.getFloat();
 		DegreesOfView = data.getFloat();
 		AiCode = bFM.Utils.getShort(data);
-		deathEffects = bFM.Utils.getShort(data);
+		ScriptType = bFM.Utils.getShort(data);
 		enemyDrop = bFM.Utils.getShort(data);
 		itemDrop = bFM.Utils.getShort(data);
 	}

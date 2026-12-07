@@ -7,7 +7,7 @@ public class GroupCategoryManager
 {
 	private static ArrayList<Category> Categories = new ArrayList<Category>();
 	public record Category(int id, StringBuilder name) 
-	{
+	{	
 		public void setName(String name)
 		{
 			this.name.setLength(0);
@@ -74,7 +74,11 @@ public class GroupCategoryManager
 			{
 				String[] splitList = line.split("\t");
 				if(splitList.length != 2) throw new IllegalArgumentException("Line has wrong amount of arguments!!!\n");
-				else Categories.add(new Category(Integer.parseInt(splitList[0]),new StringBuilder(splitList[1])));
+				else
+				{
+					Category flag = new Category(Integer.parseInt(splitList[0]),new StringBuilder(splitList[1]));
+					if(binarySearch(Categories, flag.id()) == null) Categories.add(flag);
+				}
 			}
 			catch(Exception e)
 			{

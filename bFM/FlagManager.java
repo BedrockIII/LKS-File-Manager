@@ -75,7 +75,11 @@ public class FlagManager
 					//Likely a data line
 				}
 				else if(splitList.length != 3) throw new IllegalArgumentException("Line has wrong amount of arguments!!!\n");
-				else bitFlags.add(new Flag(Integer.parseInt(splitList[0]),new StringBuilder(splitList[1]),new StringBuilder(splitList[2])));
+				else
+				{
+					Flag flag = new Flag(Integer.parseInt(splitList[0]),new StringBuilder(splitList[1]),new StringBuilder(splitList[2]));
+					if(binarySearch(bitFlags, flag.flag()) == null) bitFlags.add(flag);
+				}
 			}
 			catch(Exception e)
 			{

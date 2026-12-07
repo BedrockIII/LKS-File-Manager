@@ -502,7 +502,7 @@ public class FileTypeUtils
 		}
 		else if (file instanceof PCKGManager)
 		{
-			return new Package((PCKGManager)file, padding);
+			return new Package((PCKGManager)file, parent);
 		}
 		else if (file instanceof kingdomPlanManager)
 		{
@@ -598,7 +598,7 @@ public class FileTypeUtils
 		}
 		else if(file instanceof VMCConverter)
 		{
-			return new EventListGUI((VMCConverter) file, padding);
+			return new EventListGUI((VMCConverter) file, parent);
 		}
 		return new Generic(file, padding, parent);
 	}

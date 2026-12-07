@@ -46,7 +46,7 @@ public abstract class CollapseableFileList extends FileList
 	    layout.anchor = GridBagConstraints.NORTHWEST;
 	    
 	    
-		setPreferredSize(new Dimension(Settings.rowWidth, getHeight()));
+		setPreferredSize(new Dimension(Integer.MAX_VALUE, getHeight()));
 		headerPanel.setLayout(new GridBagLayout());
 		
 		headerPanel.add(Box.createHorizontalStrut(padding), layout);
@@ -125,9 +125,9 @@ public abstract class CollapseableFileList extends FileList
 				subEntries.get(j).update();
 			}
 		}
-		setSize(new Dimension(Settings.rowWidth, getHeight()));
-		setPreferredSize(new Dimension(Settings.rowWidth, getHeight()));
-		setMinimumSize(new Dimension(Settings.rowWidth, getHeight()));
+		setSize(new Dimension(Settings.rowWidth * 2, getHeight()));
+		setPreferredSize(new Dimension(Settings.rowWidth * 2, getHeight()));
+		setMinimumSize(new Dimension(Settings.rowWidth * 2, getHeight()));
 		if(isExtended!=null)
 		{
 			if(subEntries.size() == 0) isExtended.setEnabled(false);

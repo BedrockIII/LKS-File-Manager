@@ -369,6 +369,25 @@ public abstract class GUIUtils
 		
 		return field;
 	}
+	public static JTextField createByteTextField(byte value, Consumer<Byte> setterFunction)
+	{
+		JTextField field = new JTextField("" + value);
+		
+		field.getDocument().addDocumentListener(new DocumentListener()
+		{
+			public void insertUpdate(DocumentEvent e)
+			{
+				setterFunction.accept((byte)Utils.strToInt(field.getText()));
+			}
+			public void removeUpdate(DocumentEvent e)
+			{
+				setterFunction.accept((byte)Utils.strToInt(field.getText()));
+			}
+			public void changedUpdate(DocumentEvent e) {}
+		});
+		
+		return field;
+	}
 	public static JTextField createUpdatingIntTextField(int value, Consumer<Integer> setterFunction)
 	{
 		JTextField field = new JTextField("" + value);

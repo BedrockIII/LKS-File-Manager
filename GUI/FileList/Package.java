@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import javax.swing.JFileChooser;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
-import javax.swing.SwingUtilities;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
 import CommonFiles.PCKGManager.PCKGManager;
@@ -26,9 +25,13 @@ public class Package extends CollapseableFileList
 {
 	private static final long serialVersionUID = 1L;
 	PCKGManager packageFile;
-	public Package(PCKGManager packageFile, int padding)
+	CollapseableFileList parent;
+	public Package(PCKGManager packageFile, CollapseableFileList parent)
 	{
-		this.padding = padding;
+		this.parent = parent;
+		if(parent != null)
+			this.padding = parent.padding + Settings.indentSize;
+		else padding = 0;
 		this.packageFile = packageFile;
 		this.file = packageFile;
 		initializeAll();
@@ -57,7 +60,11 @@ public class Package extends CollapseableFileList
 		subEntries = new ArrayList<FileList>();		
 		for(int i =0; i<((PCKGManager)file).getFileAmount(); i++)
 		{
-			subEntries.add(FileTypeUtils.makeListGUI(((PCKGManager)file).getPackedFile(i), Settings.indentSize + padding, this));
+			FileList child = FileTypeUtils.makeListGUI(((PCKGManager)file).getPackedFile(i), Settings.indentSize + padding, this);
+			child.addMoveUpAction(this, packageFile.getFiles());
+			child.addMoveDownAction(this, packageFile.getFiles());
+			child.addDeleteAction("Delete File", this, packageFile.getFiles());
+			subEntries.add(child);
 		}
 	}
 	protected void addActions()
@@ -66,29 +73,7 @@ public class Package extends CollapseableFileList
 		addFileButton();
 		addNewFileButton();
 		addExportAllButton();
-		SwingUtilities.invokeLater(() ->
-		{
-			addDeleteAction();
-		});
-		
 		add(actions);
-	}
-	private void addDeleteAction()
-	{
-		if(getParent() == null) return;
-		if(!(getParent() instanceof Package)) return;
-		Package parent = (Package)getParent();
-		JMenuItem addFile = new JMenuItem("Delete File");
-		addFile.addActionListener(e -> {
-			parent.remove(this);
-			if(parent instanceof Package)
-			{
-				((Package) parent).packageFile.removeFile(packageFile.getName());
-				((Package) parent).subEntries.remove(this);
-				((Package) parent).reAddComponents();
-			}
-		});
-		actions.add(addFile);
 	}
 	private void addFileButton()
 	{ 

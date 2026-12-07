@@ -3,6 +3,7 @@ package ResourceManagers.MSDBManager.Definition.Resource;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 import bFM.Data;
 import bFM.Utils;
@@ -92,5 +93,52 @@ public class MobResourceManager implements Data
 	public int getSize() 
 	{
 		throw new UnsupportedOperationException("getSize() should not be called on type " + this.getClass());
+	}
+	public void importLng(byte[] data)
+	{
+		List<String> lines = Utils.bytesToStrs(data);
+		for(String line : lines)
+		{
+			if(line.indexOf("Resource") != -1)
+			{
+				String[] datum = Utils.toStrArr(line);
+				int code = Utils.formatInt(datum[1]);
+				for(MobRes res : Res)
+				{
+					if(res.code == code)
+					{
+						res.name = datum[2];
+					}
+				}
+			}
+			else if(line.indexOf("Definition") != -1)
+			{
+				String[] datum = Utils.toStrArr(line);
+				int code = Utils.formatInt(datum[1]);
+				for(MobRes res : Res)
+				{
+					for(MobMod mod : res.getModifications())
+					{
+						if(mod.modCode == code)
+						{
+							mod.name = datum[2];
+						}
+					}
+				}
+			}
+		}
+	}
+	public byte[] toLng()
+	{
+		String ret = "";
+		for(MobRes res : Res)
+		{
+			ret += "Resource, " + res.code + ", "+ res.name + "\n";
+			for(MobMod mod : res.getModifications())
+			{
+				ret += "Definition, " + mod.modCode + ", "+ mod.name + "\n";
+			}
+		}
+		return Utils.encodeStringToBytes(ret);
 	}
 }

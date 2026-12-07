@@ -73,7 +73,7 @@ public class GUI
 	}
 	private void setTheme()
 	{
-		frame.setName("LKS File Manager");
+		frame.setTitle("LKS File Manager");
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frame.setLayout(new BorderLayout());
 		Settings.bgColor = frame.getBackground();

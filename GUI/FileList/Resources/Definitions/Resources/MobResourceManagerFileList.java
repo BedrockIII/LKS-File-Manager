@@ -4,6 +4,7 @@ import GUI.FileInfo.MissionDataBase.Definition.Attacks.AttacksInfoGUI;
 import GUI.FileList.CollapseableFileList;
 import GUI.FileList.Resources.Definitions.MODefinitionListGUI;
 import GUI.FileList.SystemData.AnimalBook.AnimalGUI;
+import ResourceManagers.ItemDatabaseManager.itemDatabaseManager;
 import ResourceManagers.MSDBManager.Definition.Attack.MobAttackInfo;
 import ResourceManagers.MSDBManager.Definition.Attack.MobAttackManager;
 import ResourceManagers.MSDBManager.Definition.Resource.MobRes;
@@ -55,7 +56,17 @@ public class MobResourceManagerFileList extends CollapseableFileList
 		addChildAction("Add Resource", Resources.getResources(), MobRes::new, MobResourceFileList::new);
 		addExpandAllAction();
 		addCollapseAllAction();
+		addExportTranslationsAction();
+		addImportTranslationsAction();
 		add(actions);
 		addMouseListener();
+	}
+	private void addExportTranslationsAction()
+	{
+		actions.add(GUIUtils.createExportAction("Export Translation Data", "Mission Definition Database " + Settings.getLanguage() + ".lng", "Bedrock's LKS Translation Format", Resources::toLng));
+	}
+	private void addImportTranslationsAction()
+	{
+		actions.add(GUIUtils.createImportLngAction("Translate From Language File", "Bedrock's LKS Translation Format", Resources::importLng, this));
 	}
 }
