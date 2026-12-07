@@ -16,6 +16,8 @@ import java.util.concurrent.TimeUnit;
 
 import CommonFiles.Collision.ColReader;
 import GUI.GUI;
+import bFM.InfoManagers.FlagManager;
+import bFM.InfoManagers.GroupCategoryManager;
 
 public class Settings 
 {
