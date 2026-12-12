@@ -1,4 +1,4 @@
-package ResourceManagers.MapDatabaseManager.ExteriorPlacement;
+package ResourceManagers.MapDatabaseManager.Building.ExteriorPlacement;
 
 import bFM.Data;
 
@@ -38,6 +38,13 @@ public class ExteriorPlacement implements Data
 	int areaCode = 0;
 	int textCode = 0;
 	int num2;
+	
+	SubDManager SubData;
+	
+	public ExteriorPlacement() 
+	{
+		
+	}
 	public ExteriorPlacement(String[] line) 
 	{
 		placeCode = Integer.valueOf(line[0]).intValue();
@@ -87,6 +94,7 @@ public class ExteriorPlacement implements Data
 	}
 	public void setPlaceCode(int placeCode) {
 		this.placeCode = placeCode;
+		if(SubData != null) SubData.code = placeCode;
 	}
 	public int getBuildingCode() {
 		return buildingCode;
@@ -171,5 +179,13 @@ public class ExteriorPlacement implements Data
 	public int getSize() 
 	{
 		throw new UnsupportedOperationException("getSize() should not be called on type " + this.getClass());
+	}
+	public void addSubData(SubDManager sdata)
+	{
+		if(SubData != null)
+		{
+			throw new IllegalArgumentException("Placement " + placeCode + " Already Has Sub Data");
+		}
+		SubData = sdata;
 	}
 }

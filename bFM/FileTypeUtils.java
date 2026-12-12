@@ -10,6 +10,7 @@ import GUI.FileList.Package;
 import GUI.FileList.Resources.ItemDatabaseList;
 import GUI.FileList.Resources.MissionObjectDatabase;
 import GUI.FileList.Resources.CharacterDB.CharacterDataBaseFileList;
+import GUI.FileList.Resources.MapDB.MapDatabaseManagerFileList;
 import GUI.FileList.SystemData.AnimalBook.AnimalBookFileList;
 import GUI.FileList.SystemData.CameraZone.CameraZoneListGUI;
 import GUI.FileList.SystemData.CastlePicture.CastlePictureManagerFileList;
@@ -34,6 +35,7 @@ import PCKGManager.PCKGManager;
 import ResourceManagers.CharacterDatabaseManager.CharacterDataBaseManager;
 import ResourceManagers.ItemDatabaseManager.itemDatabaseManager;
 import ResourceManagers.MSDBManager.MSDBManager;
+import ResourceManagers.MapDatabaseManager.MapDataBaseManager;
 import SystemDataManagers.MenuDB.Books.AnimalBook.AnimalBookManager;
 import SystemDataManagers.MenuDB.Books.HummingBook.HummingBookManager;
 import SystemDataManagers.MenuDB.Books.JewelBook.JewelBookManager;
@@ -365,6 +367,10 @@ public class FileTypeUtils
 				e.printStackTrace();
 			}
 		}
+		else if(fileType.equals("MapDB"))
+		{
+			return new MapDataBaseManager(file);
+		}
 		return new GenericFile(name, file);
 	}
 
@@ -465,6 +471,10 @@ public class FileTypeUtils
 			else if(name.equals(NPCMemoManager.FileName))
 			{
 				return "NPCMemoDB";
+			}
+			else  if(name.indexOf("mapDB") != -1)
+			{
+				return "MapDB";
 			}
 			//Check if special TODO
 			//else return "Package"
@@ -599,6 +609,10 @@ public class FileTypeUtils
 		else if(file instanceof VMCConverter)
 		{
 			return new EventListGUI((VMCConverter) file, padding);
+		}
+		else if(file instanceof MapDataBaseManager)
+		{
+			return new MapDatabaseManagerFileList((MapDataBaseManager) file, padding);
 		}
 		return new Generic(file, padding, parent);
 	}

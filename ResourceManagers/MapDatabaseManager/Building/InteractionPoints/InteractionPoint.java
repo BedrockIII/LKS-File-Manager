@@ -1,4 +1,4 @@
-package ResourceManagers.MapDatabaseManager.InteractionPoints;
+package ResourceManagers.MapDatabaseManager.Building.InteractionPoints;
 
 import bFM.Data;
 import bFM.Utils;

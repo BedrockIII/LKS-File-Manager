@@ -1,13 +1,12 @@
-package ResourceManagers.MapDatabaseManager.InteractionPoints;
+package ResourceManagers.MapDatabaseManager.Building.InteractionPoints;
 
 import java.util.ArrayList;
-
 import bFM.Data;
 import bFM.Utils;
 
 public class InteractionPointList implements Data
 {
-	int index;
+	int index = -1;
 	ArrayList<InteractionPoint> Points = new ArrayList<InteractionPoint>();
 	public InteractionPointList()
 	{
@@ -46,5 +45,13 @@ public class InteractionPointList implements Data
 	public int getSize() 
 	{
 		return toBytes().length;
+	}
+	public int getIndex()
+	{
+		return index;
+	}
+	public ArrayList<InteractionPoint> getPoints()
+	{
+		return Points;
 	}
 }

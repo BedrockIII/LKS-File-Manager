@@ -149,11 +149,15 @@ public class Utils
 	{
 		//Return whatever number is after a ">>", which is used to denote the variable names 
 		//Rounds down at a decimal
-		String allowedChars = "1234567890-.E";
+		String allowedChars = "1234567890-.";
 		String floatingPoint = "";
 		for(int i = Math.max(line.indexOf(">>"), 0); i<line.length();i++)
 		{
 			if(allowedChars.indexOf(line.charAt(i))!=-1)
+			{
+				floatingPoint+=line.charAt(i);
+			}
+			else if(floatingPoint.length() >= 1 && line.charAt(i) == 'E')
 			{
 				floatingPoint+=line.charAt(i);
 			}

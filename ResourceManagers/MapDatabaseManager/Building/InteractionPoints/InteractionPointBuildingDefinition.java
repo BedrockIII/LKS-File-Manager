@@ -1,4 +1,4 @@
-package ResourceManagers.MapDatabaseManager.InteractionPoints;
+package ResourceManagers.MapDatabaseManager.Building.InteractionPoints;
 
 import java.util.ArrayList;
 
@@ -46,5 +46,17 @@ public class InteractionPointBuildingDefinition implements Data
 	public int getSize() 
 	{
 		return toBytes().length;
+	}
+	public int getBuildingCode()
+	{
+		return key;
+	}
+	public void setBuildingCode(int buildingCode)
+	{
+		key = buildingCode;
+	}
+	public ArrayList<InteractionPointList> getLists()
+	{
+		return Lists;
 	}
 }

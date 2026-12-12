@@ -79,4 +79,12 @@ public class GroundMemoryAssignmentManager implements Data
 	{
 		return toBytes().length;
 	}
+	public GroundMemoryAssignment getChunk(int Row, int Col)
+	{
+		for(GroundMemoryAssignment Grid : WorldGrids)
+		{
+			if(Grid.x == Row && Grid.y == Col) return Grid;
+		}
+		throw new IllegalArgumentException(String.format("Grid Chunk Not Found!!! row:%d col:%d", Row, Col));
+	}
 }

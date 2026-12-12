@@ -31,7 +31,8 @@ public class DebugCollisionManager implements OpenedFile
 			}
 			else
 			{
-				lastCollision.addLine(line);
+				if(lastCollision!=null)
+					lastCollision.addLine(line);
 			}
 		}
 	}

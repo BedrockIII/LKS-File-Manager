@@ -1,4 +1,4 @@
-package ResourceManagers.MapDatabaseManager.InteractionPoints;
+package ResourceManagers.MapDatabaseManager.Building.InteractionPoints;
 
 import java.nio.charset.Charset;
 import java.util.ArrayList;
@@ -77,5 +77,9 @@ public class InteractionPointManager implements Data
 	public int getSize() 
 	{
 		return toBytes().length;
+	}
+	public ArrayList<InteractionPointBuildingDefinition> getPoints()
+	{
+		return Buildings;
 	}
 }

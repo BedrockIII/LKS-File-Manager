@@ -5,10 +5,11 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 
 import PCKGManager.PCKGManager;
-import ResourceManagers.MapDatabaseManager.BuildingResource.BuildingResourceManager;
-import ResourceManagers.MapDatabaseManager.ExteriorPlacement.ExteriorPlacementManager;
+import ResourceManagers.MapDatabaseManager.Building.BuildingResource.BuildingResourceManager;
+import ResourceManagers.MapDatabaseManager.Building.ExteriorPlacement.ExteriorPlacementManager;
+import ResourceManagers.MapDatabaseManager.Building.InteractionPoints.InteractionPointManager;
+import ResourceManagers.MapDatabaseManager.Building.Navigation.NavigationManager;
 import ResourceManagers.MapDatabaseManager.GroundConfiguration.GroundMemoryAssignmentManager;
-import ResourceManagers.MapDatabaseManager.InteractionPoints.InteractionPointManager;
 import ResourceManagers.MapDatabaseManager.PlaceObject.PlacementObjectManager;
 import bFM.Testing;
 import bFM.Utils;
@@ -26,7 +27,7 @@ public class MapDatabaseTest
 			TestGroundConfig(mapDB.getFile("grnd2.cfg"));
 			TestPlaceObject(mapDB.getFile("placeObj3.bin"));
 			TestInteractionPoint(mapDB.getFile("buildPos0.lst"));
-			//
+			TestNavigation(mapDB.getFile("BRoot3.pac"));
 		} catch (IOException e)
 		{
 			Testing.Assert("Could Not Read File at: " + path);
@@ -76,6 +77,15 @@ public class MapDatabaseTest
 		{
 			Testing.saveFiles(src, buildPos.toBytes(), "buildPos0.lst");
 			Testing.Assert("Interaction Point List is Not the same!\n");
+		}
+	}
+	private static void TestNavigation(byte[] src)
+	{
+		NavigationManager buildingRoot = new NavigationManager(src);
+		if(Testing.TestPercentDifference(src, buildingRoot.toBytes()) == false)
+		{
+			Testing.saveFiles(src, buildingRoot.toBytes(), "BRoot3.pac");
+			Testing.Assert("Building Root is Not the same!\n");
 		}
 	}
 }

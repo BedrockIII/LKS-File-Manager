@@ -46,4 +46,8 @@ public class PlacementObjectManager implements Data
 	{
 		return Objects.size() * PlacementObject.PLACEMENT_OBJECT_SIZE + 16;
 	}
+	public ArrayList<PlacementObject> getObjects()
+	{
+		return Objects;
+	}
 }

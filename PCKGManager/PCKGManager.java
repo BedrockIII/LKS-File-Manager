@@ -1,4 +1,4 @@
-package CommonFiles.PCKGManager;
+package PCKGManager;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -16,7 +16,7 @@ public class PCKGManager extends GenericFile
 {
 	protected final static int HeaderSizeWithoutName = 12;
 	protected static boolean AlignedFiles = true; // Whether or not files have extra bytes appended onto them so they are exactly a multiple of 32
-	protected static boolean nlksMode = true;
+	protected static boolean nlksMode = false;
 	public boolean ManagerSubFiles = false;
 	//String name = "Unknown Name";
 	protected ArrayList<OpenedFile> files = new ArrayList<OpenedFile>();

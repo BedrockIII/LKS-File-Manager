@@ -62,4 +62,8 @@ public class CollisionAttribute implements Data
 	{
 		return COLLISION_ATTRIBUTE_SIZE;
 	}
+	public String getName()
+	{
+		return Name;
+	}
 }

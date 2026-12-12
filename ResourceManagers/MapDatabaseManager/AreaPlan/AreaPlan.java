@@ -68,4 +68,8 @@ public class AreaPlan implements Data
 	{
 		return AREA_PLAN_SIZE;
 	}
+	public int getIndex()
+	{
+		return index;
+	}
 }

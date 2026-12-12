@@ -1,4 +1,4 @@
-package ResourceManagers.MapDatabaseManager.BuildingResource;
+package ResourceManagers.MapDatabaseManager.Building.BuildingResource;
 
 import java.nio.charset.Charset;
 import java.util.ArrayList;
@@ -14,6 +14,10 @@ public class BuildingResourceManager implements Data
 	public BuildingResourceManager(List<String> lines)
 	{
 		initializeFromLines(lines);
+	}
+	public BuildingResourceManager(ArrayList<MapJump> MapJumps)
+	{
+		Connections = MapJumps;
 	}
 	private void initializeFromLines(List<String> lines)
 	{
@@ -84,5 +88,13 @@ public class BuildingResourceManager implements Data
 	public int getSize()
 	{
 		return toBytes().length;
+	}
+	public ArrayList<BuildingResource> getBuildingResources()
+	{
+		return Buildings;
+	}
+	public ArrayList<MapJump> getMapJumps()
+	{
+		return Connections;
 	}
 }

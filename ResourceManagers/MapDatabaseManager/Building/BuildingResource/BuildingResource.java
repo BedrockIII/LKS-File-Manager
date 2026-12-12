@@ -1,4 +1,4 @@
-package ResourceManagers.MapDatabaseManager.BuildingResource;
+package ResourceManagers.MapDatabaseManager.Building.BuildingResource;
 
 import java.util.ArrayList;
 
@@ -48,6 +48,10 @@ public class BuildingResource implements Data
 		depth = bFM.Utils.strToInt(datLine[5]);
 		linkCode1 = bFM.Utils.strToInt(datLine[6]);
 		linkCode2 = bFM.Utils.strToInt(datLine[7]);
+	}
+	public BuildingResource()
+	{
+		name = "New Building";
 	}
 	public void addLine(String list)
 	{
@@ -144,5 +148,9 @@ public class BuildingResource implements Data
 	public int getSize() 
 	{
 		throw new UnsupportedOperationException("getSize() should not be called on type " + this.getClass());
+	}
+	public String getName()
+	{
+		return name;
 	}
 }

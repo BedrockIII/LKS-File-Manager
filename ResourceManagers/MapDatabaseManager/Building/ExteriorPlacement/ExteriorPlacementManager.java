@@ -1,4 +1,4 @@
-package ResourceManagers.MapDatabaseManager.ExteriorPlacement;
+package ResourceManagers.MapDatabaseManager.Building.ExteriorPlacement;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -16,10 +16,12 @@ public class ExteriorPlacementManager implements Data
 	private static int zMax = 9999;
 	private static boolean AllOutside = false;
 	ArrayList<ExteriorPlacement> places = new ArrayList<ExteriorPlacement>();
-	ArrayList<SubDManager> sdata = new ArrayList<SubDManager>();
 	public ExteriorPlacementManager(List<String> Lines)
 	{
 		initializeFromLines(Lines);
+	}
+	public ExteriorPlacementManager()
+	{
 	}
 	private void initializeFromLines(List<String> Lines)
 	{
@@ -37,7 +39,15 @@ public class ExteriorPlacementManager implements Data
 			}
 			else if(Line.length==4)
 			{
-				sdata.add(new SubDManager(Line));
+				SubDManager sdata = new SubDManager(Line);
+				for(ExteriorPlacement place : places)
+				{
+					if(place.placeCode == sdata.code)
+					{
+						place.addSubData(sdata);
+						break;
+					}
+				}
 			}
 		}
 	}
@@ -85,10 +95,16 @@ public class ExteriorPlacementManager implements Data
 	public String toString()
 	{
 		String ret = "NUM " + places.size() + ";\r\n";
+		ArrayList<SubDManager> sdata = new ArrayList<SubDManager>();
 		for(int i = 0; i<places.size(); i++)
 		{
 			ret +=places.get(i).toString();
+			if(places.get(i).SubData != null)
+			{
+				sdata.add(places.get(i).SubData);
+			}
 		}
+		
 		for(int i = 0; i<sdata.size(); i++)
 		{
 			ret +=sdata.get(i).toString();
@@ -105,7 +121,6 @@ public class ExteriorPlacementManager implements Data
 	public void setData(byte[] data) 
 	{
 		places.removeAll(places);
-		sdata.removeAll(sdata);
 		initializeFromLines(Utils.bytesToStrs(data));
 	}
 	public int getSize() 

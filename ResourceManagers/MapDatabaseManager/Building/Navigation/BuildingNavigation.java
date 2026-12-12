@@ -1,0 +1,90 @@
+package ResourceManagers.MapDatabaseManager.Building.Navigation;
+
+import java.nio.ByteBuffer;
+
+import bFM.Data;
+
+public class BuildingNavigation implements Data
+{
+	int buildingCode;
+	boolean[][] coordinates;
+	public BuildingNavigation(int buildingCode, byte[] data)
+	{
+		this.buildingCode = buildingCode;
+		initializeFromBytes(data);
+	}
+	private void initializeFromBytes(byte[] data)
+	{
+		short rows;
+		short collumns;
+		ByteBuffer file = ByteBuffer.wrap(data);
+		rows = file.getShort(0);
+		collumns = file.getShort(2);
+		if(file.getInt(4) != 0)
+		{
+			throw new IllegalArgumentException("You were wrong bedrock, this isnt always 0. Investigate: " + buildingCode + ".bin");
+		}
+		coordinates = new boolean[rows][collumns];
+		for(int i = 0; i < rows*collumns; i++)
+		{
+			boolean state;
+			byte datum = file.get(i + 8);
+			if(datum == 0x01)
+			{
+				state = false;
+			}
+			else if(datum ==0x10)
+			{
+				state = true;
+			}
+			else
+			{
+				throw new IllegalArgumentException("You were wrong bedrock, this isnt always 0x01 or 0x10. Investigate: " + buildingCode + ".bin");
+			}
+			
+			coordinates[i/collumns][i%collumns] = state;
+		}
+	}
+	public void setData(byte[] data) 
+	{
+		initializeFromBytes(data);
+	}
+	public byte[] toBytes() 
+	{
+		ByteBuffer ret = ByteBuffer.allocate(getSize());
+		short rows = (short) coordinates.length;
+		short collumns = (short) coordinates[0].length;
+		
+		ret.putShort(0, rows);
+		ret.putShort(2, collumns);
+		
+		for(int i = 0; i < rows * collumns; i++)
+		{
+			boolean state = coordinates[i/collumns][i%collumns];
+			if(state)
+			{
+				//0x10
+				ret.put(i+8, (byte) 0x10);
+			}
+			else
+			{
+				//0x01
+				ret.put(i+8, (byte) 0x01);
+			}
+		}
+		return ret.array();
+	}
+	public int getSize() 
+	{
+		return coordinates.length * coordinates[0].length + 8;
+	}
+	public int getBuildingCode()
+	{
+		return buildingCode;
+	}
+	public void setBuildingCode(int buildingCode)
+	{
+		this.buildingCode = buildingCode;
+	}
+
+}

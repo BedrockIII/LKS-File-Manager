@@ -1,9 +1,11 @@
 package bFM;
 
 import java.awt.Color;
+import java.io.ByteArrayInputStream;
 import java.awt.Dimension;
 import java.awt.Frame;
 import java.awt.GridBagConstraints;
+import java.awt.Image;
 import java.awt.Insets;
 import java.io.IOException;
 import java.nio.charset.Charset;
@@ -14,11 +16,12 @@ import java.nio.file.Paths;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
+import javax.imageio.ImageIO;
+
 import GUI.GUI;
 import GUI.PopupWindows.ConsoleWindow;
 import bFM.InfoManagers.FlagManager;
 import bFM.InfoManagers.GroupCategoryManager;
-import colReader.ColReader;
 
 public class Settings 
 {
@@ -49,6 +52,8 @@ public class Settings
 	public static String lastFileImportPath = null;
 	public static String importPath = "D:\\LKS Mod\\";
 	public static String outputPath = "D:\\Dolphin_Emulator\\Load\\Riivolution\\LKSMapTesting\\";
+	
+	private static Image map;
 	//Tool Settings
 	public static int LanguageCode = 1;
 	
@@ -201,11 +206,13 @@ public class Settings
 			{
 				FlagManager.importBitFlags(Files.readAllBytes(Paths.get("BitFlgNameList.txt")));
 				GroupCategoryManager.importCategories(Files.readAllBytes(Paths.get("MissionObjectGroupCategories.txt")));
+				map = ImageIO.read(new ByteArrayInputStream(Files.readAllBytes(Paths.get("map.png"))));
 			}
 			else
 			{
 				FlagManager.importBitFlags(Files.readAllBytes(savePath.resolve("BitFlgNameList.txt")));
 				GroupCategoryManager.importCategories(Files.readAllBytes(savePath.resolve("MissionObjectGroupCategories.txt")));
+				map = ImageIO.read(new ByteArrayInputStream(Files.readAllBytes(savePath.resolve("map.png"))));
 			}
 		} catch (IOException e) 
 		{
@@ -266,5 +273,10 @@ public class Settings
 			return StandardCharsets.UTF_8;
 		}
 		return Charset.forName("Shift-JIS");
+	}
+
+	public static Image getMapImage()
+	{
+		return map;
 	}
 }

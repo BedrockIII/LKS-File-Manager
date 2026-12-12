@@ -1,4 +1,4 @@
-package ResourceManagers.MapDatabaseManager.BuildingResource;
+package ResourceManagers.MapDatabaseManager.Building.BuildingResource;
 
 import bFM.Data;
 import bFM.Utils;
@@ -21,7 +21,7 @@ public class MapJump implements Data
 	private void initializeFromLine(String line)
 	{
 		String[] data = line.split(",");
-		if(data.length != 4)
+		if(data.length != 5)
 		{
 			throw new UnsupportedOperationException(String.format("Line has wrong amount of entries. Expected 5, Had: %d \n%s\n", data.length, line));
 		}

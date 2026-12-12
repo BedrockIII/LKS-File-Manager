@@ -46,4 +46,8 @@ public class AreaPlanManager implements Data
 	{
 		return Objects.size() * AreaPlan.AREA_PLAN_SIZE + 16;
 	}
+	public ArrayList<AreaPlan> getAreas()
+	{
+		return Objects;
+	}
 }
