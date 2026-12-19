@@ -183,11 +183,11 @@ public class ItemInfoGUI extends GenericFileInfoGUI
 		add(new LabeledInputBox("Internal Name", itemName), layout);
 		add(new LabeledInputBox("Item Code", itemCode), layout);
 		//ItemFlags
-		EquipmentFlags.add(new LabeledInputBox("Item Type Flag 1", flag1)); // Is it at a angle and does it appear in hand? has bag icon when disabled
-		EquipmentFlags.add(new LabeledInputBox("Item Type Flag 2", flag2)); // Is it at a angle and does it appear in hand? has crown icon when disabled
-		EquipmentFlags.add(new LabeledInputBox("Exchangeable for Bol OR Handheld", flag4));
-		EquipmentFlags.add(new LabeledInputBox("Handheld Equipment", flag8));
-		EquipmentFlags.add(new LabeledInputBox("Item Flag 5", flag10));
+		EquipmentFlags.add(new LabeledInputBox("Is Handheld", flag1)); // Is it at a angle and does it appear in hand? has bag icon when disabled
+		EquipmentFlags.add(new LabeledInputBox("Is Helmet", flag2)); // Is it at a angle and does it appear in hand? has crown icon when disabled
+		EquipmentFlags.add(new LabeledInputBox("Enters Inventory", flag4));
+		EquipmentFlags.add(new LabeledInputBox("Is Equipment", flag8));
+		EquipmentFlags.add(new LabeledInputBox("Is Special Item", flag10));
 		EquipmentFlags.add(new LabeledInputBox("Item Flag 6", flag20));
 		EquipmentFlags.add(new LabeledInputBox("Item Flag 7", flag40));
 		EquipmentFlags.add(new LabeledInputBox("Item Flag 8", flag80));

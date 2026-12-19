@@ -6,7 +6,7 @@ import javax.swing.JComboBox;
 import javax.swing.JTextField;
 
 import GUI.LabeledInputBox;
-import GUI.FileList.Resources.MOPlacementListGUI.GroupCategoriesListGUI.GroupCategoryListGUI.GroupListGUI;
+import GUI.FileList.Resources.MissionDB.Placement.Group.GroupListGUI;
 import ResourceManagers.MSDBManager.Placement.MobObject.ObjectDefault;
 import bFM.GUIUtils;
 import bFM.Settings;

@@ -1,4 +1,4 @@
-package GUI.FileList.Resources.Definitions.Resources;
+package GUI.FileList.Resources.MissionDB.Definitions.Resources;
 
 import GUI.FileList.CollapseableFileList;
 import ResourceManagers.MSDBManager.Definition.Resource.MobMod;

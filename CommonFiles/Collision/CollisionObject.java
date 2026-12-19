@@ -53,7 +53,7 @@ public class CollisionObject implements Data
 		this.name = name;
 		parent = file.getObjectFromIndex(ref);
 		if(ref != -1)parent.registerChild(this);
-		Header = new CollisionHeader(file);
+		Header = new CollisionHeader(file, this);
 		file.register(Header);
 		position = new RotationMatrix();
 	}
@@ -108,7 +108,7 @@ public class CollisionObject implements Data
 		}
 		if(data.getInt(offset + CollisionOffsets.HEADER_POINTER_POS.ofs) != 0)
 		{
-			Header = new CollisionHeader(file, data, data.getInt(offset + CollisionOffsets.HEADER_POINTER_POS.ofs));
+			Header = new CollisionHeader(file, data, data.getInt(offset + CollisionOffsets.HEADER_POINTER_POS.ofs), this);
 			file.register(Header);
 		}
 		
@@ -156,7 +156,7 @@ public class CollisionObject implements Data
 		{
 			ret.putInt(CollisionOffsets.VERTEX_POINTER_POS.ofs, file.getIndex(Verticies.get(0)));
 		}
-		if(Header != null)
+		if(Header != null && !(parent == null || parent.parent == null))
 		{
 			ret.putInt(CollisionOffsets.HEADER_COUNT_POS.ofs, 1);
 			ret.putInt(CollisionOffsets.HEADER_POINTER_POS.ofs, file.getIndex(Header));
@@ -168,10 +168,7 @@ public class CollisionObject implements Data
 		{
 			if(Header.List != null)
 			{
-				if(Header.List.Tree != null)
-				{
-					Header.List.Tree.setBounds(BoundingBox);
-				}
+				Header.List.setBounds(BoundingBox);
 			}
 		}
 		ret.putFloat(CollisionOffsets.X_MAX_POS.ofs, BoundingBox[0]);
@@ -263,8 +260,7 @@ public class CollisionObject implements Data
 	{
 		if(Header == null) return 0;
 		if(Header.List == null) return 0;
-		if(Header.List.Tree == null) return 0;
-		return Header.List.Tree.getFaceAmount();
+		return Header.List.getFaceAmount();
 	}
 	public int getVertexAmount()
 	{
@@ -294,7 +290,7 @@ public class CollisionObject implements Data
 	}
 	public void addFaceLine(String line, int totalVertexCount)
 	{
-		Header.List.Tree.addFaceLine(line, totalVertexCount);
+		Header.List.Trees.get(0).addFaceLine(line, totalVertexCount);
 	}
 	public String toOBJ(int vertexOffset) 
 	{
@@ -311,10 +307,7 @@ public class CollisionObject implements Data
 		{
 			if(Header.List != null)
 			{
-				if(Header.List.Tree != null)
-				{
-					ret = ret + Header.List.Tree.toString(vertexOffset);
-				}
+				Header.List.toString(vertexOffset);
 			}
 		}
 		return ret;

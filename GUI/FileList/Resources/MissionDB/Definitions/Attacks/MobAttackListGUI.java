@@ -1,4 +1,4 @@
-package GUI.FileList.Resources.Definitions.Attacks;
+package GUI.FileList.Resources.MissionDB.Definitions.Attacks;
 
 import GUI.FileInfo.MissionDataBase.Definition.Attacks.MobAttackInfoGUI;
 import GUI.FileList.CollapseableFileList;

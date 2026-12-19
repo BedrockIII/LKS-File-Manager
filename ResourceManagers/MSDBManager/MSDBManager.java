@@ -6,9 +6,12 @@ import ResourceManagers.MSDBManager.Definition.MissionObjectDefinitionManager;
 import ResourceManagers.MSDBManager.MissionObjectBV.MissionObjectBV;
 import ResourceManagers.MSDBManager.Placement.MissionObjectPlacementManager;
 import bFM.OpenedFile;
+import bFM.Utils;
 
 public class MSDBManager implements OpenedFile
 {
+	public int PLACEMENT_VERSION = 14;
+	public int OBJECT_VERSION = 14;
 	protected MissionObjectPlacementManager MOP;
 	protected MissionObjectDefinitionManager MOB;
 	protected MobDropTableList ItemDrops;
@@ -21,12 +24,34 @@ public class MSDBManager implements OpenedFile
 	private void initializeFromBytes(byte[] data)
 	{
 		PCKGManager msDB = new PCKGManager(data);
-		MOP = new MissionObjectPlacementManager(msDB.getFile("MOP_14_CONST_PLACE.lst"), 
-				msDB.getFile("MOP_14_GROUP.lst"), 
-				msDB.getFile("MOP_14_OBJECT.lst"), 
-				msDB.getFile("MOP_14_RANDOM_AREA.lst"), 
-				msDB.getFile("MOP_14_RANDOM_POINT.lst"), 
-				msDB.getFile("MOP_14_AREA_DATA.lst"));
+		for(int i = 0; i < msDB.getFileAmount(); i++)
+		{
+			if(msDB.getPackedFile(i).getName().indexOf("MOP") != -1)
+			{
+				String[] MOP_FILE = msDB.getPackedFile(i).getName().split("_");
+				PLACEMENT_VERSION = Utils.strToInt(MOP_FILE[1]);
+			}
+			else if(msDB.getPackedFile(i).getName().indexOf("MOB") != -1)
+			{
+				String[] MOB_FILE = msDB.getPackedFile(i).getName().split("_");
+				OBJECT_VERSION = Utils.strToInt(MOB_FILE[1]);
+			}
+		}
+		if (PLACEMENT_VERSION == 1)
+			throw new IllegalArgumentException("I aint doin this");
+		String Constant_Placement_Name = String.format("MOP_%2d_CONST_PLACE.lst", PLACEMENT_VERSION);
+		String Group_Name = String.format("MOP_%2d_GROUP.lst", PLACEMENT_VERSION);
+		String Object_Name = String.format("MOP_%2d_OBJECT.lst", PLACEMENT_VERSION);
+		String Random_Area_Name = String.format("MOP_%2d_RANDOM_AREA.lst", PLACEMENT_VERSION);
+		String Random_Point_Name = String.format("MOP_%2d_RANDOM_POINT.lst", PLACEMENT_VERSION);
+		String Area_Data_Name = String.format("MOP_%2d_AREA_DATA.lst", PLACEMENT_VERSION);
+		MOP = new MissionObjectPlacementManager(msDB.getFile(Constant_Placement_Name), 
+				msDB.getFile(Group_Name), 
+				msDB.getFile(Object_Name), 
+				msDB.getFile(Random_Area_Name), 
+				msDB.getFile(Random_Point_Name), 
+				msDB.getFile(Area_Data_Name), 
+				PLACEMENT_VERSION);
 		
 		MOB = new MissionObjectDefinitionManager(msDB.getFile("MOB_24_AI.lst"),
 				msDB.getFile("MOB_24_RES_ASN.lst"),

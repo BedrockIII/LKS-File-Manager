@@ -2,7 +2,7 @@ package GUI.PopupWindows;
 
 import javax.swing.JComboBox;
 import GUI.LabeledInputBox;
-import GUI.FileList.Resources.MOPlacementListGUI.GroupCategoriesListGUI.GroupCategoryListGUI.GroupListGUI;
+import GUI.FileList.Resources.MissionDB.Placement.Group.GroupListGUI;
 import bFM.InfoManagers.GroupCategoryManager;
 import bFM.InfoManagers.GroupCategoryManager.Category;
 

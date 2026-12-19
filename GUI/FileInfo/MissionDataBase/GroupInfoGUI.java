@@ -10,7 +10,7 @@ import GUI.BitFlagPanel;
 import GUI.CollapseablePanel;
 import GUI.LabeledInputBox;
 import GUI.FileInfo.GenericFileInfoGUI;
-import GUI.FileList.Resources.MOPlacementListGUI.GroupCategoriesListGUI.GroupCategoryListGUI.GroupListGUI;
+import GUI.FileList.Resources.MissionDB.Placement.Group.GroupListGUI;
 import ResourceManagers.MSDBManager.Placement.MobConstantPlace;
 import ResourceManagers.MSDBManager.Placement.MobGroup;
 import bFM.Settings;
@@ -119,13 +119,13 @@ public class GroupInfoGUI extends GenericFileInfoGUI
 		PlacementInfo.add(new LabeledInputBox("Z Position: ",  zPos));
 		PlacementInfo.add(new LabeledInputBox("Rotation: ",  rotation));
 		PlacementInfo.add(new LabeledInputBox("Spawn Radius: ",  spawnRadius));
-		PlacementInfo.add(new LabeledInputBox("Despawn Radius (?): ",  num5));
-		PlacementInfo.add(activationFlag2);
-		PlacementInfo.add(new LabeledInputBox("Constant Place Number 12: ",  num12));
+		PlacementInfo.add(new LabeledInputBox("Despawn Radius: ",  num5));
 		PlacementInfo.add(activationFlag1);
+		PlacementInfo.add(activationFlag2);
 		PlacementInfo.add(clearFlag);
 		PlacementInfo.add(deactivationFlag);
 		PlacementInfo.add(new LabeledInputBox("Item Drop: ",  itemCode));
+		PlacementInfo.add(new LabeledInputBox("Constant Place Number 12: ",  num12));
 		
 	}
 	public void update()

@@ -6,7 +6,7 @@ import java.nio.charset.MalformedInputException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
-import PCKGManager.PCKGManager;
+import CommonFiles.PCKGManager.PCKGManager;
 import ResourceManagers.CharacterDatabaseManager.CharacterResources.CharacterResourceList;
 import ResourceManagers.CharacterDatabaseManager.Index.ind;
 import ResourceManagers.CharacterDatabaseManager.Index.indBinList;

@@ -274,7 +274,7 @@ public class PCKGManager extends GenericFile
 	}
 	protected byte[] getFileWithHeader(OpenedFile file, boolean isLast)
 	{
-		int headerSize = HeaderSizeWithoutName + file.getName().length(); //Get the size of the header
+		int headerSize = HeaderSizeWithoutName + file.getName().length() + 1; //Get the size of the header, +1 for the ending of the file
 		if(headerSize % 32 != 0) headerSize = (headerSize / 32 + 1) * 32; //round the header to be the correct length
 		
 		int nextFileOffset = file.toBytes().length + headerSize;

@@ -6,7 +6,7 @@ import javax.swing.JTextField;
 
 import GUI.LabeledInputBox;
 import GUI.FileInfo.GenericFileInfoGUI;
-import GUI.FileList.Resources.MOPlacementListGUI.RandomAreasListGUI.RandomAreaListGUI;
+import GUI.FileList.Resources.MissionDB.Placement.Area.RandomAreaListGUI;
 import ResourceManagers.MSDBManager.Placement.MobRandomArea;
 import bFM.GUIUtils;
 import bFM.Settings;

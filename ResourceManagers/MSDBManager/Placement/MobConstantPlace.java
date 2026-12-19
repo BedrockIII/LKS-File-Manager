@@ -1,8 +1,6 @@
 package ResourceManagers.MSDBManager.Placement;
 
 import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-
 import bFM.Data;
 import bFM.Utils;
 
@@ -18,11 +16,11 @@ public class MobConstantPlace implements Data
 	protected int GroupID; //Next 2 Bytes
 	protected int PlacementID; //Next 2 Bytes
 	protected int activationFlag2; //Next 2 Bytes
-	protected int num12; //Next 2 Bytes
 	protected int activationFlag1; //Next 2 Bytes
 	protected int clearFlag; //Next 2 Bytes
 	protected int deactivationFlag; //Next 2 Bytes
 	protected int itemCode;//Next 2 Bytes
+	protected int num12; //Next 2 Bytes
 	public MobConstantPlace()
 	{
 		xPos = 0; //First 2 Bytes
@@ -39,24 +37,6 @@ public class MobConstantPlace implements Data
 		clearFlag = -1; //Next 2 Bytes
 		deactivationFlag = -1; //Next 2 Bytes
 		itemCode = -1;//
-	}
-	public MobConstantPlace(byte[] data, int index)
-	{
-		this.index = index;
-		xPos = ByteBuffer.wrap(data).order(ByteOrder.BIG_ENDIAN).getFloat(0);
-		yPos = ByteBuffer.wrap(data).order(ByteOrder.BIG_ENDIAN).getFloat(4);
-		zPos = ByteBuffer.wrap(data).order(ByteOrder.BIG_ENDIAN).getFloat(8);
-		rotation = ByteBuffer.wrap(data).order(ByteOrder.BIG_ENDIAN).getFloat(12);
-		spawnRadius = ByteBuffer.wrap(data).order(ByteOrder.BIG_ENDIAN).getFloat(16);
-		num5 = ByteBuffer.wrap(data).order(ByteOrder.BIG_ENDIAN).getFloat(20);
-		PlacementID = bFM.Utils.getShort(data, 24);
-		activationFlag1 = bFM.Utils.getShort(data, 26);
-		GroupID = bFM.Utils.getShort(data, 28);
-		activationFlag2 = bFM.Utils.getShort(data, 30);
-		clearFlag = bFM.Utils.getShort(data, 32);
-		deactivationFlag = bFM.Utils.getShort(data, 34);
-		itemCode = bFM.Utils.getShort(data, 36);
-		num12 = bFM.Utils.getShort(data, 38);
 	}
 	public MobConstantPlace(String line)
 	{
@@ -112,8 +92,8 @@ public class MobConstantPlace implements Data
 	}
 
 	public MobConstantPlace(float placeXPos, float placeYPos, float placeZPos, float placeRotation, float float2,
-			float float3, short groupIndex1, short activationFlag1, short groupIndex2, short activationFlag2, short clearFlag,
-			short deactivationFlag, short num42, short num52) 
+			float float3, int groupIndex1, int groupIndex2, int activationFlag1, int activationFlag2, int clearFlag,
+			int deactivationFlag, int num42, int num52) 
 	{
 		xPos = placeXPos;
 		yPos = placeYPos;
@@ -243,7 +223,7 @@ public class MobConstantPlace implements Data
 	}
 	public void addGroup(MobGroup group) 
 	{
-		int id = group.getCode();
+		int id = group.getGroupIndex();
 		//if(MobGroupCode1 == -1 || id == MobGroupCode1) {MobGroupCode1 = id; MobGrouptCode2 = id;}
 		//else if(MobGrouptCode2 == MobGroupCode1 || id == MobGrouptCode2) MobGrouptCode2 = id;
 		//else throw new IllegalArgumentException("Added too many Groups to Constant Place\n");

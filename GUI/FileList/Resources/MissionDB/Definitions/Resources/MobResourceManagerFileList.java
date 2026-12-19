@@ -1,8 +1,8 @@
-package GUI.FileList.Resources.Definitions.Resources;
+package GUI.FileList.Resources.MissionDB.Definitions.Resources;
 
 import GUI.FileInfo.MissionDataBase.Definition.Attacks.AttacksInfoGUI;
 import GUI.FileList.CollapseableFileList;
-import GUI.FileList.Resources.Definitions.MODefinitionListGUI;
+import GUI.FileList.Resources.MissionDB.Definitions.MODefinitionListGUI;
 import GUI.FileList.SystemData.AnimalBook.AnimalGUI;
 import ResourceManagers.ItemDatabaseManager.itemDatabaseManager;
 import ResourceManagers.MSDBManager.Definition.Attack.MobAttackInfo;

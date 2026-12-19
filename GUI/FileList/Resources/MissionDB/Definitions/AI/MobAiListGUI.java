@@ -1,4 +1,4 @@
-package GUI.FileList.Resources.Definitions.AI;
+package GUI.FileList.Resources.MissionDB.Definitions.AI;
 
 import GUI.FileInfo.MissionDataBase.Definition.AI.AiInfoGUI;
 import GUI.FileList.FileList;

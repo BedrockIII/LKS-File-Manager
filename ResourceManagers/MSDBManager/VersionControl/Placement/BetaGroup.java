@@ -1,4 +1,4 @@
-package ResourceManagers.MSDBManager.BetaManager;
+package ResourceManagers.MSDBManager.VersionControl.Placement;
 
 import java.nio.ByteBuffer;
 

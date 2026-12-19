@@ -100,7 +100,7 @@ public class MobGroup implements Data//probably who has attack bonus
 		}
 		return ret;
 	}	
-	public int getCode() 
+	public int getGroupIndex() 
 	{
 		return groupIndex;
 	}
@@ -138,12 +138,12 @@ public class MobGroup implements Data//probably who has attack bonus
 	}
 	public void registerPlacement(MobConstantPlace mobConstantPlace) 
 	{
-		if(placement != null) System.err.println("Group ID: " + groupIndex + " already has a registered Constant Placement\n");
+		if(placement != null) System.err.println("Group ID: " + groupIndex + " already has a registered Constant Placement");
 		placement = mobConstantPlace;
+		System.out.println("Group ID: " + groupIndex + " registered a Constant Placement");
 	}
 	public ArrayList<MobObject> getObjects() 
 	{
-		// TODO Auto-generated method stub
 		return Objects;
 	}
 	public boolean equals(String name) 
@@ -173,9 +173,6 @@ public class MobGroup implements Data//probably who has attack bonus
 	public void unregisterPlacement() 
 	{
 		placement = null;
-	}
-	public int getGroupIndex() {
-		return groupIndex;
 	}
 	public void setGroupIndex(int groupIndex) {
 		this.groupIndex = groupIndex;
@@ -219,8 +216,8 @@ public class MobGroup implements Data//probably who has attack bonus
 	public void setGroupNumber(int groupNumber) {
 		this.GroupCategoryID = groupNumber;
 	}
-	public MobConstantPlace getPlacement() {
-		// TODO Auto-generated method stub
+	public MobConstantPlace getPlacement()
+	{
 		return placement;
 	}
 	public MobObject addObject(int id, ObjectDefault objectType) 

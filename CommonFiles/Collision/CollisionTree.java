@@ -41,9 +41,11 @@ class CollisionTree implements Data
 		treeRefVal3 = data.getInt(startPos + 24);
 		bFM.Utils.DebugPrint("Checking for SubTree4 At: " + data.position());
 		treeRefVal4 = data.getInt(startPos + 28);
+		file.register(this);
 		if(treeRefVal1!=0)
 		{
 			forest[0] = new CollisionTree(file, data, ofs, treeRefVal1);
+			file.register(forest[0]);
 		}
 		else
 		{
@@ -53,6 +55,7 @@ class CollisionTree implements Data
 		if(treeRefVal2!=0)
 		{
 			forest[1] = new CollisionTree(file, data, ofs, treeRefVal2);
+			file.register(forest[1]);
 		}
 		else
 		{
@@ -62,6 +65,7 @@ class CollisionTree implements Data
 		if(treeRefVal3!=0)
 		{
 			forest[2] = new CollisionTree(file, data, ofs, treeRefVal3);
+			file.register(forest[2]);
 		}
 		else
 		{
@@ -71,6 +75,7 @@ class CollisionTree implements Data
 		if(treeRefVal4!=0)
 		{
 			forest[3] = new CollisionTree(file, data, ofs, treeRefVal4);
+			file.register(forest[3]);
 		}
 		else
 		{
@@ -111,18 +116,9 @@ class CollisionTree implements Data
 			CollisionIndex index = new CollisionIndex(data, this);
 			faces.add(index);
 			file.register(index);
-		}
-	}
-	public int getIndexDataSize()
-	{
-		int ret = faces.size() * 6;
-		if(ret % 32 != 0)
-		{
-			ret = ((ret / 32) + 1) * 32;
-		}
-		return ret;
-	}
- 	public int getFaceAmount()
+		}	}
+
+	public int getFaceAmount()
  	{
  		int ret = faces.size();
  		for(CollisionTree tree : forest)
@@ -134,33 +130,12 @@ class CollisionTree implements Data
 		}
  		return ret;
  	}
-	public byte[] getIndex()
-	{
-		if(faces!=null && faces.size() > 0)
-		{
-			byte[] ret = new byte[0];
-			for(int i = 0; i<faces.size(); i++)
-			{
-				ret = bFM.Utils.mergeArrays(ret, faces.get(i).toBytes());
-			}	
-			int rem = getIndexSize() - ret.length;
-			if(rem<0) throw new IllegalArgumentException("Collision Index actual size is larger than the expected size\n");
-			indexData =  bFM.Utils.mergeArrays(ret, new byte[rem]);
-			return indexData;
-		}
-		byte[] ret = new byte[0];
-		for(CollisionTree tree : forest)
-		{
-			if(tree != null) ret = bFM.Utils.mergeArrays(ret, tree.getIndex());
-		}
-		return ret;
-	}
-	public int getIndexSize()
+
+ 	public int getIndexDataSize()
 	{
 		if (faces==null || faces.size() <= 0) return 0;
-		int ret = faces.size() * 6;
-		ret = ret / 32;
-		ret = ret + 1;
+		int ret = faces.size() * ColReader.CollisionSize.COL_INDEX.size;
+		ret = (ret + 31) / 32;
 		ret = ret * 32;
 		//Round up to nearest 32
 		return ret;
@@ -219,6 +194,7 @@ class CollisionTree implements Data
 		int indexPos=0;
 		if(faces.size()!=0)
 		{
+			if(file.getIndex(this)!=0);
 			indexPos = file.getIndex(faces.get(0));
 		}
 		ByteBuffer ret = ByteBuffer.allocate(48);
@@ -232,12 +208,7 @@ class CollisionTree implements Data
 		ret.putInt(treeRefVal4);
 		ret.putInt(faces.size());
 		ret.putInt(indexPos);
-		byte[] retArr = ret.array();
-		for(CollisionTree tree : forest)
-		{
-			if(tree != null) retArr = bFM.Utils.mergeArrays(retArr, tree.toBytes());
-		}
-		return retArr;
+		return ret.array();
 	}
 	public void setName(String name) 
 	{
@@ -267,11 +238,9 @@ class CollisionTree implements Data
 		file.register(face);
 		return face;
 	}
-	public byte[] toIndexBytes() 
+	public byte[] getIndex() 
 	{
-		int size = faces.size() * ColReader.CollisionSize.COL_INDEX.size;
-		size = ((size+15)/16)*16;
-		ByteBuffer ret = ByteBuffer.allocate(size);
+		ByteBuffer ret = ByteBuffer.allocate(getIndexDataSize());
 		for(CollisionIndex i : faces)
 		{
 			ret.put(i.toBytes());

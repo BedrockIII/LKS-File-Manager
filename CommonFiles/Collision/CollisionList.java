@@ -1,45 +1,84 @@
 package CommonFiles.Collision;
 
 import java.nio.ByteBuffer;
+import java.util.ArrayList;
 
 public class CollisionList
 {
 	ColReader file;
-	
-	CollisionTree Tree;
-	public CollisionList(ColReader file, ByteBuffer data, int ofs) 
+	CollisionHeader header;
+	ArrayList<CollisionTree> Trees = new ArrayList<CollisionTree>();
+	public CollisionList(ColReader file, ByteBuffer data, int ofs, int EntryCount, CollisionHeader parent) 
 	{
+		header = parent;
 		this.file = file;
 		ColReader.DebugPrint("List Position: " + ofs);
-		
-		int treePos = data.getInt(ofs);
-		if(treePos > 0)
+		ColReader.DebugPrint("List Count: " + EntryCount);
+		for(int i = 0; i < EntryCount; i++)
 		{
-			bFM.Utils.DebugPrint("Tree Position: " + treePos);
-			if(treePos>0)
+			int treePos = data.getInt(ofs + i*4);
+			if(treePos > 0)
 			{
-				Tree = new CollisionTree(file, data, treePos, 0);
+				bFM.Utils.DebugPrint("Tree Position: " + treePos);
+				CollisionTree Tree = new CollisionTree(file, data, treePos, 0);
 				file.register(Tree);
+				Trees.add(Tree);
+			}
+			else
+			{
+				Trees.add(null);
 			}
 		}
 	}
-	public CollisionList(ColReader file)
+	public CollisionList(ColReader file, CollisionHeader parent)
 	{
+		header = parent;
 		this.file = file;
-		Tree = new CollisionTree(file);
+		CollisionTree Tree = new CollisionTree(file);
 		file.register(Tree);
+		Trees.add(Tree);
 	}
 	public byte[] toBytes()
 	{
-		ByteBuffer ret = ByteBuffer.allocate(32);
-		ret.putInt(4, 0);
-		ret.putInt(0, file.getIndex(Tree));
-		ret.putInt(8, 0xaaaaaaaa);
-		ret.putInt(12, 0xaaaaaaaa);
-		ret.putInt(16, 0xaaaaaaaa);
-		ret.putInt(20, 0xaaaaaaaa);
-		ret.putInt(24, 0xaaaaaaaa);
-		ret.putInt(28, 0xaaaaaaaa);
+		ByteBuffer ret = ByteBuffer.allocate(getSize());
+		for(CollisionTree Tree : Trees)
+		{
+			if(Tree != null) ret.putInt(file.getIndex(Tree));
+			else ret.putInt(0);
+		}
+		while(ret.hasRemaining())
+		{
+			ret.put((byte)0xAA);
+		}
 		return ret.array();
+	}
+	public int getSize()
+	{
+		int ret = Trees.size() * 4;
+		ret = (ret + 31) / 31 * 32;
+		return ret;
+	}
+	public int getFaceAmount()
+	{
+		int ret = 0;
+		for(CollisionTree Tree : Trees)
+		{
+			if(Tree != null) ret += Tree.getFaceAmount();
+		}
+		return ret;
+	}
+	public void setBounds(float[] boundingBox)
+	{
+		for(CollisionTree Tree : Trees)
+		{
+			if(Tree != null) Tree.setBounds(boundingBox);
+		}
+	}
+	public void toString(int vertexOffset)
+	{
+		for(CollisionTree Tree : Trees)
+		{
+			if(Tree != null) Tree.toString(vertexOffset);
+		}
 	}
 }

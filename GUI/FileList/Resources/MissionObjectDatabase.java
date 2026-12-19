@@ -4,7 +4,8 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 
 import GUI.FileInfo.GenericFileInfoGUI;
 import GUI.FileList.CollapseableFileList;
-import GUI.FileList.Resources.Definitions.MODefinitionListGUI;
+import GUI.FileList.Resources.MissionDB.Definitions.MODefinitionListGUI;
+import GUI.FileList.Resources.MissionDB.Placement.MOPlacementListGUI;
 import ResourceManagers.MSDBManager.MSDBManager;
 import bFM.Settings;
 

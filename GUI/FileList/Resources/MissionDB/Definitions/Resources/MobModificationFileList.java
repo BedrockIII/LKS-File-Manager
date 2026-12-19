@@ -1,4 +1,4 @@
-package GUI.FileList.Resources.Definitions.Resources;
+package GUI.FileList.Resources.MissionDB.Definitions.Resources;
 
 import GUI.FileInfo.MissionDataBase.Definition.Resources.MobModInfoGUI;
 import GUI.FileList.FileList;

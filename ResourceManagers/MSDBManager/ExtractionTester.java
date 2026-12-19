@@ -10,9 +10,6 @@ import java.util.ArrayList;
 
 import CommonFiles.PCKGManager.PCKGManager;
 import ResourceManagers.ItemDatabaseManager.itemDatabaseManager;
-import ResourceManagers.MSDBManager.BetaManager.BetaConstPlace;
-import ResourceManagers.MSDBManager.BetaManager.BetaGroup;
-import ResourceManagers.MSDBManager.BetaManager.BetaObject;
 import ResourceManagers.MSDBManager.CollisionRectangle.MobRectangleList;
 import ResourceManagers.MSDBManager.Definition.MobDamageColList;
 import ResourceManagers.MSDBManager.Definition.MobModList;
@@ -33,6 +30,9 @@ import ResourceManagers.MSDBManager.Placement.MobObject;
 import ResourceManagers.MSDBManager.Placement.MobObjectList;
 import ResourceManagers.MSDBManager.Placement.MobRandomAreaList;
 import ResourceManagers.MSDBManager.Placement.MobRandomPointList;
+import ResourceManagers.MSDBManager.VersionControl.Placement.ConstantPlacementParser;
+import ResourceManagers.MSDBManager.VersionControl.Placement.BetaGroup;
+import ResourceManagers.MSDBManager.VersionControl.Placement.ObjectParser;
 import bFM.Settings;
 import bFM.Utils;
 
@@ -290,7 +290,7 @@ public class ExtractionTester
 		ArrayList<MobObject> Objects = new ArrayList<MobObject>();
 		while(placeData.hasRemaining())
 		{
-			Places.add(new BetaConstPlace(placeData, version));
+			Places.add(new ConstantPlacementParser(placeData, version));
 		}
 		while(groupData.hasRemaining())
 		{
@@ -298,7 +298,7 @@ public class ExtractionTester
 		}
 		while(objectData.hasRemaining())
 		{
-			Objects.add(new BetaObject(objectData, version));
+			Objects.add(new ObjectParser(objectData, version));
 		}
 		//MissionObjectPlacementManager aaa = new MissionObjectPlacementManager(Places, Groups, Objects);
 		//Files.write(Paths.get(inputPath), Utils.encodeStringToBytes(aaa.toString()));

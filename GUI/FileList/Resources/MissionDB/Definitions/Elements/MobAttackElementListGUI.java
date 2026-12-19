@@ -1,4 +1,4 @@
-package GUI.FileList.Resources.Definitions.Elements;
+package GUI.FileList.Resources.MissionDB.Definitions.Elements;
 
 import GUI.FileInfo.MissionDataBase.Definition.Attacks.MobAttackElementInfoGUI;
 import GUI.FileList.FileList;

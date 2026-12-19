@@ -4,7 +4,7 @@ import javax.swing.JCheckBox;
 import javax.swing.JTextField;
 
 import GUI.LabeledInputBox;
-import GUI.FileList.Resources.MOPlacementListGUI.GroupCategoriesListGUI.GroupCategoryListGUI;
+import GUI.FileList.Resources.MissionDB.Placement.Group.GroupCategoryListGUI;
 
 @SuppressWarnings("serial")
 public class SetPlacementClearFlagsPopupWindow extends GenericPopupWindow

@@ -75,7 +75,7 @@ public class GroupCategoryManager
 			try
 			{
 				String[] splitList = line.split("\t");
-				if(splitList.length != 2) throw new IllegalArgumentException("Line has wrong amount of arguments!!!\n");
+				if(splitList.length != 2) System.err.println("Line has wrong amount of arguments!!!\n");
 				else
 				{
 					Category flag = new Category(Integer.parseInt(splitList[0]),new StringBuilder(splitList[1]));

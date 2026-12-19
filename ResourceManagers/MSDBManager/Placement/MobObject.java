@@ -131,8 +131,8 @@ public class MobObject implements Data
 		if(index!=-1)itemDrop = Integer.valueOf(line.substring(0, index)).shortValue();
 		else itemDrop = Integer.valueOf(line).shortValue();
 	}
-	public MobObject(float float4, float float5, float float6, float float7, float float8, short num32, short num62,
-			float float9, float float10, short num7, short num82, short num92, short enemyDrop2) 
+	public MobObject(float float4, float float5, float float6, float float7, float float8, int num32, int num62,
+			float float9, float float10, int num7, int num82, int num92, int enemyDrop2) 
 	{
 		xOffset = float4;
 		yOffset = float5;

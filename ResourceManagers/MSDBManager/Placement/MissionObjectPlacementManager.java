@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import ResourceManagers.MSDBManager.VersionControl.Placement.ConstantPlacementParser;
 import bFM.Data;
 import bFM.Utils;
 
@@ -24,11 +25,11 @@ public class MissionObjectPlacementManager implements Data
 	int modCode = -1;
 	int xMin, xMax, zMin, zMax;
 	int trialCnt = 0;
-	public MissionObjectPlacementManager(byte[] placeData, byte[] GroupData, byte[] ObjectData, byte[] AreaData, byte[] PointData, byte[] EnemyTypeData)
+	public MissionObjectPlacementManager(byte[] placeData, byte[] GroupData, byte[] ObjectData, byte[] AreaData, byte[] PointData, byte[] EnemyTypeData, int version)
 	{
 		GroupIDs = new ArrayList<Integer>();
 		ArrayList<MobObject> Objects = importObjectData(ObjectData);
-		importPlaceData(placeData);
+		Places = ConstantPlacementParser.Parse(placeData, version);
 		importGroupData(GroupData, Objects, Places);
 		
 		ArrayList<MobRandomPoint> Points = importRandomPoints(PointData);
@@ -294,14 +295,6 @@ public class MissionObjectPlacementManager implements Data
 		}
 		GroupIDs.add(num);
 	}
-	private void importPlaceData(byte[] data) 
-	{
-		for(int i = 4; i<data.length; i+=40)
-		{
-			Places.add(new MobConstantPlace(Arrays.copyOfRange(data, i, i+40), Places.size()));
-		}
-		//System.out.println("Constant Places Count: " + Places.size());
-	}
 	public byte[] getPoints()
 	{
 		byte[] ret = Utils.toByteArr(1,2);
@@ -457,8 +450,8 @@ public class MissionObjectPlacementManager implements Data
 			int groupIndex2 = -1;
 			for(int j = 0; j<Groups.size(); j++)
 			{
-				if(Groups.get(j).getCode()==place.getPlacementID()) groupIndex1 = j;
-				if(Groups.get(j).getCode()==place.getGroupCode()) groupIndex2 = j;
+				if(Groups.get(j).getGroupIndex()==place.getPlacementID()) groupIndex1 = j;
+				if(Groups.get(j).getGroupIndex()==place.getGroupCode()) groupIndex2 = j;
 			}
 			ret+=place.toBMos();
 			if(groupIndex1!=-1)

@@ -1,12 +1,12 @@
-package GUI.FileList.Resources.Definitions;
+package GUI.FileList.Resources.MissionDB.Definitions;
 
 import GUI.FileInfo.MissionDataBase.Definition.MobDefinitionsInfoGUI;
 import GUI.FileList.CollapseableFileList;
 import GUI.FileList.Resources.MissionObjectDatabase;
-import GUI.FileList.Resources.Definitions.AI.MobAiManagerListGUI;
-import GUI.FileList.Resources.Definitions.Attacks.MobAttacksListGUI;
-import GUI.FileList.Resources.Definitions.Elements.MobAttackElementsListGUI;
-import GUI.FileList.Resources.Definitions.Resources.MobResourceManagerFileList;
+import GUI.FileList.Resources.MissionDB.Definitions.AI.MobAiManagerListGUI;
+import GUI.FileList.Resources.MissionDB.Definitions.Attacks.MobAttacksListGUI;
+import GUI.FileList.Resources.MissionDB.Definitions.Elements.MobAttackElementsListGUI;
+import GUI.FileList.Resources.MissionDB.Definitions.Resources.MobResourceManagerFileList;
 import ResourceManagers.MSDBManager.Definition.MissionObjectDefinitionManager;
 import bFM.Settings;
 

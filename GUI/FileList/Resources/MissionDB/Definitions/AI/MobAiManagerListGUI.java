@@ -1,9 +1,9 @@
-package GUI.FileList.Resources.Definitions.AI;
+package GUI.FileList.Resources.MissionDB.Definitions.AI;
 
 import GUI.FileInfo.MissionDataBase.Definition.AI.AiManagerInfoGUI;
 import GUI.FileInfo.MissionDataBase.Definition.Attacks.AttacksInfoGUI;
 import GUI.FileList.CollapseableFileList;
-import GUI.FileList.Resources.Definitions.MODefinitionListGUI;
+import GUI.FileList.Resources.MissionDB.Definitions.MODefinitionListGUI;
 import GUI.FileList.SystemData.AnimalBook.AnimalGUI;
 import ResourceManagers.MSDBManager.Definition.AI.MobAi;
 import ResourceManagers.MSDBManager.Definition.AI.MobAiManager;

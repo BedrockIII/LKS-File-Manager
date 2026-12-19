@@ -8,7 +8,7 @@ import javax.swing.JTextField;
 import GUI.LabeledInputBox;
 import GUI.FileInfo.ButtonedInfoBox;
 import GUI.FileInfo.GenericFileInfoGUI;
-import GUI.FileList.Resources.MOPlacementListGUI.GroupCategoriesListGUI.GroupCategoryListGUI.GroupListGUI.ObjectListGUI;
+import GUI.FileList.Resources.MissionDB.Placement.Group.ObjectListGUI;
 import ResourceManagers.MSDBManager.MSDBManager;
 import ResourceManagers.MSDBManager.Placement.MobObject;
 import bFM.Settings;

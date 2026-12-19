@@ -10,7 +10,7 @@ import GUI.CollapseablePanel;
 import GUI.LabeledInputBox;
 import GUI.FileInfo.ButtonedInfoBox;
 import GUI.FileInfo.GenericFileInfoGUI;
-import GUI.FileList.Resources.Definitions.Attacks.MobAttackColListGUI;
+import GUI.FileList.Resources.MissionDB.Definitions.Attacks.MobAttackColListGUI;
 import ResourceManagers.MSDBManager.Definition.Attack.MobAttackCol;
 import bFM.GUIUtils;
 import bFM.Settings;

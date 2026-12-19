@@ -1,6 +1,6 @@
 package ResourceManagers.CharacterDatabaseManager.TextureAnimation;
 
-import PCKGManager.PCKGManager;
+import CommonFiles.PCKGManager.PCKGManager;
 import ResourceManagers.CharacterDatabaseManager.TextureAnimation.Animation.AnimationList;
 import ResourceManagers.CharacterDatabaseManager.TextureAnimation.Pattern.PatternList;
 import bFM.OpenedFile;

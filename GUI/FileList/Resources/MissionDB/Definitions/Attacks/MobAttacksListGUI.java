@@ -1,20 +1,18 @@
-package GUI.FileList.Resources.Definitions.Elements;
+package GUI.FileList.Resources.MissionDB.Definitions.Attacks;
 
-import GUI.GUI;
 import GUI.FileInfo.MissionDataBase.Definition.Attacks.AttacksInfoGUI;
 import GUI.FileList.CollapseableFileList;
-import GUI.FileList.FileList;
-import GUI.FileList.Resources.Definitions.MODefinitionListGUI;
+import GUI.FileList.Resources.MissionDB.Definitions.MODefinitionListGUI;
 import GUI.FileList.SystemData.AnimalBook.AnimalGUI;
-import ResourceManagers.MSDBManager.Definition.Attack.MobAttackElem;
 import ResourceManagers.MSDBManager.Definition.Attack.MobAttackInfo;
 import ResourceManagers.MSDBManager.Definition.Attack.MobAttackManager;
 import SystemDataManagers.MenuDB.Books.AnimalBook.AnimalEntry;
 import bFM.GUIUtils;
+import bFM.Nameable;
 import bFM.Settings;
 
 @SuppressWarnings("unused")
-public class MobAttackElementsListGUI extends CollapseableFileList
+public class MobAttacksListGUI extends CollapseableFileList
 {
 	/**
 	 * 
@@ -22,7 +20,7 @@ public class MobAttackElementsListGUI extends CollapseableFileList
 	private static final long serialVersionUID = 5033204471168833590L;
 	MODefinitionListGUI parent;
 	MobAttackManager Attacks;
-	public MobAttackElementsListGUI(MobAttackManager file, int padding,
+	public MobAttacksListGUI(MobAttackManager file, int padding,
 			MODefinitionListGUI parent)
 	{
 		this.parent = parent;
@@ -33,14 +31,14 @@ public class MobAttackElementsListGUI extends CollapseableFileList
 	}
 	public void initializeSubGUI()
 	{
-		for(MobAttackElem Element : Attacks.getElements())
+		for(MobAttackInfo Attack : Attacks.getAttacks())
 		{
-			subEntries.add(new MobAttackElementListGUI(Element, this));
+			subEntries.add(new MobAttackListGUI(Attack, this));
 		}
 	}
 	protected void initializeAll()
 	{
-		initializeListGUI("Mission Object Attack Elements");
+		initializeListGUI("Mission Object Attacks");
 		initializeSubGUI();
 		addActions();
 		reAddComponents();
@@ -51,28 +49,15 @@ public class MobAttackElementsListGUI extends CollapseableFileList
 	}
 	protected void addActions()
 	{
-		addChildAction("Add Element", Attacks.getElements(), MobAttackElem::new, MobAttackElementListGUI::new);
+		addChildAction("Add Attack", Attacks.getAttacks(), MobAttackInfo::new, MobAttackListGUI::new);
 		addExportAsCSVAction();
 		addExpandAllAction();
 		addCollapseAllAction();
 		add(actions);
 		addMouseListener();
 	}
-	public void setInfoGUIToAttackElementByID(int AttackElementID)
-	{
-		for(FileList child : subEntries)
-		{
-			if(child instanceof MobAttackElementListGUI)
-			{
-				if(((MobAttackElementListGUI) child).Attack.getElementID() == AttackElementID)
-				{
-					GUI.setFileInfo(child.getInfoGUI());
-				}
-			}
-		}
-	}
 	private void addExportAsCSVAction()
 	{
-		actions.add(GUIUtils.createExportAction("Export As CSV", "Elements.csv", "CSV FIle", Attacks::toElementCSV));
+		actions.add(GUIUtils.createExportAction("Export As CSV", "Attacks.csv", "CSV FIle", Attacks::toAttackCSV));
 	}
 }

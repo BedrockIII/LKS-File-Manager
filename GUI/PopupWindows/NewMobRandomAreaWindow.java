@@ -3,7 +3,7 @@ package GUI.PopupWindows;
 import javax.swing.JTextField;
 
 import GUI.LabeledInputBox;
-import GUI.FileList.Resources.MOPlacementListGUI.RandomAreasListGUI;
+import GUI.FileList.Resources.MissionDB.Placement.Area.RandomAreasListGUI;
 import bFM.Utils;
 
 @SuppressWarnings("serial")

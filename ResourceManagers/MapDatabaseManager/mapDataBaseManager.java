@@ -121,9 +121,9 @@ public class mapDataBaseManager implements OpenedFile
 	public void addFiles(String inputPath)
 	{
 		addGroundConfig(inputPath);
-		addInteractionPositions(inputPath);
-		addBuildingList(inputPath);
-		addBuildingPlacement(inputPath);
+		//addInteractionPositions(inputPath);
+		//addBuildingList(inputPath);
+		//addBuildingPlacement(inputPath);
 	}
 	public void writeFile(String mapDBPath)
 	{

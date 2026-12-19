@@ -25,7 +25,7 @@ public class ColReader implements OpenedFile
 		COL_OBJECT(160),
 		COL_ATTRIBUTE(160),
 		COL_HEADER(32),
-		COL_LIST(32),
+		//COL_LIST(32),
 		COL_TREE(48),
 		COL_INDEX(6),
 		COL_VERTEX(16);
@@ -253,9 +253,9 @@ public class ColReader implements OpenedFile
 				vertexCount++;
 			
 			}
-			if(line.charAt(0)=='f')
+			else if(line.charAt(0)=='f')
 			{
-				lastColObject.addFaceLine(line, totalVertexCount);
+				lastColObject.addFaceLine(line, totalVertexCount-1);
 			}
 		}
 	}
@@ -356,7 +356,8 @@ public class ColReader implements OpenedFile
 	}
 	public void register(CollisionTree tree)
 	{
-		CollisionTrees.add(tree);
+		if(CollisionTrees.indexOf(tree)==-1)
+			CollisionTrees.add(tree);
 	}
 	public void register(CollisionIndex list)
 	{
@@ -402,13 +403,23 @@ public class ColReader implements OpenedFile
 		{
 			throw new IllegalArgumentException("List Has Not Been Registered to Collision File");
 		}
-		return CollisionSize.COL_FILE_HEADER.size
+		int ret =  CollisionSize.COL_FILE_HEADER.size
 				+ CollisionSize.COL_OBJECT.size * CollisionObjects.size()
 				+ CollisionSize.COL_ATTRIBUTE.size * CollisionAttributes.size()
 				+ 32 //Header File
 				+ CollisionSize.COL_HEADER.size * CollisionHeaders.size()
-				+ 32 //List Header
-				+ CollisionSize.COL_LIST.size * CollisionLists.indexOf(object);
+				+ 32; //List Header
+		for(CollisionObject o : CollisionObjects)
+		{
+			if(o == object.header.object)
+			{
+				ret = ((ret + 31) / 32) * 32;
+				return ret;
+			}
+			else if(o != null && o.Header != null && o.Header.List != null)
+				ret += o.Header.List.getSize();
+		}
+		throw new IllegalArgumentException("List Has Not Been Registered to Collision File");
 	}
 	protected int getIndex(CollisionTree object)
 	{
@@ -416,15 +427,23 @@ public class ColReader implements OpenedFile
 		{
 			throw new IllegalArgumentException("Tree Has Not Been Registered to Collision File");
 		}
-		return CollisionSize.COL_FILE_HEADER.size
+		int ret = CollisionSize.COL_FILE_HEADER.size
 				+ CollisionSize.COL_OBJECT.size * CollisionObjects.size()
 				+ CollisionSize.COL_ATTRIBUTE.size * CollisionAttributes.size()
 				+ 32 //Header File
 				+ CollisionSize.COL_HEADER.size * CollisionHeaders.size()
-				+ 32 //List Header
-				+ CollisionSize.COL_LIST.size * CollisionLists.size()
-				+ 32 //Tree Header
+				+ 32; //List Header
+		for(CollisionObject o : CollisionObjects)
+		{
+			if(o.Header != null && o.Header.List != null)
+			{
+				ret += o.Header.List.getSize();
+			}
+		}
+		//+ CollisionSize.COL_LIST.size * CollisionLists.size()
+		ret += 32 //Tree Header
 				+ CollisionSize.COL_TREE.size * CollisionTrees.indexOf(object);
+		return ret;
 	}
 	protected int getIndex(CollisionIndex object)
 	{
@@ -438,11 +457,18 @@ public class ColReader implements OpenedFile
 				+ 32 //Header File
 				+ CollisionSize.COL_HEADER.size * CollisionHeaders.size()
 				+ 32 //List Header
-				+ CollisionSize.COL_LIST.size * CollisionLists.size()
+				//+ CollisionSize.COL_LIST.size * CollisionLists.size()
 				+ 32 //Tree Header
 				+ CollisionSize.COL_TREE.size * CollisionTrees.size()
 				+ 32;//Face Header
-			ret = ((ret + 31) / 32) * 32;
+		for(CollisionObject o : CollisionObjects)
+		{
+			if(o.Header != null && o.Header.List != null)
+			{
+				ret += o.Header.List.getSize();
+			}
+		}
+			//ret = ((ret + 15) / 16) * 16;
 			for(CollisionTree t : CollisionTrees)
 			{
 				if(t == object.tree)
@@ -451,7 +477,7 @@ public class ColReader implements OpenedFile
 					return ret;
 				}
 				else
-					ret += t.getIndexSize();
+					ret += t.getIndexDataSize();
 			}
 			throw new IllegalArgumentException("Index Has Not Been Registered to Collision File");
 	}
@@ -467,13 +493,21 @@ public class ColReader implements OpenedFile
 				+ 32 //Header File
 				+ CollisionSize.COL_HEADER.size * CollisionHeaders.size()
 				+ 32 //List Header
-				+ CollisionSize.COL_LIST.size * CollisionLists.size()
+				//+ CollisionSize.COL_LIST.size * CollisionLists.size()
 				+ 32 //Tree Header
 				+ CollisionSize.COL_TREE.size * CollisionTrees.size()
 				+ 32;//Face Header
+		for(CollisionObject o : CollisionObjects)
+		{
+			if(o.Header != null && o.Header.List != null)
+			{
+				ret += o.Header.List.getSize();
+			}
+		}
+		//ret = ((ret + 15) / 16) * 16;
 		for(CollisionTree t : CollisionTrees)
 		{
-			ret += t.getIndexSize();
+			ret += t.getIndexDataSize();
 		}
 		ret += 32;//Vertex Header
 		for(CollisionObject o : CollisionObjects)
