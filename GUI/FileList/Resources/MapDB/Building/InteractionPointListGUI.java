@@ -1,5 +1,6 @@
 package GUI.FileList.Resources.MapDB.Building;
 
+import GUI.FileInfo.MapDataBase.Buildings.InteractionPointInfoGUI;
 import GUI.FileList.FileList;
 import ResourceManagers.MapDatabaseManager.Building.InteractionPoints.InteractionPoint;
 import bFM.Settings;
@@ -24,8 +25,7 @@ public class InteractionPointListGUI extends FileList
 	}
 	protected void initializeInfoGUI() 
 	{
-		//TODO
-		//infoGUI = new MovieInfoGUI(file);
+		setInfoGUI(new InteractionPointInfoGUI(file));
 	}
 	protected void addActions() 
 	{

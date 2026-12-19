@@ -5,7 +5,7 @@ import java.util.List;
 
 import bFM.Utils;
 
-public class CharacterInfoManager 
+public class ItemInfoManager 
 {
 	private static ArrayList<Character> characters = new ArrayList<Character>();
 	public record Character(int jobCode, StringBuilder name) 

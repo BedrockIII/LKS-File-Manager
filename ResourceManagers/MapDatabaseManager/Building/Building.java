@@ -7,6 +7,7 @@ import ResourceManagers.MapDatabaseManager.Building.ExteriorPlacement.ExteriorPl
 import ResourceManagers.MapDatabaseManager.Building.InteractionPoints.InteractionPointBuildingDefinition;
 import ResourceManagers.MapDatabaseManager.Building.Navigation.BuildingNavigation;
 import bFM.Data;
+import bFM.Testing;
 
 public class Building implements Data
 {
@@ -32,6 +33,7 @@ public class Building implements Data
 	public void setBuildingCode(int buildingCode)
 	{
 		this.buildingCode = buildingCode;
+		resource.setCode(buildingCode);
 		for(ExteriorPlacement e : Placements)
 		{
 			e.setBuildingCode(buildingCode);
@@ -76,5 +78,49 @@ public class Building implements Data
 			throw new IllegalArgumentException("Building " + buildingCode + " Already Has Navigation Data");
 		}
 		Navigation = e;
+	}
+	public void addNavigationData()
+	{
+		if(Navigation == null)
+		{
+			Navigation = new BuildingNavigation(buildingCode, resource.getWidth(), resource.getDepth());
+		}
+		else
+		{
+			Testing.Inform("Navigation Data Already Had Navigation Data");
+		}
+	}
+	public void removeNavigationData()
+	{
+		if(Navigation != null)
+		{
+			Navigation = null;
+		}
+		else
+		{
+			Testing.Inform("Navigation Data Already Lacked Navigation Data");
+		}
+	}
+	public void addInteractionPoint()
+	{
+		if(InteractionPoint == null)
+		{
+			InteractionPoint = new InteractionPointBuildingDefinition(buildingCode);
+		}
+		else
+		{
+			Testing.Inform("Interaction Points Already Had Navigation Data");
+		}
+	}
+	public void removeInteractionPoint()
+	{
+		if(InteractionPoint != null)
+		{
+			InteractionPoint = null;
+		}
+		else
+		{
+			Testing.Inform("Interaction Points Already Lacked Navigation Data");
+		}
 	}
 }

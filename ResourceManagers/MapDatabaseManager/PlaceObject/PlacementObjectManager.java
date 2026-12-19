@@ -18,6 +18,7 @@ public class PlacementObjectManager implements Data
 	}
 	private void initializeFromBytes(byte[] dataArr)
 	{
+		if(dataArr.length<4) return;
 		ByteBuffer data = ByteBuffer.wrap(dataArr);
 		int ObjNum = data.getInt(0);
 		byte[] objData = new byte[PlacementObject.PLACEMENT_OBJECT_SIZE];

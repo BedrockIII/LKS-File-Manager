@@ -1,5 +1,6 @@
 package GUI.FileList.Resources.MapDB.CollisionAttribute;
 
+import GUI.FileInfo.MapDataBase.CollisionAttributes.CollisionAttributeManagerInfoGUI;
 import GUI.FileList.CollapseableFileList;
 import GUI.FileList.Resources.MapDB.MapDatabaseManagerFileList;
 import ResourceManagers.MapDatabaseManager.CollisionAttributes.CollisionAttribute;
@@ -36,8 +37,7 @@ public class CollisionAttributeManagerFileList extends CollapseableFileList
 	}
 	protected void initializeInfoGUI()
 	{
-		//TODO
-		//infoGUI = new MovieBookManagerInfoGUI(manager);
+		infoGUI = new CollisionAttributeManagerInfoGUI(manager);
 	}
 	protected void addActions() 
 	{

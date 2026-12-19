@@ -79,9 +79,11 @@ public class GroundMemoryAssignmentInfoGUI extends GenericFileInfoGUI
 	}
 	private void selectGrid(int Grid)
 	{
-		GroundMemoryAssignment grid = file.getChunk(Grid/100, Grid%18);
+		int row = Grid/100;
+		int col = Grid%100;
+		GroundMemoryAssignment grid = file.getChunk(row, col);
 		Selected.setRightComponent(new JLabel("" + Grid));
-		Memory.setRightComponent(GUIUtils.createIntTextField(grid.getMemory(), grid::setMemory));
+		Memory.setRightComponent(GUIUtils.createUpdatingIntTextField(grid.getMemory(), grid::setMemory));
 		HasSea.setRightComponent(GUIUtils.createCheckBox(grid.getSea(), grid::setSea));
 	}
 	public void update()
@@ -109,12 +111,13 @@ public class GroundMemoryAssignmentInfoGUI extends GenericFileInfoGUI
 		}
 		private void update()
 		{
-			this.setText(String.format("<html><font color='while'>%04d<br>(%d)</html>", Grid, file.getChunk(Grid/100, Grid%18).getMemory()));
+			this.setText(String.format("<html><font color='while'>%04d<br>(%d)</html>", Grid, file.getChunk(Grid/100, Grid%100).getMemory()));
 			
-			int memory = file.getChunk(Grid/100, Grid%18).getMemory();
+			int memory = file.getChunk(Grid/100, Grid%100).getMemory();
 			double quality = (memory-150) / 750.0;
 			int color = Math.min(Math.max((int)(quality*255), 0), 255);
 			this.setBackground(new Color(255, 0 ,0, color));
+			repaint();
 		}
 		protected void paintComponent(Graphics g)
 		{

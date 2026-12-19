@@ -57,7 +57,8 @@ public class Testing
 		}
 	}
 	@SuppressWarnings("unused")
-	private static void Inform(String message)
+	public
+	static void Inform(String message)
 	{
 		if(Verbosity.isValid(Verbosity.Info))
 		{

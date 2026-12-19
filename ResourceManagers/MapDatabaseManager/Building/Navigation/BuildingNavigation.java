@@ -2,16 +2,27 @@ package ResourceManagers.MapDatabaseManager.Building.Navigation;
 
 import java.nio.ByteBuffer;
 
-import bFM.Data;
+import CommonFiles.Navigation.Navigation;
 
-public class BuildingNavigation implements Data
+public class BuildingNavigation extends Navigation
 {
 	int buildingCode;
-	boolean[][] coordinates;
 	public BuildingNavigation(int buildingCode, byte[] data)
 	{
 		this.buildingCode = buildingCode;
 		initializeFromBytes(data);
+	}
+	public BuildingNavigation(int buildingCode, int collumns, int rows)
+	{
+		this.buildingCode = buildingCode;
+		coordinates = new boolean[collumns][rows];
+		for(int i = 0; i < rows; i++)
+		{
+			for(int j = 0; j < collumns; j++)
+			{
+				coordinates[j][i] = true;
+			}
+		}
 	}
 	private void initializeFromBytes(byte[] data)
 	{
@@ -74,10 +85,6 @@ public class BuildingNavigation implements Data
 		}
 		return ret.array();
 	}
-	public int getSize() 
-	{
-		return coordinates.length * coordinates[0].length + 8;
-	}
 	public int getBuildingCode()
 	{
 		return buildingCode;
@@ -86,5 +93,8 @@ public class BuildingNavigation implements Data
 	{
 		this.buildingCode = buildingCode;
 	}
-
+	public int getSize()
+	{
+		return super.getSize() + 8;
+	}
 }

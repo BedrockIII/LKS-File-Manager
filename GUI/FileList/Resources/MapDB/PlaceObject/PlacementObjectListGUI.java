@@ -25,7 +25,7 @@ public class PlacementObjectListGUI extends FileList
 	}
 	protected void initializeInfoGUI() 
 	{
-		infoGUI = new PlacementObjectInfoGUI(file);
+		setInfoGUI(new PlacementObjectInfoGUI(file));
 	}
 	protected void addActions() 
 	{

@@ -1,6 +1,7 @@
 package ResourceManagers.MapDatabaseManager.Building;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import ResourceManagers.MapDatabaseManager.Building.BuildingResource.BuildingResource;
 import ResourceManagers.MapDatabaseManager.Building.BuildingResource.BuildingResourceManager;
@@ -12,6 +13,7 @@ import ResourceManagers.MapDatabaseManager.Building.InteractionPoints.Interactio
 import ResourceManagers.MapDatabaseManager.Building.Navigation.BuildingNavigation;
 import ResourceManagers.MapDatabaseManager.Building.Navigation.NavigationManager;
 import bFM.Data;
+import bFM.Utils;
 
 public class BuildingManager implements Data
 {
@@ -135,5 +137,33 @@ public class BuildingManager implements Data
 	public ArrayList<MapJump> getMapJumps()
 	{
 		return MapJumps;
+	}
+	public void importLng(byte[] data)
+	{
+		List<String> lines = Utils.bytesToStrs(data);
+		for(String line : lines)
+		{
+			if(line.indexOf("Building") != -1)
+			{
+				String[] datum = Utils.toStrArr(line);
+				int code = Utils.formatInt(datum[1]);
+				for(Building building : Buildings)
+				{
+					if(building.buildingCode == code)
+					{
+						building.resource.setName(datum[2]);
+					}
+				}
+			}
+		}
+	}
+	public byte[] toLng()
+	{
+		String ret = "";
+		for(Building building : Buildings)
+		{
+			ret += "Building," + building.buildingCode + ","+ building.resource.getName() + "\n";
+		}
+		return Utils.encodeStringToBytes(ret);
 	}
 }

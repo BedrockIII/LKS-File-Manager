@@ -1,5 +1,6 @@
 package GUI.FileList.Resources.MapDB.AreaData;
 
+import GUI.FileInfo.MapDataBase.AreaPlans.AreaPlanManagerInfoGUI;
 import GUI.FileList.CollapseableFileList;
 import GUI.FileList.Resources.MapDB.MapDatabaseManagerFileList;
 import ResourceManagers.MapDatabaseManager.AreaPlan.AreaPlan;
@@ -36,8 +37,7 @@ public class AreaDataManagerFileList extends CollapseableFileList
 	}
 	protected void initializeInfoGUI()
 	{
-		//TODO
-		//infoGUI = new MovieBookManagerInfoGUI(manager);
+		infoGUI = new AreaPlanManagerInfoGUI(manager);
 	}
 	protected void addActions() 
 	{

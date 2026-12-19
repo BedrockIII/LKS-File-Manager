@@ -2,6 +2,7 @@ package GUI.FileList.Resources.MapDB.Building;
 
 import java.util.ArrayList;
 
+import GUI.FileInfo.MapDataBase.Buildings.MapJumpManagerInfoGUI;
 import GUI.FileList.CollapseableFileList;
 import ResourceManagers.MapDatabaseManager.Building.BuildingResource.MapJump;
 import bFM.Settings;
@@ -35,8 +36,7 @@ public class MapJumpManagerListGUI extends CollapseableFileList
 	}
 	protected void initializeInfoGUI()
 	{
-		//TODO
-		//infoGUI = new MovieBookManagerInfoGUI(manager);
+		setInfoGUI(new MapJumpManagerInfoGUI(MapJumps));
 	}
 	protected void addActions() 
 	{

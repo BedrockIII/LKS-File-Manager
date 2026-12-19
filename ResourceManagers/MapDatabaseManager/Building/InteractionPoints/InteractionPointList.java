@@ -50,6 +50,10 @@ public class InteractionPointList implements Data
 	{
 		return index;
 	}
+	public void setIndex(int num)
+	{
+		index = num;
+	}
 	public ArrayList<InteractionPoint> getPoints()
 	{
 		return Points;

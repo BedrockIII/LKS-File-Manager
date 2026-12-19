@@ -47,4 +47,34 @@ public class MapJump implements Data
 	{
 		return toBytes().length;
 	}
+	public int getBuildingCode1() {
+		return buildingCode1;
+	}
+	public void setBuildingCode1(int buildingCode1) {
+		this.buildingCode1 = buildingCode1;
+	}
+	public int getBuildingPoint1() {
+		return buildingPoint1;
+	}
+	public void setBuildingPoint1(int buildingPoint1) {
+		this.buildingPoint1 = buildingPoint1;
+	}
+	public int getBuildingCode2() {
+		return buildingCode2;
+	}
+	public void setBuildingCode2(int buildingCode2) {
+		this.buildingCode2 = buildingCode2;
+	}
+	public int getBuildingPoint2() {
+		return buildingPoint2;
+	}
+	public void setBuildingPoint2(int buildingPoint2) {
+		this.buildingPoint2 = buildingPoint2;
+	}
+	public int getNum5() {
+		return num5;
+	}
+	public void setNum5(int num5) {
+		this.num5 = num5;
+	}
 }

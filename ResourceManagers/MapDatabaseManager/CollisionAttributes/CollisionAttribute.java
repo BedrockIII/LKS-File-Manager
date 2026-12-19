@@ -66,4 +66,37 @@ public class CollisionAttribute implements Data
 	{
 		return Name;
 	}
+	public String getString1() {
+		return String1;
+	}
+	public void setString1(String string1) {
+		String1 = string1;
+	}
+	public String getString2() {
+		return String2;
+	}
+	public void setString2(String string2) {
+		String2 = string2;
+	}
+	public int getNum2a() {
+		return num2a;
+	}
+	public void setNum2a(int num2a) {
+		this.num2a = num2a;
+	}
+	public int getNum2b() {
+		return num2b;
+	}
+	public void setNum2b(int num2b) {
+		this.num2b = num2b;
+	}
+	public int getNum2c() {
+		return num2c;
+	}
+	public void setNum2c(int num2c) {
+		this.num2c = num2c;
+	}
+	public void setName(String name) {
+		Name = name;
+	}
 }

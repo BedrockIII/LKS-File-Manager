@@ -37,7 +37,7 @@ public class PlacementObjectInfoGUI extends GenericFileInfoGUI
 		add(new LabeledInputBox("Placement ID: ", num1), layout);
 		add(new LabeledInputBox("Child Placement ID: ", num1c), layout);
 		add(new LabeledInputBox("Number 2: ", num1b), layout);
-		add(new LabeledInputBox("Number 4: ", num2), layout);
+		add(new LabeledInputBox("Memory Assigned: ", num2), layout);
 		add(new LabeledInputBox("X Width: ", num3), layout);
 		add(new LabeledInputBox("Z Width: ", num4), layout);
 		layout.weighty = 1.0;

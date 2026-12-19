@@ -1,5 +1,6 @@
 package GUI.FileList.Resources.MapDB.Building;
 
+import GUI.FileInfo.MapDataBase.Buildings.MapJumpInfoGUI;
 import GUI.FileList.FileList;
 import ResourceManagers.MapDatabaseManager.Building.BuildingResource.MapJump;
 import bFM.Settings;
@@ -24,8 +25,7 @@ public class MapJumpListGUI extends FileList
 	}
 	protected void initializeInfoGUI() 
 	{
-		//TODO
-		//infoGUI = new MovieInfoGUI(file);
+		setInfoGUI(new MapJumpInfoGUI(file));
 	}
 	protected void addActions() 
 	{

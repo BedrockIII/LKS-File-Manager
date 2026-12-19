@@ -89,6 +89,8 @@ public class BuildingResource implements Data
 		num4 = bFM.Utils.strToInt(datLine[1]);
 		filePath = datLine[2];
 		name = datLine[3];
+		filePath = filePath.replaceAll("^[\"']|[\"']$", "");
+		name = name.replaceAll("^[\"']|[\"']$", "");
 		//System.out.println(Arrays.toString(datLine));
 	}
 	private void addANM(String list) 
@@ -127,7 +129,7 @@ public class BuildingResource implements Data
 		ret+="DAT2 " + buildingCode + "," + trainCode + "," + num1 + "," + num2 + "," + speakCode + ";\r\n";
 		ret+="MDL " + num3 + "," + num4;
 		if((((num4>1000||num4<100)&& buildingCode!= 10012 && buildingCode!=10034))) ret+=" ";
-		ret += "," + filePath + "," + name + ";\r\n";
+		ret += ",\"" + filePath + "\",\"" + name + "\";\r\n";
 		if(Animations.size()>0)
 		{
 			ret += "ANMNUM " + Animations.size() + ";\r\n";
@@ -152,5 +154,129 @@ public class BuildingResource implements Data
 	public String getName()
 	{
 		return name;
+	}
+	public int getNum0() {
+		return num0;
+	}
+	public void setNum0(int num0) {
+		this.num0 = num0;
+	}
+	public int getNum02() {
+		return num02;
+	}
+	public void setNum02(int num02) {
+		this.num02 = num02;
+	}
+	public int getWidth() {
+		return width;
+	}
+	public void setWidth(int width) {
+		this.width = width;
+	}
+	public int getDepth() {
+		return depth;
+	}
+	public void setDepth(int depth) {
+		this.depth = depth;
+	}
+	public int getLinkCode1() {
+		return linkCode1;
+	}
+	public void setLinkCode1(int linkCode1) {
+		this.linkCode1 = linkCode1;
+	}
+	public int getLinkCode2() {
+		return linkCode2;
+	}
+	public void setLinkCode2(int linkCode2) {
+		this.linkCode2 = linkCode2;
+	}
+	public int getTrainCode() {
+		return trainCode;
+	}
+	public void setTrainCode(int trainCode) {
+		this.trainCode = trainCode;
+	}
+	public int getNum1() {
+		return num1;
+	}
+	public void setNum1(int num1) {
+		this.num1 = num1;
+	}
+	public int getNum2() {
+		return num2;
+	}
+	public void setNum2(int num2) {
+		this.num2 = num2;
+	}
+	public int getSpeakCode() {
+		return speakCode;
+	}
+	public void setSpeakCode(int speakCode) {
+		this.speakCode = speakCode;
+	}
+	public int getNum3() {
+		return num3;
+	}
+	public void setNum3(int num3) {
+		this.num3 = num3;
+	}
+	public int getNum4() {
+		return num4;
+	}
+	public void setNum4(int num4) {
+		this.num4 = num4;
+	}
+	public String getFilePath() {
+		return filePath;
+	}
+	public void setFilePath(String filePath) {
+		this.filePath = filePath;
+	}
+	public ArrayList<String> getAnimations() {
+		return Animations;
+	}
+	public void setAnimations(ArrayList<String> animations) {
+		Animations = animations;
+	}
+	public int getMobCode() {
+		return mobCode;
+	}
+	public void setMobCode(int mobCode) {
+		this.mobCode = mobCode;
+	}
+	public int getSecondMobCode() {
+		return secondMobCode;
+	}
+	public void setSecondMobCode(int secondMobCode) {
+		this.secondMobCode = secondMobCode;
+	}
+	public int getMobCodeHP() {
+		return mobCodeHP;
+	}
+	public void setMobCodeHP(int mobCodeHP) {
+		this.mobCodeHP = mobCodeHP;
+	}
+	public int getNum5() {
+		return num5;
+	}
+	public void setNum5(int num5) {
+		this.num5 = num5;
+	}
+	public int getNum6() {
+		return num6;
+	}
+	public void setNum6(int num6) {
+		this.num6 = num6;
+	}
+	public int getInteractionType() {
+		return interactionType;
+	}
+	public void setName(String name) {
+		this.name = name;
+	}
+	public void setCode(int buildingCode)
+	{
+		this.buildingCode = buildingCode;
 	}
 }

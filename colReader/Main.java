@@ -56,7 +56,8 @@ public class Main
 		//menuDBManager();
 		//packBuilding("SurfaceToCaveHole");
 		//packGrid();
-		mapDataBase();
+		//mapDataBase();
+		transferMapDataBase();
 		//decodeLightZones();
 		//encodeLightZones();
 		//message();				
@@ -1032,6 +1033,28 @@ public class Main
 		mapDataBaseManager mapData = new mapDataBaseManager(mapDBPath);
 		mapData.addFiles(inputPath);
 		mapData.writeFile(mapDBPath);
+	}
+	private static void transferMapDataBase()
+	{
+		try {
+		String src = Settings.outputPath + "Resources\\mapDB0 - Original.pac";
+		String dst = Settings.outputPath + "Resources\\mapDB0.pac";
+		PCKGManager ogMapData = new PCKGManager(Files.readAllBytes(Paths.get(src)), false);
+		PCKGManager mapData = new PCKGManager(Files.readAllBytes(Paths.get(dst)), false);
+		//mapData.addFile("building0.lst", ogMapData.getFile("building0.lst"));
+		//mapData.addFile("BRoot3.pac", ogMapData.getFile("BRoot3.pac"));
+		//mapData.addFile("buildPos0.lst", ogMapData.getFile("buildPos0.lst"));
+		//mapData.addFile("extPlace1.lst", ogMapData.getFile("extPlace1.lst"));
+		//mapData.addFile("colAttr0.bin", ogMapData.getFile("colAttr0.bin"));
+		//mapData.addFile("placeObj3.bin", ogMapData.getFile("placeObj3.bin"));
+		//mapData.addFile("grnd2.cfg", ogMapData.getFile("grnd2.cfg"));
+		//mapData.addFile("areaplan3.bin", ogMapData.getFile("areaplan3.bin"));
+		
+		Files.write(Paths.get(dst), mapData.toBytes());
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 	}
 	private static void decodeFixedPoints()
 	{

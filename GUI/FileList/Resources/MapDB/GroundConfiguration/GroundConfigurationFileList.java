@@ -26,7 +26,7 @@ public class GroundConfigurationFileList extends FileList
 	}
 	protected void initializeInfoGUI() 
 	{
-		infoGUI = new GroundMemoryAssignmentInfoGUI(file);
+		setInfoGUI(new GroundMemoryAssignmentInfoGUI(file));
 	}
 	protected void addActions() 
 	{

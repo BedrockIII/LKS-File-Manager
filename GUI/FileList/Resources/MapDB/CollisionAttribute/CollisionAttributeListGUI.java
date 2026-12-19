@@ -1,5 +1,6 @@
 package GUI.FileList.Resources.MapDB.CollisionAttribute;
 
+import GUI.FileInfo.MapDataBase.CollisionAttributes.CollisionAttributeInfoGUI;
 import GUI.FileList.FileList;
 import ResourceManagers.MapDatabaseManager.CollisionAttributes.CollisionAttribute;
 import bFM.Settings;
@@ -24,8 +25,7 @@ public class CollisionAttributeListGUI extends FileList
 	}
 	protected void initializeInfoGUI() 
 	{
-		//TODO
-		//infoGUI = new MovieInfoGUI(file);
+		infoGUI = new CollisionAttributeInfoGUI(file);
 	}
 	protected void addActions() 
 	{

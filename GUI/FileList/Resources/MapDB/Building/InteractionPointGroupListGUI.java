@@ -1,5 +1,6 @@
 package GUI.FileList.Resources.MapDB.Building;
 
+import GUI.FileInfo.MapDataBase.Buildings.InteractionPointGroupInfoGUI;
 import GUI.FileList.CollapseableFileList;
 import ResourceManagers.MapDatabaseManager.Building.InteractionPoints.InteractionPointBuildingDefinition;
 import ResourceManagers.MapDatabaseManager.Building.InteractionPoints.InteractionPointList;
@@ -34,8 +35,7 @@ public class InteractionPointGroupListGUI extends CollapseableFileList
 	}
 	protected void initializeInfoGUI()
 	{
-		//TODO
-		//infoGUI = new MovieBookManagerInfoGUI(manager);
+		setInfoGUI(new InteractionPointGroupInfoGUI(file));
 	}
 	protected void addActions() 
 	{

@@ -55,4 +55,28 @@ public class InteractionPoint implements Data
 	{
 		return toBytes().length;
 	}
+	public float getxPos() {
+		return xPos;
+	}
+	public void setxPos(float xPos) {
+		this.xPos = xPos;
+	}
+	public float getyPos() {
+		return yPos;
+	}
+	public void setyPos(float yPos) {
+		this.yPos = yPos;
+	}
+	public float getzPos() {
+		return zPos;
+	}
+	public void setzPos(float zPos) {
+		this.zPos = zPos;
+	}
+	public float getRotation() {
+		return rotation;
+	}
+	public void setRotation(float rotation) {
+		this.rotation = rotation;
+	}
 }

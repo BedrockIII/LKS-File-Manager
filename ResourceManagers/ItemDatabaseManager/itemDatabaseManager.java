@@ -281,6 +281,11 @@ public class itemDatabaseManager implements OpenedFile
 				code = Utils.formatFlag(line);
 				lastItemCode = getItemByCode(code);
 			}
+			else if(line.indexOf("<<Item>>")!=-1)
+			{
+				if(lastItemCode == null) Utils.DebugPrint("Couldn't Import Item Debug Name as Item Code: " + code + " is not defined in the current file");
+				else lastItemCode.addItemVariableLine(line);
+			}
 			else if(line.indexOf("<<Newslog Name>>")!=-1)
 			{
 				if(lastItemCode == null) Utils.DebugPrint("Couldn't Import Item Newslog Name as Item Code: " + code + " is not defined in the current file");

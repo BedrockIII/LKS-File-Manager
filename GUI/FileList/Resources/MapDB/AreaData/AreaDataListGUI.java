@@ -1,5 +1,6 @@
 package GUI.FileList.Resources.MapDB.AreaData;
 
+import GUI.FileInfo.MapDataBase.AreaPlans.AreaPlanInfoGUI;
 import GUI.FileList.FileList;
 import ResourceManagers.MapDatabaseManager.AreaPlan.AreaPlan;
 import bFM.Settings;
@@ -24,8 +25,7 @@ public class AreaDataListGUI extends FileList
 	}
 	protected void initializeInfoGUI() 
 	{
-		//TODO
-		//infoGUI = new MovieInfoGUI(file);
+		infoGUI = new AreaPlanInfoGUI(file);
 	}
 	protected void addActions() 
 	{

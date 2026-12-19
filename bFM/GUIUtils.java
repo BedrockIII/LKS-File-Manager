@@ -21,6 +21,7 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 
 import GUI.GUI;
 import GUI.FileList.CollapseableFileList;
+import GUI.FileList.FileList;
 import PCKGManager.PCKGManager;
 import WorldFileManager.FixedPointManager;
 import ResourceManagers.CharacterDatabaseManager.CharacterDataBaseManager;
@@ -201,7 +202,7 @@ public abstract class GUIUtils
 		return replaceFile;
 	}
 
-	public static JMenuItem createImportAction(String name, String fileName, String fileExtension, Consumer<byte[]> dataSource, CollapseableFileList gui)
+	public static JMenuItem createImportAction(String name, String fileName, String fileExtension, Consumer<byte[]> dataSource, FileList gui)
 	{
 		JMenuItem importFile = new JMenuItem(name);
 		importFile.addActionListener(e -> 
@@ -224,8 +225,12 @@ public abstract class GUIUtils
 					Settings.lastFileImportPath = chooseFile.getSelectedFile().toString();
 					if(gui!= null)
 					{
-						gui.initializeSubGUI();
-						gui.reAddComponents();
+						if(gui instanceof CollapseableFileList)
+						{
+							((CollapseableFileList) gui).initializeSubGUI();
+							((CollapseableFileList) gui).reAddComponents();
+						}
+						gui.setInfoGUI(null);
 					}
 					
 					GUI.update();

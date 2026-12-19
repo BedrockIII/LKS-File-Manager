@@ -17,6 +17,10 @@ public class InteractionPointBuildingDefinition implements Data
 	{
 		initializeFromLine(line);
 	}
+	public InteractionPointBuildingDefinition(int buildingCode)
+	{
+		key = buildingCode;
+	}
 	private void initializeFromLine(String line)
 	{
 		String[] data = line.split(",");

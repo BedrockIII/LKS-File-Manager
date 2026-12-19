@@ -1,5 +1,6 @@
 package GUI.FileList.Resources.MapDB.PlaceObject;
 
+import GUI.FileInfo.MapDataBase.PlacementObjects.PlacementObjectManagerInfoGUI;
 import GUI.FileList.CollapseableFileList;
 import GUI.FileList.Resources.MapDB.MapDatabaseManagerFileList;
 import ResourceManagers.MapDatabaseManager.PlaceObject.PlacementObject;
@@ -36,8 +37,7 @@ public class PlacementObjectManagerListGUI extends CollapseableFileList
 	}
 	protected void initializeInfoGUI()
 	{
-		//TODO
-		//infoGUI = new MovieBookManagerInfoGUI(manager);
+		setInfoGUI(new PlacementObjectManagerInfoGUI(manager));
 	}
 	protected void addActions() 
 	{

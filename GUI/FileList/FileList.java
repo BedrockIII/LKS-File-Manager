@@ -226,4 +226,7 @@ public abstract class FileList extends JPanel
 	{
 		return padding;
 	}
+	public void setInfoGUI(GenericFileInfoGUI infoGUI) {
+		this.infoGUI = infoGUI;
+	}
 }

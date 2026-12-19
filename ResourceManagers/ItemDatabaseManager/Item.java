@@ -328,7 +328,7 @@ public class Item implements Data, Nameable
 		else if(line.indexOf("<<Is Equippable Broadcaster>>") != -1) setIsEquippableJob40(true);
 		else if(line.indexOf("<<Is Equippable Mountie>>") != -1) setIsEquippableJob41(true);
 		else if(line.indexOf("<<Is Equippable Craftian>>") != -1) setIsEquippableJob42(true);
-		//
+		else if(line.indexOf("<<Item>>") != -1) ItemName = bFM.Utils.formatString(line);
 		else if(line.indexOf("<<Item Model>>")!=-1) ItemModel = bFM.Utils.formatString(line);
 		else if(line.indexOf("<<num11>>")!=-1) ModelSize = bFM.Utils.formatFlag(line);
 		else if(line.indexOf("<<num12>>")!=-1) num12 = bFM.Utils.formatFlag(line);
@@ -1350,6 +1350,7 @@ public class Item implements Data, Nameable
 	{
 		if(NewslogName.length() == 0 && DisplayName.length() == 0 && ItemDescription.length() == 0) return new byte[0];
 		String ret = "<<Item Code>> " + itemCode + "\n";
+		if(ItemName.length()!=0) ret += "\t<<Item>> \"" + ItemName + "\"\n";
 		if(NewslogName.length()!=0) ret += "\t<<Newslog Name>> \"" + NewslogName + "\"\n";
 		if(DisplayName.length()!=0) ret += "\t<<Display Name>> \"" + DisplayName + "\"\n";
 		if(ItemDescription.length()!=0) ret += "\t<<Item Description>> \"" + ItemDescription + "\"\n";

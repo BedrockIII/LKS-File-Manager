@@ -2,6 +2,7 @@ package GUI.FileList.Resources.MapDB.Building;
 
 import java.util.ArrayList;
 
+import GUI.FileInfo.MapDataBase.Buildings.ExteriorPlacementManagerInfoGUI;
 import GUI.FileList.CollapseableFileList;
 import ResourceManagers.MapDatabaseManager.Building.ExteriorPlacement.ExteriorPlacement;
 import bFM.Settings;
@@ -35,8 +36,7 @@ public class PlacementType0ListGUI extends CollapseableFileList
 	}
 	protected void initializeInfoGUI()
 	{
-		//TODO
-		//infoGUI = new MovieBookManagerInfoGUI(manager);
+		setInfoGUI(new ExteriorPlacementManagerInfoGUI(placements));
 	}
 	protected void addActions() 
 	{

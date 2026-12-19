@@ -1,5 +1,6 @@
 package GUI.FileList.Resources.MapDB.Building;
 
+import GUI.FileInfo.MapDataBase.Buildings.ExteriorPlacementInfoGUI;
 import GUI.FileList.FileList;
 import ResourceManagers.MapDatabaseManager.Building.ExteriorPlacement.ExteriorPlacement;
 import bFM.Settings;
@@ -24,8 +25,7 @@ public class PlacementListGUI extends FileList
 	}
 	protected void initializeInfoGUI() 
 	{
-		//TODO
-		//infoGUI = new MovieInfoGUI(file);
+		setInfoGUI(new ExteriorPlacementInfoGUI(file));
 	}
 	protected void addActions() 
 	{
